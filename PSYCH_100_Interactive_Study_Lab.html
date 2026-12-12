@@ -1,0 +1,3603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>PSYCH 100 Study Lab — Source-Grounded Mastery &amp; Exam Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--data-context);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 2. Shared semantic & layout tokens */
+      --positive: #2b6e52;
+      --positive-container: #e6f2ec;
+      --warning: #785008;
+      --warning-container: #f7eed6;
+      --error-container: #fbeae8;
+      --secondary-container: #e5eff3;
+      --focus: #1f4e5f;
+
+      /* Tighter tool/dashboard type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 72ch;
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+      margin: var(--space-xs) 0;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--control-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--data-2);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+    }
+
+    /* Tags & Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tag-gold {
+      background: var(--warning-container);
+      color: var(--tertiary);
+    }
+    .tag-slate {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .tag-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .tag-neutral {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    /* Header & Jump Nav */
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Module Roadmap Grid */
+    .module-rail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .module-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 132px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .module-tile:hover {
+      background: var(--surface-container);
+    }
+    .module-tile.is-active {
+      box-shadow: inset 0 0 0 2px var(--secondary);
+      background: var(--surface-container-low);
+    }
+    .module-tile.is-locked {
+      background: var(--surface-container);
+      opacity: 0.85;
+    }
+    .module-tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .module-tile-title {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .module-tile-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Inline Gate Banner */
+    .gate-notice {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      background: var(--warning-container);
+      border-left: 4px solid var(--tertiary);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+    }
+    .gate-notice.is-visible {
+      display: flex;
+    }
+
+    /* Study Module Workspace */
+    .workspace-split {
+      container-type: inline-size;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 820px) {
+      .workspace-split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .chunk-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chunk-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .chunk-card.is-done {
+      border-left: 4px solid var(--positive);
+    }
+    .chunk-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-md);
+    }
+    .chunk-points {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 66ch;
+    }
+    .chunk-points li {
+      color: var(--on-surface);
+    }
+    .source-note {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px dashed var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Memory Hooks */
+    .hook-list {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .hook-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .hook-code {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Interactive Concept Lab inside Module */
+    .concept-lab {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .pill-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin: var(--space-md) 0;
+    }
+    .pill-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-tab.is-selected {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .lab-output {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--card-border);
+    }
+
+    /* SVG Schematics (tokens only) */
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-box {
+      fill: var(--surface-container-low);
+      stroke: var(--outline-variant);
+      stroke-width: 1.5;
+    }
+    .svg-box-active {
+      fill: var(--secondary-container);
+      stroke: var(--secondary);
+      stroke-width: 2;
+    }
+    .svg-box-gold {
+      fill: var(--warning-container);
+      stroke: var(--data-2);
+      stroke-width: 2;
+    }
+    .svg-line {
+      stroke: var(--on-surface-variant);
+      stroke-width: 2;
+      fill: none;
+    }
+    .svg-line-active {
+      stroke: var(--secondary);
+      stroke-width: 3;
+      fill: none;
+    }
+    .svg-text-head {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      fill: var(--on-surface);
+    }
+    .svg-text-meta {
+      font-family: var(--font-label);
+      font-size: 11px;
+      fill: var(--on-surface-variant);
+    }
+
+    /* Active Recall Cards */
+    .recall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .recall-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .recall-card.is-mastered {
+      border-top: 3px solid var(--positive);
+    }
+    .recall-card.is-flagged {
+      border-top: 3px solid var(--error);
+    }
+    .recall-answer {
+      display: none;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 3px solid var(--secondary);
+    }
+    .recall-answer.is-open {
+      display: block;
+    }
+    .citation-line {
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--tertiary);
+      background: var(--warning-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Quiz Studio */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-selector-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-mode-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .quiz-mode-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .quiz-mode-btn.is-locked {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .quiz-nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .q-pill {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--control-border);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .q-pill.is-current {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .q-pill.is-answered {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .q-pill.is-correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .q-pill.is-wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .quiz-question-box {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .quiz-option {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      min-height: 48px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option.is-selected {
+      background: var(--secondary-container);
+      box-shadow: inset 0 0 0 2px var(--secondary);
+    }
+    .quiz-option.is-correct-choice {
+      background: var(--positive-container);
+      box-shadow: inset 0 0 0 2px var(--positive);
+    }
+    .quiz-option.is-wrong-choice {
+      background: var(--error-container);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .quiz-results-banner {
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-lg);
+      border: var(--card-border);
+    }
+    .quiz-results-banner.is-pass {
+      background: var(--positive-container);
+      border-left: 5px solid var(--positive);
+    }
+    .quiz-results-banner.is-fail {
+      background: var(--error-container);
+      border-left: 5px solid var(--error);
+    }
+    .review-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .review-item {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+    }
+
+    /* Exam Countdown & Schedule Planner */
+    .planner-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 210px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .field-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-family: var(--font-label);
+    }
+    .phase-bar-wrap {
+      margin: var(--space-md) 0;
+    }
+    .phase-bar {
+      display: flex;
+      height: 16px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface-container);
+      border: var(--card-border);
+    }
+    .phase-seg-content {
+      background: var(--data-1);
+      height: 100%;
+    }
+    .phase-seg-taper {
+      background: var(--data-2);
+      height: 100%;
+    }
+    .phase-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 6px;
+    }
+    .dot-content { background: var(--data-1); }
+    .dot-taper { background: var(--data-2); }
+
+    /* Schedule Table */
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .schedule-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    .schedule-table td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      font-size: 0.9rem;
+    }
+    .schedule-table tr.is-taper-row {
+      background: var(--warning-container);
+    }
+    .schedule-table tr.is-day-done {
+      opacity: 0.72;
+    }
+    .tabular {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Slider */
+    .range-input {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    .section-divider {
+      border-top: var(--section-rule);
+      padding-top: var(--space-xl);
+    }
+
+    .footer-note {
+      border-top: var(--card-border);
+      padding-top: var(--space-lg);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="./assets/hub.css">
+  <script defer src="./assets/courses.js"></script>
+  <script defer src="./assets/hub.js"></script>
+</head>
+<body>
+  <nav class="study-nav" aria-label="Study hub navigation">
+    <a class="study-brand" href="./index.html">Study Hub</a>
+    <a href="./index.html">All courses</a>
+    <details class="study-switch"><summary>Switch course</summary><div id="study-course-links"></div></details>
+  </nav>
+  <main class="page-grid">
+    <!-- Top Dossier Masthead -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">PSYCH 100 · STUDY LAB</span>
+          <span class="dossier-meta">6 Modules · 90% Mastery Gate · 4-Day Taper Planner</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportStudyPlan()">Export Plan (.txt)</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="reset-progress-btn" onclick="handleResetProgress(this)">Reset Progress</button>
+        </div>
+      </div>
+
+      <div class="header-top">
+        <div>
+          <h1 class="title">PSYCH 100 Interactive Study Lab</h1>
+          <p class="standfirst">Modular daily study chunks, memory hooks, source-cited active recall, a 90%-gated Quiz Studio, and an automated 4-day taper exam schedule — built strictly from your uploaded course lectures.</p>
+        </div>
+      </div>
+
+      <nav class="jump-nav" aria-label="Workspace sections">
+        <a href="#roadmap" class="btn btn-secondary btn-sm">01 Course Roadmap</a>
+        <a href="#study-canvas" class="btn btn-secondary btn-sm">02 Daily Chunks &amp; Active Recall</a>
+        <a href="#quiz-studio" class="btn btn-primary btn-sm">03 Quiz Studio (90% Gate)</a>
+        <a href="#exam-planner" class="btn btn-secondary btn-sm">04 Exam Countdown &amp; Planner</a>
+      </nav>
+    </header>
+
+    <!-- Live Mastery KPI Row -->
+    <section aria-label="Study progress telemetry" class="kpi-grid">
+      <div class="figure-card">
+        <div class="kpi-label">Modules Unlocked</div>
+        <div class="value" id="kpi-unlocked">1 / 6</div>
+        <div class="kpi-sub">Pass module quiz &ge; 90% to unlock next</div>
+      </div>
+      <div class="figure-card">
+        <div class="kpi-label">Daily Chunks Done</div>
+        <div class="value" id="kpi-chunks">0 / 12</div>
+        <div class="kpi-sub">2 digestible chunks per module</div>
+      </div>
+      <div class="figure-card">
+        <div class="kpi-label">Active Recall Mastered</div>
+        <div class="value" id="kpi-recall">0 / 18</div>
+        <div class="kpi-sub" id="kpi-weak-sub">0 items flagged for weak-area drill</div>
+      </div>
+      <div class="figure-card">
+        <div class="kpi-label">Exam Countdown</div>
+        <div class="value" id="kpi-countdown">14 Days</div>
+        <div class="kpi-sub" id="kpi-countdown-sub">Final 4 days reserved for mocks &amp; weak areas</div>
+      </div>
+    </section>
+
+    <!-- Section 01: Course Roadmap & Mastery Gate -->
+    <section id="roadmap" class="section-divider" aria-labelledby="roadmap-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · CURRICULUM</span>
+          <span class="dossier-meta">Strict Sequential Mastery Gate (90% Threshold)</span>
+        </div>
+      </div>
+      <h2 id="roadmap-heading" class="section-title">Course Modules &amp; Unlock Status</h2>
+      <p class="standfirst">Select an unlocked module to study its daily chunks, memory hooks, and active recall checkpoints. Subsequent modules unlock once you score at least 90% (9/10) in Quiz Studio.</p>
+
+      <div id="module-rail" class="module-rail" style="margin-top: var(--space-md);"></div>
+
+      <div id="gate-notice" class="gate-notice" role="status" aria-live="polite">
+        <div id="gate-notice-text"></div>
+        <button type="button" class="btn btn-primary btn-sm" id="gate-notice-action" onclick="jumpToRequiredQuiz()">Open Prerequisite Quiz</button>
+      </div>
+    </section>
+
+    <!-- Section 02: Active Study Module Canvas -->
+    <section id="study-canvas" class="section-divider" aria-labelledby="study-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill" id="active-mod-pill">MODULE 01</span>
+          <span class="dossier-meta" id="active-mod-source">Source: ally_overwrite_file_7563181176797322297.pdf</span>
+        </div>
+        <button type="button" class="btn btn-accent btn-sm" onclick="launchActiveModuleQuiz()">Take Module Quiz (90% Gate)</button>
+      </div>
+
+      <h2 id="study-heading" class="section-title">Grand Theories of Personality</h2>
+      <p class="standfirst" id="active-mod-subtitle"></p>
+
+      <div class="workspace-split" style="margin-top: var(--space-lg);">
+        <!-- Left Column: Daily Learning Chunks + Interactive Concept Lab -->
+        <div>
+          <div class="index-num" style="margin-bottom: var(--space-sm);">DAILY LEARNING CHUNKS</div>
+          <div id="chunks-container" class="chunk-list"></div>
+
+          <div id="concept-lab-container" class="concept-lab"></div>
+        </div>
+
+        <!-- Right Column: High-Yield Memory Hooks & Source Scope -->
+        <aside class="aside-box" aria-label="Memory hooks and mnemonics">
+          <div class="index-num">HIGH-YIELD MEMORY HOOKS &amp; MNEMONICS</div>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">Lock In the Core Associations</h3>
+          <div id="hooks-container" class="hook-list"></div>
+        </aside>
+      </div>
+
+      <!-- Active Recall Checkpoints -->
+      <div style="margin-top: var(--space-xl);">
+        <div class="index-num" style="margin-bottom: var(--space-xs);">ACTIVE RECALL CHECKPOINTS</div>
+        <h3 class="subhead-title" style="margin-bottom: var(--space-md);">Test Retrieval Before Peeking — Flag Weak Areas for Final-4-Day Practice</h3>
+        <div id="recall-container" class="recall-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 03: Quiz Studio (90% Mastery Gate & Full Mock Exam) -->
+    <section id="quiz-studio" class="section-divider" aria-labelledby="quiz-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · QUIZ STUDIO</span>
+          <span class="dossier-meta">Strict 90% Unlock Requirement · Full Source Citations</span>
+        </div>
+      </div>
+      <h2 id="quiz-heading" class="section-title">Quiz Studio &amp; Mastery Gate</h2>
+      <p class="standfirst">Score 90% (9/10) on a module assessment to unlock the next unit, or run the 24-question Full Mock Exam designed for your final 4-day review block.</p>
+
+      <div class="quiz-shell" style="margin-top: var(--space-md);">
+        <div class="index-num" style="margin-bottom: var(--space-sm);">SELECT ASSESSMENT</div>
+        <div id="quiz-selector" class="quiz-selector-grid"></div>
+
+        <div id="quiz-body"></div>
+      </div>
+    </section>
+
+    <!-- Section 04: Exam Countdown & Schedule Planner -->
+    <section id="exam-planner" class="section-divider" aria-labelledby="planner-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · SCHEDULE PLANNER</span>
+          <span class="dossier-meta">Content Allocated Up To T-5 · Final 4 Days Locked For Weak Areas &amp; Mock Exams</span>
+        </div>
+      </div>
+      <h2 id="planner-heading" class="section-title">Exam Countdown &amp; 4-Day Taper Planner</h2>
+      <p class="standfirst">Enter your exam date. All 12 daily study chunks and module mastery gates are scheduled strictly before the 4-day mark, reserving the final 4 days exclusively for weak-area drills and full mock exams.</p>
+
+      <div class="planner-controls" style="margin-top: var(--space-md);">
+        <div class="field-group">
+          <label for="exam-date-input" class="field-label">Target Exam Date</label>
+          <input type="date" id="exam-date-input" class="field-input" onchange="updateExamDate(this.value)">
+        </div>
+        <div class="field-group" style="min-width: auto;">
+          <span class="field-label">Quick Presets</span>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyExamPreset(7)">7 Days Out</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyExamPreset(14)">14 Days Out</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyExamPreset(21)">21 Days Out</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="planner-summary-area" style="margin-top: var(--space-md);"></div>
+      <div id="planner-schedule-area" style="margin-top: var(--space-md);"></div>
+    </section>
+
+    <footer class="footer-note">
+      <strong>Strict Source Adherence Notice:</strong> Every concept, checkpoint, rationale, and quiz question in this Study Lab is derived exclusively from the uploaded PSYCH 100 course excerpts: <em>ally_overwrite_file_7563181176797322297.pdf</em> (Grand Theories of Personality), <em>Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf</em>, <em>Lecture 12 - Emotion-2.pdf</em>, <em>Psych 100-F26-Lecture 13 - Stress, Health &amp; Resilience-Post.pdf</em>, and <em>Psych 100-F26-Lecture 14-Psychological Disorders &amp; Treatment-Post.pdf</em>. Where an uploaded slide excerpt truncates (such as Freud's developmental stages or Maslow's concluding clause), no outside material has been added.
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // COURSE DATA (100% Strictly Grounded in Uploaded Source Excerpts)
+    // =========================================================================
+    const MODULES = [
+      {
+        id: `mod1`,
+        num: `01`,
+        shortTitle: `Grand Theories of Personality`,
+        title: `Grand Theories of Personality`,
+        subtitle: `How Psychodynamic, Behavioral, and Humanistic frameworks explain stable "types" versus learned, changeable behavior.`,
+        sourceFile: `ally_overwrite_file_7563181176797322297.pdf`,
+        chunks: [
+          {
+            id: `c1a`,
+            label: `Chunk 1A`,
+            title: `Personality "Types" & Freud's Classical Psychodynamic Theory`,
+            points: [
+              `Referring to personality characteristics as "types" suggests that they are stable and enduring.`,
+              `The three "Grand" Theories of Personality are Psychodynamic (or "Psychoanalytic") Theory, Behavioral (or Behavioral-Cognitive) Theory, and Humanistic Theory.`,
+              `In Classical Psychodynamic Theory (Freud's Psychoanalytic Theory), personality emerges from the dynamic interplay between 3 distinct areas of the mind: the "id", the "ego", and the "superego".`,
+              `Conflicts between those divisions of the mind are resolved by ego defense mechanisms.`
+            ],
+            citation: `Source: ally_overwrite_file_7563181176797322297.pdf · Slides: "The 'Grand' Theories of Personality" & "Classical Psychodynamic Theory"`
+          },
+          {
+            id: `c1b`,
+            label: `Chunk 1B`,
+            title: `Behavioral Theory (Skinner) & Humanistic Theory (Maslow)`,
+            points: [
+              `In Behavioral Theory (associated with B.F. Skinner, 1904–1990), what we call "personality" is a collection of behaviors governed by the laws of learning and based on a lifetime of experiences shaped by reinforcement (e.g., incentives).`,
+              `Behavioral principle: "Personality is acquired, and, like any other behavior, is changeable!" — illustrated by Skinner's slide remark, "I have no personality!"`,
+              `In Humanistic Theories (Abraham Maslow), human motivations range from the biological to the spiritual.`,
+              `Maslow's humanistic premise holds that each of us is designed to develop into a competent, fulfilled, and compassionate human being (when supportive conditions are present, as noted at the end of the excerpt).`
+            ],
+            citation: `Source: ally_overwrite_file_7563181176797322297.pdf · Slides: Behavioral Theory (B.F. Skinner) & "Humanistic Theories" (Abraham Maslow)`
+          }
+        ],
+        hooks: [
+          {
+            code: `I-E-S → D (Freud's Mind)`,
+            text: `Id, Ego, and Superego are in dynamic interplay; Ego Defense Mechanisms resolve the conflicts between them.`
+          },
+          {
+            code: `P-B-H: Conflict · Change · Compassion`,
+            text: `Psychodynamic = inner mind conflict; Behavioral (Skinner) = learned via reinforcement & changeable; Humanistic (Maslow) = biological-to-spiritual growth toward a competent, fulfilled, compassionate person.`
+          },
+          {
+            code: `"I have no personality!" — B.F. Skinner`,
+            text: `Anchor Skinner (1904–1990) to that exact quote: behavior shaped by incentives replaces fixed "types."`
+          }
+        ],
+        recall: [
+          {
+            id: `r1_1`,
+            prompt: `What does referring to personality characteristics as "types" imply, and which Grand Theory directly challenges that permanence?`,
+            answer: `Calling them "types" implies they are stable and enduring. Behavioral Theory (B.F. Skinner) challenges this by arguing personality is a collection of behaviors shaped by reinforcement — acquired and changeable.`,
+            rationale: `The opening slide states that calling traits "types" suggests stability and endurance, whereas Skinner's behavioral slide emphasizes that personality is governed by learning laws and is changeable.`,
+            citation: `Source: ally_overwrite_file_7563181176797322297.pdf · Opening Slide & Behavioral Theory Slide`
+          },
+          {
+            id: `r1_2`,
+            prompt: `In Freud's Classical Psychodynamic Theory, what are the 3 distinct areas of the mind and how are conflicts between them resolved?`,
+            answer: `The "id", the "ego", and the "superego"; conflicts between them are resolved by ego defense mechanisms.`,
+            rationale: `Freud's Psychoanalytic Theory defines personality as the dynamic interplay among those 3 divisions, using ego defense mechanisms to resolve their internal conflicts.`,
+            citation: `Source: ally_overwrite_file_7563181176797322297.pdf · Slide: "Classical Psychodynamic Theory"`
+          },
+          {
+            id: `r1_3`,
+            prompt: `How do Humanistic Theories (Abraham Maslow) characterize the span of human motivations and our developmental design?`,
+            answer: `Motivations range from the biological to the spiritual, and each person is designed to develop into a competent, fulfilled, and compassionate human being.`,
+            rationale: `Maslow's slide contrasts both behavioral reductionism and conflict-driven psychodynamics by framing human growth across biological-to-spiritual motivations.`,
+            citation: `Source: ally_overwrite_file_7563181176797322297.pdf · Slide: "Humanistic Theories"`
+          }
+        ]
+      },
+      {
+        id: `mod2`,
+        num: `02`,
+        shortTitle: `Emotion & Autonomic Physiology`,
+        title: `Emotion & Autonomic Physiology`,
+        subtitle: `How the amygdala and hippocampus coordinate behavioral reactions, sympathetic arousal, stress hormones, and facial threat detection.`,
+        sourceFile: `Lecture 12 - Emotion-2.pdf`,
+        chunks: [
+          {
+            id: `c2a`,
+            label: `Chunk 2A`,
+            title: `Threat Processing: Amygdala, Hippocampus & Three Output Pathways`,
+            points: [
+              `THREAT engages both the Amygdala and the Hippocampus.`,
+              `Output 1 — Behavioral Reactions: the Amygdala drives Startle and Fearful facial expressions.`,
+              `Output 2 — Brainstem & Sympathetic Arousal: signals via the Brainstem increase Heart Rate, Sweating, Blood Pressure, and Respiration.`,
+              `Output 3 — Stress Hormone Release: drives Cortisol (via the HPA axis) and Adrenaline (via the hypothalamus).`
+            ],
+            citation: `Source: Lecture 12 - Emotion-2.pdf · Threat / Amygdala Circuit Diagram`
+          },
+          {
+            id: `c2b`,
+            label: `Chunk 2B`,
+            title: `Facial Expression Continuum (Morris et al., 1996) & Patient S.M.`,
+            points: [
+              `Morris et al. (1996) examined Amygdala Activation across a morphed spectrum of facial expressions: 100% Happy, 75% Happy, 25% Happy, Neutral, 25% Fearful, 75% Fearful, and 100% Fearful.`,
+              `The slide pairs Happy Faces vs. Fearful Faces directly with Amygdala activation response.`,
+              `The lecture highlights "The Case of Patient S.M." alongside threat and fearful facial expression processing.`,
+              `Lecture 12 also assigns a video lecture reference by Abigail Marsh (Georgetown University).`
+            ],
+            citation: `Source: Lecture 12 - Emotion-2.pdf · Morris et al. (1996) Amygdala Activation & "The Case of Patient S.M."`
+          }
+        ],
+        hooks: [
+          {
+            code: `B-B-H Threat Triad`,
+            text: `Amygdala outputs to: (1) Behavioral (Startle, Fearful faces), (2) Brainstem Sympathetic (HR, Sweating, BP, Respiration), and (3) Hormones.`
+          },
+          {
+            code: `CA-AH Hormone Routing`,
+            text: `Cortisol goes via the HPA Axis; Adrenaline goes via the Hypothalamus (both listed under Stress Hormone Release in Lecture 12).`
+          },
+          {
+            code: `100–75–25 Morph Scale`,
+            text: `Morris et al. (1996) tests Amygdala Activation from 100% Happy through Neutral to 100% Fearful.`
+          }
+        ],
+        recall: [
+          {
+            id: `r2_1`,
+            prompt: `List the four physiological indicators of Sympathetic Arousal driven via the Brainstem during Threat in Lecture 12.`,
+            answer: `Heart Rate, Sweating, Blood Pressure, and Respiration.`,
+            rationale: `In the Lecture 12 threat schematic, the Amygdala signals the Brainstem to trigger Sympathetic Arousal across those four specific autonomic measures.`,
+            citation: `Source: Lecture 12 - Emotion-2.pdf · Threat Circuit Diagram (Brainstem / Sympathetic Arousal)`
+          },
+          {
+            id: `r2_2`,
+            prompt: `According to Lecture 12's threat diagram, which two stress hormones are released and via which labeled pathways?`,
+            answer: `Cortisol (via HPA axis) and Adrenaline (via hypothalamus).`,
+            rationale: `Under Stress Hormone Release, the slide explicitly pairs Cortisol with "(via HPA axis)" and Adrenaline with "(via hypothalamus)".`,
+            citation: `Source: Lecture 12 - Emotion-2.pdf · Threat Circuit Diagram (Stress Hormone Release)`
+          },
+          {
+            id: `r2_3`,
+            prompt: `What stimulus range was adapted from Morris et al. (1996) to measure Amygdala Activation, and what clinical case follows it in Lecture 12?`,
+            answer: `Facial expressions spanning 100%, 75%, and 25% Happy through Neutral to 25%, 75%, and 100% Fearful; followed by The Case of "Patient S.M." and Abigail Marsh's Georgetown University video reference.`,
+            rationale: `Lecture 12 links graded happy-to-fearful facial expression processing in the amygdala with the case study of Patient S.M.`,
+            citation: `Source: Lecture 12 - Emotion-2.pdf · Morris et al. (1996) & "The Case of Patient S.M."`
+          }
+        ]
+      },
+      {
+        id: `mod3`,
+        num: `03`,
+        shortTitle: `Social Psychology & Biases`,
+        title: `Social Psychology & Cognitive Biases`,
+        subtitle: `Self-serving attributions, the actor-observer asymmetry, slow thinking, and cognitive habits that reinforce prejudice.`,
+        sourceFile: `Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf`,
+        chunks: [
+          {
+            id: `c3a`,
+            label: `Chunk 3A`,
+            title: `Self-Serving Bias & The Actor-Observer Bias`,
+            points: [
+              `The Self-Serving Bias is the tendency to make errors in judgment about ourselves typically in our own favor: overestimating contributions, crediting personal effort/characteristics for successes while blaming circumstances/bad luck/others for failures, and viewing ourselves as "above average" ("By definition, we can't all be 'above average'!").`,
+              `The Actor-Observer Bias: as the actor, we attribute our good behavior to dispositional causes and our bad behavior to situational causes.`,
+              `As the observer, we attribute others' good behavior to situational causes and their bad behavior to dispositional causes.`,
+              `Key corrective principle: "Examination of situational factors, if they are not readily apparent, requires 'slow thinking'!" — and there are usually always situational causes for both our own and others' behavior.`
+            ],
+            citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · Slides: Self-Serving Bias & "The Actor-Observer Bias"`
+          },
+          {
+            id: `c3b`,
+            label: `Chunk 3B`,
+            title: `Prejudice, Discrimination & Reinforcing Cognitive Biases`,
+            points: [
+              `Prejudice consists of unjustified (usually negative) beliefs and attitudes toward a specific group and its members; Discrimination involves unjustified behavior selectively applied to members of a group.`,
+              `Three Components of Prejudice: Beliefs (Stereotypes), Emotions (Anger, envy, fear, disgust), and Predispositions to Act (Discriminate).`,
+              `Prejudice is reinforced by multiple cognitive biases ("Thinking Habits"):`,
+              `(1) The Availability Heuristic — stereotypes are built on vivid cases rather than statistics! (2) The Confirmation Bias — ignore (or don't notice) counterexamples to stereotypes!`
+            ],
+            citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · Slides: "Prejudice & Discrimination", "Components of Prejudice", & "Prejudice is Reinforced By Multiple Cognitive Biases!"`
+          }
+        ],
+        hooks: [
+          {
+            code: `Actor vs. Observer S-D Flip`,
+            text: `Actor: Good = Dispositional, Bad = Situational. Observer: Good = Situational, Bad = Dispositional. Catching hidden situations takes "slow thinking"!`
+          },
+          {
+            code: `BEP = Prejudice`,
+            text: `Beliefs (Stereotypes) + Emotions (Anger, envy, fear, disgust) + Predispositions to Act (Discriminate = behavior).`
+          },
+          {
+            code: `A-C Thinking Habits`,
+            text: `Availability Heuristic (vivid cases beat statistics) + Confirmation Bias (ignore counterexamples).`
+          }
+        ],
+        recall: [
+          {
+            id: `r3_1`,
+            prompt: `How does the Actor-Observer Bias flip dispositional and situational explanations between self (actor) and others (observer)?`,
+            answer: `As an actor, we credit good behavior to dispositional causes and blame bad behavior on situational causes. As an observer, we attribute others' good behavior to situational causes and their bad behavior to dispositional causes.`,
+            rationale: `Spotting situational causes when they aren't obvious requires "slow thinking," even though situational causes usually exist for both our own and others' actions.`,
+            citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · Slide: "The Actor-Observer Bias"`
+          },
+          {
+            id: `r3_2`,
+            prompt: `Distinguish Prejudice from Discrimination and name the 3 Components of Prejudice.`,
+            answer: `Prejudice = unjustified beliefs and attitudes; Discrimination = unjustified selective behavior. The 3 components of prejudice are Beliefs (Stereotypes), Emotions (Anger, envy, fear, disgust), and Predispositions to Act (Discriminate).`,
+            rationale: `Lecture 10 separates attitude/belief (prejudice) from action (discrimination) and maps the three reinforcing pillars under Components of Prejudice.`,
+            citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · Slides: "Prejudice & Discrimination" & "Components of Prejudice"`
+          },
+          {
+            id: `r3_3`,
+            prompt: `How do the Availability Heuristic and Confirmation Bias reinforce stereotypes according to Lecture 10?`,
+            answer: `The Availability Heuristic builds stereotypes on vivid cases rather than statistics; the Confirmation Bias causes us to ignore (or not notice) counterexamples to stereotypes.`,
+            rationale: `Both act as "Thinking Habits" that sustain prejudice even when statistical reality or counterexamples contradict the stereotype.`,
+            citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · Slide: "Prejudice is Reinforced By Multiple Cognitive Biases!"`
+          }
+        ]
+      },
+      {
+        id: `mod4`,
+        num: `04`,
+        shortTitle: `Stress, Health & Resilience`,
+        title: `Stress, Health & Resilience`,
+        subtitle: `Pituitary endocrine triggers, gonadal hormones, and the two anatomical arms of the human stress response.`,
+        sourceFile: `Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf`,
+        chunks: [
+          {
+            id: `c4a`,
+            label: `Chunk 4A`,
+            title: `Endocrine Glands, Pituitary Triggers & Gonadal Hormones`,
+            points: [
+              `Endocrine signaling relates to attention, mood, and cognition, with pituitary hormones triggering the release of other hormones from the endocrine glands.`,
+              `Ovarian hormones — Major Hormones: Estrogen & Progesterone. They regulate the menstrual cycle and, in many species, play a critical role in regulating "female-typical" sexual and reproductive behavior.`,
+              `Testicular hormones (labeled "Testes — Optional!") — Major Hormone: Testosterone. They regulate "male-typical" sexual and reproductive behavior and aggressive behavior.`
+            ],
+            citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · Endocrine & Gonadal Hormones Slide`
+          },
+          {
+            id: `c4b`,
+            label: `Chunk 4B`,
+            title: `The Two "Arms" of the Stress System (Hypothalamus → Adrenal Gland)`,
+            points: [
+              `Both arms begin with the Hypothalamus and target distinct regions of the adrenal gland (located atop the kidneys).`,
+              `ARM #1 (Neural / Fast): Hypothalamus → Brainstem → Sympathetic nervous system → Adrenal medulla (inner region) → Adrenaline released into the bloodstream.`,
+              `ARM #2 (Hormonal / HPA): Hypothalamus signal to Anterior pituitary gland → ACTH (circulates throughout the body, including adrenal cortex) → Adrenal cortex (outer region) → Cortisol released into the bloodstream.`
+            ],
+            citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · Slide: "The Two 'Arms' of the Stress System"`
+          }
+        ],
+        hooks: [
+          {
+            code: `Arm 1 = M & A · Arm 2 = C & C`,
+            text: `Arm #1: Sympathetic → Adrenal Medulla (inner) → Adrenaline. Arm #2: Anterior pituitary → ACTH → Adrenal Cortex (outer) → Cortisol.`
+          },
+          {
+            code: `Pituitary = Master Trigger`,
+            text: `"Pituitary hormones trigger the release of other hormones from the endocrine glands" — e.g., ACTH triggering Cortisol in Arm #2.`
+          }
+        ],
+        recall: [
+          {
+            id: `r4_1`,
+            prompt: `Trace Arm #1 vs. Arm #2 of the Stress System from the Hypothalamus down to the specific adrenal region and hormone.`,
+            answer: `Arm #1: Hypothalamus → Brainstem → Sympathetic nervous system → Adrenal medulla (inner region) → Adrenaline. Arm #2: Hypothalamus → Anterior pituitary gland → ACTH → Adrenal cortex (outer region) → Cortisol.`,
+            rationale: `Lecture 13 distinguishes the fast sympathetic neural route to the inner adrenal medulla from the endocrine ACTH cascade to the outer adrenal cortex.`,
+            citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · Slide: "The Two 'Arms' of the Stress System"`
+          },
+          {
+            id: `r4_2`,
+            prompt: `What role do pituitary hormones play in the endocrine system, and which hormone acts as the pituitary messenger in Stress Arm #2?`,
+            answer: `Pituitary hormones trigger the release of other hormones from the endocrine glands; in Stress Arm #2, the anterior pituitary gland releases ACTH to stimulate the adrenal cortex.`,
+            rationale: `ACTH travels throughout the body, including to the outer adrenal cortex, triggering cortisol release into the bloodstream.`,
+            citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · Endocrine Slide & "The Two 'Arms' of the Stress System"`
+          },
+          {
+            id: `r4_3`,
+            prompt: `Contrast the major ovarian and testicular hormones listed in Lecture 13 and their behavioral/physiological roles.`,
+            answer: `Estrogen & Progesterone (ovarian hormones) regulate the menstrual cycle and, in many species, "female-typical" sexual/reproductive behavior. Testosterone (testicular) regulates "male-typical" sexual/reproductive behavior and aggressive behavior.`,
+            rationale: `Both hormone classes sit under the broader endocrine theme linking hormones to mood, cognition, and behavior.`,
+            citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · Estrogen, Progesterone & Testosterone Slide`
+          }
+        ]
+      },
+      {
+        id: `mod5`,
+        num: `05`,
+        shortTitle: `Disorders & CBT Treatment`,
+        title: `Psychological Disorders & Treatment`,
+        subtitle: `Resilience after trauma, the Diathesis-Stress Model of PTSD, and Aaron Beck's Cognitive-Behavioral Therapy (CBT).`,
+        sourceFile: `Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf`,
+        chunks: [
+          {
+            id: `c5a`,
+            label: `Chunk 5A`,
+            title: `Trauma Resilience & The Diathesis-Stress Model of PTSD`,
+            points: [
+              `The most common reaction of adults exposed to traumatic events is resilience!`,
+              `PTSD is associated with the number of traumatic events an individual has been exposed to, pre-existing anxiety disorders, and a history of early life adversity or stressful experiences (a major predictor).`,
+              `The Diathesis-Stress Model & PTSD highlights the interaction between Genetic Predisposition and Childhood Adversity.`,
+              `Core question raised in Lecture 14: "Do these stressful/adverse events alter the structure and function of emotion circuits in the brain in a long-term manner?"`
+            ],
+            citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf · Slides: Resilience/PTSD & "The Diathesis Stress Model & PTSD"`
+          },
+          {
+            id: `c5b`,
+            label: `Chunk 5B`,
+            title: `Aaron Beck's Cognitive-Behavioral Therapy (CBT) & The Vicious Cycle`,
+            points: [
+              `CBT was developed by psychiatrist Aaron Beck in the 1960s.`,
+              `Beck hypothesized that psychological disorders are caused and sustained by maladaptive thought and behavioral patterns ("According to Beck, the 'symptoms' are the cause!").`,
+              `CBT applies cognitive psychology and associative learning theory to build empirically-verified, targeted therapies that treat the symptoms ("Treat the symptoms, and you treat the disorder!").`,
+              `Disorders are maintained by "The Vicious Cycle of Maladaptive Thinking, Affect & Behavior."`
+            ],
+            citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf · Slides: "Cognitive-Behavioral Therapy (CBT)" & "The Vicious Cycle of Maladaptive Thinking, Affect & Behavior"`
+          }
+        ],
+        hooks: [
+          {
+            code: `R + (G × C) = PTSD Frame`,
+            text: `Resilience is the most common adult reaction to trauma; PTSD risk reflects Genetic Predisposition + Childhood Adversity (plus trauma count & prior anxiety).`
+          },
+          {
+            code: `Beck 1960s: TAB Cycle`,
+            text: `Maladaptive Thinking ↔ Affect ↔ Behavior. Beck's rule: "The symptoms ARE the cause — treat the symptoms, and you treat the disorder!"`
+          }
+        ],
+        recall: [
+          {
+            id: `r5_1`,
+            prompt: `What is the most common reaction of adults exposed to traumatic events, and what two factors form Lecture 14's Diathesis-Stress Model of PTSD?`,
+            answer: `Resilience is the most common reaction. The Diathesis-Stress Model & PTSD pairs Genetic Predisposition with Childhood Adversity (alongside trauma count and pre-existing anxiety disorders).`,
+            rationale: `Lecture 14 emphasizes that trauma does not inevitably produce PTSD; vulnerability arises when predisposition interacts with early adversity and repeated stressors.`,
+            citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf · Resilience & "The Diathesis Stress Model & PTSD"`
+          },
+          {
+            id: `r5_2`,
+            prompt: `Who developed CBT, in what decade, and what radical claim did he make about "symptoms"?`,
+            answer: `Psychiatrist Aaron Beck in the 1960s. He argued that "the 'symptoms' are the cause!" — so "Treat the symptoms, and you treat the disorder!"`,
+            rationale: `Unlike approaches that hunt only for hidden root causes, Beck proposed that maladaptive thought and behavioral patterns actively sustain the disorder.`,
+            citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf · Slide: "Cognitive-Behavioral Therapy (CBT)"`
+          },
+          {
+            id: `r5_3`,
+            prompt: `Which two scientific pillars does CBT draw upon, and what three elements form its Vicious Cycle?`,
+            answer: `CBT uses cognitive psychology and associative learning theory to create empirically-verified therapies interrupting the Vicious Cycle of Maladaptive Thinking, Affect, and Behavior.`,
+            rationale: `Targeting maladaptive thoughts and learned behaviors directly breaks the self-reinforcing loop between thinking, affect, and behavior.`,
+            citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf · CBT & "The Vicious Cycle of Maladaptive Thinking, Affect & Behavior"`
+          }
+        ]
+      },
+      {
+        id: `mod6`,
+        num: `06`,
+        shortTitle: `PS5: Cognitive & Neural Mechanisms`,
+        title: `PS5 Synthesis: Cognitive & Neural Mechanisms`,
+        subtitle: `Cross-lecture integration connecting neural/endocrine threat circuits (Lectures 12–14) with cognitive biases and learning mechanisms (Lectures 10, 14, & Personality).`,
+        sourceFile: `Cross-Lecture Synthesis (Lectures 10, 12, 13, 14 & Personality)`,
+        chunks: [
+          {
+            id: `c6a`,
+            label: `Chunk 6A`,
+            title: `Integrated Neural & Endocrine Mechanisms (Lectures 12, 13, 14)`,
+            points: [
+              `Threat signals engage the Amygdala & Hippocampus (Lecture 12), branching into Brainstem sympathetic arousal (Heart Rate, Sweating, Blood Pressure, Respiration) and endocrine release of Adrenaline (via hypothalamus / Arm #1 Adrenal medulla) and Cortisol (via HPA axis / Arm #2 Anterior pituitary → ACTH → Adrenal cortex) (Lectures 12 & 13).`,
+              `Amygdala activation scales across emotional facial stimuli (100% Happy to 100% Fearful, Morris et al., 1996) and is examined clinically via Patient S.M. (Lecture 12).`,
+              `In Lecture 14, early-life adversity and stressful experiences interact with genetic predisposition (Diathesis-Stress Model) and raise the mechanistic question of whether adversity alters emotion-circuit structure and function long-term.`
+            ],
+            citation: `Source: Lecture 12 - Emotion-2.pdf; Lecture 13 - Stress, Health & Resilience-Post.pdf; Lecture 14 - Psychological Disorders & Treatment-Post.pdf`
+          },
+          {
+            id: `c6b`,
+            label: `Chunk 6B`,
+            title: `Cognitive Mechanisms, Biases & Learning-Based Change (Lectures 10, 14, & Personality)`,
+            points: [
+              `Automatic social judgments (Self-Serving Bias, Actor-Observer Bias) and stereotyping habits (Availability Heuristic using vivid cases; Confirmation Bias ignoring counterexamples) persist unless deliberate "slow thinking" is used to examine situational factors (Lecture 10).`,
+              `CBT (Aaron Beck, 1960s) integrates cognitive psychology and associative learning theory to break the maladaptive Thinking–Affect–Behavior cycle by treating symptoms directly (Lecture 14).`,
+              `This cognitive-behavioral perspective connects directly to Behavioral Theory (Skinner): patterns shaped by learning and reinforcement are acquired and therefore changeable, contrasting with Freud's id/ego/superego conflict model.`
+            ],
+            citation: `Source: Lecture 10 - Social Psychology; Lecture 14 - Psychological Disorders & Treatment; ally_overwrite_file_7563181176797322297.pdf`
+          }
+        ],
+        hooks: [
+          {
+            code: `Two-System Bridge`,
+            text: `Neural Stress (Arm 1 Adrenaline + Arm 2 Cortisol from Amygdala/Hypothalamus) parallels Cognitive Habits (Fast biases vs. "Slow thinking" & CBT).`
+          },
+          {
+            code: `Learning Unites Skinner & Beck`,
+            text: `Skinner's laws of learning (behavior is acquired & changeable) pair with Beck's CBT (cognitive psychology + associative learning theory).`
+          }
+        ],
+        recall: [
+          {
+            id: `r6_1`,
+            prompt: `How do Lecture 12 (Emotion) and Lecture 13 (Stress) map onto the same dual hormone/sympathetic cascade?`,
+            answer: `Lecture 12 shows Threat → Amygdala triggering Brainstem sympathetic arousal plus Adrenaline (via hypothalamus) and Cortisol (via HPA axis); Lecture 13 details Arm #1 (Brainstem → Sympathetic → Adrenal medulla → Adrenaline) and Arm #2 (Hypothalamus → Anterior pituitary → ACTH → Adrenal cortex → Cortisol).`,
+            rationale: `Together, Lectures 12 and 13 connect threat appraisal in the amygdala to the exact anatomical glands (adrenal medulla vs. cortex) and hormones.`,
+            citation: `Source: Lecture 12 - Emotion-2.pdf & Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf`
+          },
+          {
+            id: `r6_2`,
+            prompt: `What cognitive mechanism in Lecture 10 counters the Actor-Observer Bias, and how does it parallel Beck's CBT logic in Lecture 14?`,
+            answer: `"Slow thinking" is required to uncover non-obvious situational causes in Lecture 10; similarly, Beck's CBT uses cognitive psychology and associative learning theory to interrupt automatic maladaptive Thinking–Affect–Behavior cycles.`,
+            rationale: `Both lectures emphasize deliberate, empirically grounded interrogation of automatic thought habits rather than passive acceptance.`,
+            citation: `Source: Lecture 10 - Social Psychology & Lecture 14 - Psychological Disorders & Treatment-Post.pdf`
+          },
+          {
+            id: `r6_3`,
+            prompt: `How does Lecture 14 link early-life adversity back to the brain's emotion circuits studied in Lecture 12?`,
+            answer: `Lecture 14 identifies early-life adversity as a major PTSD predictor (with genetic predisposition in the Diathesis-Stress Model) and explicitly asks whether stressful/adverse events alter the structure and function of emotion circuits long-term.`,
+            rationale: `This connects developmental stress exposure (Lecture 13–14) directly to threat and emotion circuitry centered on the amygdala and hippocampus (Lecture 12).`,
+            citation: `Source: Lecture 14 - Psychological Disorders & Treatment-Post.pdf & Lecture 12 - Emotion-2.pdf`
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // QUIZ BANK: 10 STRICTLY SOURCE-GROUNDED QUESTIONS PER MODULE (60 TOTAL)
+    // =========================================================================
+    const QUIZ_BANK = {
+      mod1: [
+        {
+          id: `q1_1`,
+          q: `According to the Personality lecture, what does referring to personality characteristics as "types" suggest?`,
+          opts: [
+            `They change rapidly from week to week depending on mood`,
+            `They are stable and enduring`,
+            `They exist only in childhood`,
+            `They are caused solely by hormone levels`
+          ],
+          ans: 1,
+          rationale: `The introductory slide explicitly notes that calling personality characteristics "types" implies they are stable and enduring.`,
+          citation: `Source: ally_overwrite_file_7563181176797322297.pdf · Opening Slide`
+        },
+        {
+          id: `q1_2`,
+          q: `Which three frameworks are listed as the "Grand" Theories of Personality?`,
+          opts: [
+            `Cognitive, Evolutionary, and Biological`,
+            `Psychodynamic, Behavioral (or Behavioral-Cognitive), and Humanistic`,
+            `Trait, Social-Cognitive, and Structural`,
+            `Neuroimaging, Psychoanalytic, and Diathesis-Stress`
+          ],
+          ans: 1,
+          rationale: `The "Grand Theories of Personality" slide lists Psychodynamic ("Psychoanalytic"), Behavioral ("Behavioral-Cognitive"), and Humanistic Theory.`,
+          citation: `Source: ally_overwrite_file_7563181176797322297.pdf · Slide: "The 'Grand' Theories of Personality"`
+        },
+        {
+          id: `q1_3`,
+          q: `In Freud's Classical Psychodynamic Theory, personality emerges from the dynamic interplay among which 3 areas of the mind?`,
+          opts: [
+            `Conscious, Preconscious, and Affect`,
+            `Id, Ego, and Superego`,
+            `Amygdala, Hippocampus, and Brainstem`,
+            `Beliefs, Emotions, and Predispositions`
+          ],
+          ans: 1,
+          rationale: `Freud's Psychoanalytic Theory defines personality as the dynamic interplay between the "id", the "ego", and the "superego".`,
+          citation: `Source: ally_overwrite_file_7563181176797322297.pdf · Slide: "Classical Psychodynamic Theory"`
+        },
+        {
+          id: `q1_4`,
+          q: `According to Classical Psychodynamic Theory, how are conflicts between the divisions of the mind resolved?`,
+          opts: [
+            `By ego defense mechanisms`,
+            `By the availability heuristic`,
+            `By HPA-axis cortisol release`,
+            `By operant incentives alone`
+          ],
+          ans: 0,
+          rationale: `The slide states directly that "Conflicts between the divisions of the mind are resolved by ego defense mechanisms."`,
+          citation: `Source: ally_overwrite_file_7563181176797322297.pdf · Slide: "Classical Psychodynamic Theory"`
+        },
+        {
+          id: `q1_5`,
+          q: `How does Behavioral Theory define what we call "personality"?`,
+          opts: [
+            `An unchangeable genetic blueprint`,
+            `A collection of behaviors governed by the laws of learning and shaped by reinforcement (e.g., incentives)`,
+            `Unresolved spiritual conflict between id and superego`,
+            `An innate set of emotional facial expressions`
+          ],
+          ans: 1,
+          rationale: `Behavioral Theory describes personality as a collection of behaviors governed by learning laws and a lifetime of experiences shaped by reinforcement.`,
+          citation: `Source: ally_overwrite_file_7563181176797322297.pdf · Behavioral Theory Slide`
+        },
+        {
+          id: `q1_6`,
+          q: `What key claim does Behavioral Theory make about whether personality can change?`,
+          opts: [
+            `Personality is fixed by age five`,
+            `Personality is acquired, and like any other behavior, is changeable`,
+            `Only biological hormones can alter personality`,
+            `Personality cannot be studied scientifically`
+          ],
+          ans: 1,
+          rationale: `The Behavioral slide highlights: "Personality is acquired, and, like any other behavior, is changeable!"`,
+          citation: `Source: ally_overwrite_file_7563181176797322297.pdf · Behavioral Theory Slide`
+        },
+        {
+          id: `q1_7`,
+          q: `Which theorist (1904–1990) is pictured on the Behavioral Theory slide with the quote "I have no personality!"?`,
+          opts: [
+            `Aaron Beck`,
+            `Abraham Maslow`,
+            `B.F. Skinner`,
+            `Sigmund Freud`
+          ],
+          ans: 2,
+          rationale: `B.F. Skinner (1904–1990) is credited with the Behavioral view and the slide quote "I have no personality!"`,
+          citation: `Source: ally_overwrite_file_7563181176797322297.pdf · Behavioral Theory Slide`
+        },
+        {
+          id: `q1_8`,
+          q: `In Humanistic Theories, what range do human motivations span?`,
+          opts: [
+            `From the unconscious to the defensive`,
+            `From the biological to the spiritual`,
+            `From the sympathetic to the hormonal`,
+            `From the dispositional to the situational`
+          ],
+          ans: 1,
+          rationale: `The Humanistic Theories slide states that "Human motivations range from the biological to the spiritual."`,
+          citation: `Source: ally_overwrite_file_7563181176797322297.pdf · Slide: "Humanistic Theories"`
+        },
+        {
+          id: `q1_9`,
+          q: `According to Abraham Maslow's Humanistic slide, what kind of human being is each of us designed to develop into?`,
+          opts: [
+            `An ego-defended, cautious survivor`,
+            `A competent, fulfilled, and compassionate human being`,
+            `A purely incentive-driven organism`,
+            `A statistical above-average performer`
+          ],
+          ans: 1,
+          rationale: `Maslow's slide states each of us is designed to develop into a "competent, fulfilled and compassionate human being" (provided supportive conditions exist).`,
+          citation: `Source: ally_overwrite_file_7563181176797322297.pdf · Slide: "Humanistic Theories"`
+        },
+        {
+          id: `q1_10`,
+          q: `Which pairing accurately matches a Grand Theory with its central explanatory mechanism from the source slides?`,
+          opts: [
+            `Humanistic → Ego defense mechanisms`,
+            `Psychodynamic → Lifetime reinforcement and incentives`,
+            `Behavioral → Laws of learning and reinforcement`,
+            `Psychodynamic → Biological-to-spiritual fulfillment`
+          ],
+          ans: 2,
+          rationale: `Behavioral Theory centers on laws of learning and reinforcement; Psychodynamic centers on id/ego/superego defense mechanisms; Humanistic centers on biological-to-spiritual development.`,
+          citation: `Source: ally_overwrite_file_7563181176797322297.pdf · All Personality Slides`
+        }
+      ],
+      mod2: [
+        {
+          id: `q2_1`,
+          q: `In Lecture 12's Threat diagram, which two limbic/brain structures sit at the top of the THREAT response?`,
+          opts: [
+            `Anterior pituitary and Adrenal cortex`,
+            `Amygdala and Hippocampus`,
+            `Id and Superego`,
+            `Testes and Ovaries`
+          ],
+          ans: 1,
+          rationale: `The Lecture 12 Threat schematic places both the Amygdala and Hippocampus directly connected to THREAT.`,
+          citation: `Source: Lecture 12 - Emotion-2.pdf · Threat Circuit Diagram`
+        },
+        {
+          id: `q2_2`,
+          q: `Which outputs are listed under "Behavioral Reactions" driven by the Amygdala during threat?`,
+          opts: [
+            `Heart Rate and Blood Pressure`,
+            `Startle and Fearful facial expressions`,
+            `Cortisol and Adrenaline release`,
+            `Sweating and Respiration`
+          ],
+          ans: 1,
+          rationale: `The Behavioral Reactions branch of the Amygdala diagram specifically lists Startle and Fearful facial expressions.`,
+          citation: `Source: Lecture 12 - Emotion-2.pdf · Threat Circuit Diagram (Behavioral Reactions)`
+        },
+        {
+          id: `q2_3`,
+          q: `Which intermediate structure does the Amygdala signal to produce Sympathetic Arousal in Lecture 12?`,
+          opts: [
+            `The Brainstem`,
+            `The Hippocampus`,
+            `The Adrenal cortex`,
+            `The Anterior pituitary`
+          ],
+          ans: 0,
+          rationale: `The diagram shows the Amygdala projecting to the Brainstem to generate Sympathetic Arousal.`,
+          citation: `Source: Lecture 12 - Emotion-2.pdf · Threat Circuit Diagram (Sympathetic Arousal)`
+        },
+        {
+          id: `q2_4`,
+          q: `Which four physiological responses are grouped under Brainstem / Sympathetic Arousal in Lecture 12?`,
+          opts: [
+            `Cortisol, Adrenaline, ACTH, Testosterone`,
+            `Heart Rate, Sweating, Blood Pressure, Respiration`,
+            `Startle, Fearful expressions, Anger, Disgust`,
+            `Memory, Mood, Attention, Cognition`
+          ],
+          ans: 1,
+          rationale: `Heart Rate, Sweating, Blood Pressure, and Respiration are the four autonomic outputs under Sympathetic Arousal.`,
+          citation: `Source: Lecture 12 - Emotion-2.pdf · Threat Circuit Diagram (Sympathetic Arousal)`
+        },
+        {
+          id: `q2_5`,
+          q: `In Lecture 12's Stress Hormone Release branch, how is Cortisol released?`,
+          opts: [
+            `Via the brainstem`,
+            `Via the HPA axis`,
+            `Via ego defense mechanisms`,
+            `Via facial feedback`
+          ],
+          ans: 1,
+          rationale: `The diagram explicitly labels Cortisol "(via HPA axis)".`,
+          citation: `Source: Lecture 12 - Emotion-2.pdf · Threat Circuit Diagram (Stress Hormone Release)`
+        },
+        {
+          id: `q2_6`,
+          q: `In the same Lecture 12 Stress Hormone Release branch, how is Adrenaline routed?`,
+          opts: [
+            `Via hypothalamus`,
+            `Via hippocampus`,
+            `Via ovaries`,
+            `Via confirmation bias`
+          ],
+          ans: 0,
+          rationale: `Lecture 12 labels Adrenaline "(via hypothalamus)" within the Stress Hormone Release branch.`,
+          citation: `Source: Lecture 12 - Emotion-2.pdf · Threat Circuit Diagram (Stress Hormone Release)`
+        },
+        {
+          id: `q2_7`,
+          q: `Which study is cited on the "Happy Faces / Fearful Faces" Amygdala Activation slides in Lecture 12?`,
+          opts: [
+            `Beck (1960s)`,
+            `Morris et al. (1996)`,
+            `Skinner (1990)`,
+            `Maslow (1954)`
+          ],
+          ans: 1,
+          rationale: `The Happy Faces / Fearful Faces Amygdala slide explicitly credits "Adapted from Morris et al, 1996".`,
+          citation: `Source: Lecture 12 - Emotion-2.pdf · Amygdala Activation Slide`
+        },
+        {
+          id: `q2_8`,
+          q: `Which morph levels appear on the Happy-to-Fearful stimulus continuum in Lecture 12?`,
+          opts: [
+            `100%, 50%, 10% Happy and Fearful`,
+            `100%, 75%, 25% Happy through Neutral to 25%, 75%, 100% Fearful`,
+            `90%, 60%, 30% Sad and Angry`,
+            `100% Disgust to 100% Envy`
+          ],
+          ans: 1,
+          rationale: `The slide shows 100%, 75%, and 25% Happy Faces and 25%, 75%, and 100% Fearful Faces anchored around Neutral.`,
+          citation: `Source: Lecture 12 - Emotion-2.pdf · Happy Faces / Fearful Faces Slide`
+        },
+        {
+          id: `q2_9`,
+          q: `Which clinical case study is highlighted on its own slide in Lecture 12?`,
+          opts: [
+            `The Case of "Patient H.M."`,
+            `The Case of "Patient S.M."`,
+            `The Case of "Phineas Gage"`,
+            `The Case of "Little Albert"`
+          ],
+          ans: 1,
+          rationale: `Lecture 12 specifically presents ` + "`The Case of \"Patient S.M.\"`" + `.`,
+          citation: `Source: Lecture 12 - Emotion-2.pdf · "The Case of Patient S.M." Slide`
+        },
+        {
+          id: `q2_10`,
+          q: `Which researcher from Georgetown University is featured in the "Please watch!" video reference in Lecture 12?`,
+          opts: [
+            `Aaron Beck`,
+            `Abigail Marsh`,
+            `B.F. Skinner`,
+            `Abraham Maslow`
+          ],
+          ans: 1,
+          rationale: `Lecture 12 ends with "Please watch! Abigail Marsh, Georgetown University".`,
+          citation: `Source: Lecture 12 - Emotion-2.pdf · Final Slide`
+        }
+      ],
+      mod3: [
+        {
+          id: `q3_1`,
+          q: `How does Lecture 10 define the Self-Serving Bias?`,
+          opts: [
+            `A tendency to judge others more favorably than ourselves`,
+            `A tendency to make errors in judgment about ourselves that are typically in our own favor`,
+            `A deliberate statistical analysis of our own behavior`,
+            `An unjustified negative behavior toward an outgroup`
+          ],
+          ans: 1,
+          rationale: `Self-serving bias is defined as making judgment errors about ourselves typically in our own favor.`,
+          citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · "How do we explain our own behavior?"`
+        },
+        {
+          id: `q3_2`,
+          q: `Under the Self-Serving Bias, how do we typically explain our successes versus our failures?`,
+          opts: [
+            `Successes to luck; failures to personal characteristics`,
+            `Successes to our own efforts/personal characteristics; failures to circumstances, bad luck, or other people`,
+            `Both successes and failures to bad luck`,
+            `Both successes and failures to slow thinking`
+          ],
+          ans: 1,
+          rationale: `We credit ourselves for successes and blame external circumstances, bad luck, or other people for failures.`,
+          citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · Self-Serving Bias Slide`
+        },
+        {
+          id: `q3_3`,
+          q: `Which logical critique does Lecture 10 make about people overestimating their positive attributes?`,
+          opts: [
+            `"Everyone improves with reinforcement"`,
+            `"By definition, we can't all be 'above average'!"`,
+            `"Dispositional traits never change"`,
+            `"Slow thinking eliminates all bias"`
+          ],
+          ans: 1,
+          rationale: `People usually view themselves as "above average," prompting the slide's punchline: "By definition, we can't all be 'above average'!"`,
+          citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · Self-Serving Bias Slide`
+        },
+        {
+          id: `q3_4`,
+          q: `In the Actor-Observer Bias, when we are the ACTOR, how do we explain our good vs. bad behavior?`,
+          opts: [
+            `Good behavior → situational; Bad behavior → dispositional`,
+            `Good behavior → dispositional; Bad behavior → situational`,
+            `Good and bad behavior → both dispositional`,
+            `Good and bad behavior → both bad luck`
+          ],
+          ans: 1,
+          rationale: `As the actor, we attribute our good behavior to dispositional causes and our bad behavior to situational causes.`,
+          citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · "The Actor-Observer Bias"`
+        },
+        {
+          id: `q3_5`,
+          q: `In the Actor-Observer Bias, when we are the OBSERVER, how do we explain others' good vs. bad behavior?`,
+          opts: [
+            `Others' good behavior → situational; Others' bad behavior → dispositional`,
+            `Others' good behavior → dispositional; Others' bad behavior → situational`,
+            `Others' good and bad behavior → both genetic`,
+            `Others' good behavior → innate virtue`
+          ],
+          ans: 0,
+          rationale: `As observers, we tend to attribute others' good behavior to situational causes and their bad behavior to dispositional causes.`,
+          citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · "The Actor-Observer Bias"`
+        },
+        {
+          id: `q3_6`,
+          q: `What cognitive mode does Lecture 10 say is required to examine situational factors that are not readily apparent?`,
+          opts: [
+            `"Fast thinking"`,
+            `"Slow thinking"`,
+            `"Sympathetic arousal"`,
+            `"Ego defense"`
+          ],
+          ans: 1,
+          rationale: `The slide header stresses: "Examination of situational factors, if they are not readily apparent, requires 'slow thinking'!"`,
+          citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · "The Actor-Observer Bias"`
+        },
+        {
+          id: `q3_7`,
+          q: `How does Lecture 10 distinguish Prejudice from Discrimination?`,
+          opts: [
+            `Prejudice is behavior; Discrimination is belief`,
+            `Prejudice consists of unjustified beliefs and attitudes; Discrimination is unjustified behavior selectively applied to group members`,
+            `Both terms mean unjustified behavior only`,
+            `Prejudice applies only to statistics; Discrimination applies only to vivid cases`
+          ],
+          ans: 1,
+          rationale: `Prejudice = unjustified (usually negative) beliefs and attitudes; Discrimination = unjustified selective behavior.`,
+          citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · "Prejudice & Discrimination"`
+        },
+        {
+          id: `q3_8`,
+          q: `Which three elements are listed under "Components of Prejudice" in Lecture 10?`,
+          opts: [
+            `Id, Ego, Superego`,
+            `Beliefs (Stereotypes), Emotions (Anger, envy, fear, disgust), and Predispositions to Act (Discriminate)`,
+            `Thinking, Affect, and Cortisol`,
+            `Availability, Confirmation, and Resilience`
+          ],
+          ans: 1,
+          rationale: `The Components of Prejudice slide diagrams Beliefs (Stereotypes), Emotions (Anger, envy, fear, disgust), and Predispositions to Act (Discriminate).`,
+          citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · "Components of Prejudice"`
+        },
+        {
+          id: `q3_9`,
+          q: `How does "The Availability Heuristic" reinforce prejudice according to Lecture 10?`,
+          opts: [
+            `By forcing people to calculate statistical base rates`,
+            `By building stereotypes on vivid cases rather than statistics`,
+            `By noticing every counterexample to a stereotype`,
+            `By attributing bad behavior to situational causes`
+          ],
+          ans: 1,
+          rationale: `Lecture 10 states stereotypes under the Availability Heuristic are "built on vivid cases rather than statistics!"`,
+          citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · "Prejudice is Reinforced By Multiple Cognitive Biases!"`
+        },
+        {
+          id: `q3_10`,
+          q: `How does "The Confirmation Bias" reinforce stereotypes in Lecture 10?`,
+          opts: [
+            `It makes people ignore (or not notice) counterexamples to stereotypes`,
+            `It encourages slow thinking about situational causes`,
+            `It reverses actor and observer attributions`,
+            `It relies strictly on peer-reviewed statistics`
+          ],
+          ans: 0,
+          rationale: `The Confirmation Bias column notes that people "ignore (or don't notice) counterexamples to stereotypes!"`,
+          citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · "Prejudice is Reinforced By Multiple Cognitive Biases!"`
+        }
+      ],
+      mod4: [
+        {
+          id: `q4_1`,
+          q: `According to Lecture 13, what triggers the release of other hormones from the endocrine glands?`,
+          opts: [
+            `Adrenal medulla impulses`,
+            `Pituitary hormones`,
+            `Testicular incentives`,
+            `Startle reflexes`
+          ],
+          ans: 1,
+          rationale: `The slide emphasizes: "Pituitary hormones trigger the release of other hormones from the endocrine glands."`,
+          citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · Endocrine & Gonadal Hormones Slide`
+        },
+        {
+          id: `q4_2`,
+          q: `Which two major ovarian hormones are highlighted in Lecture 13?`,
+          opts: [
+            `Cortisol and Adrenaline`,
+            `Estrogen and Progesterone`,
+            `ACTH and Testosterone`,
+            `Adrenaline and ACTH`
+          ],
+          ans: 1,
+          rationale: `Estrogen & Progesterone are listed as the major ovarian hormones regulating the menstrual cycle and female-typical reproductive behavior.`,
+          citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · Ovarian Hormones Slide`
+        },
+        {
+          id: `q4_3`,
+          q: `Which behaviors are associated with Testosterone (testicular hormone) on the Lecture 13 slide?`,
+          opts: [
+            `Menstrual cycle regulation and mood suppression`,
+            `"Male-typical" sexual and reproductive behavior; aggressive behavior`,
+            `Only sympathetic sweating and respiration`,
+            `Associative learning and memory consolidation`
+          ],
+          ans: 1,
+          rationale: `Testosterone regulates "male-typical" sexual and reproductive behavior as well as aggressive behavior.`,
+          citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · Testosterone Slide`
+        },
+        {
+          id: `q4_4`,
+          q: `Which brain region initiates both "Arms" of the Stress System in Lecture 13?`,
+          opts: [
+            `The Hippocampus`,
+            `The Hypothalamus`,
+            `The Adrenal cortex`,
+            `The Kidneys`
+          ],
+          ans: 1,
+          rationale: `At the top of "The Two 'Arms' of the Stress System," the Hypothalamus drives both the Brainstem/Sympathetic arm and the Anterior Pituitary arm.`,
+          citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · "The Two 'Arms' of the Stress System"`
+        },
+        {
+          id: `q4_5`,
+          q: `In "ARM #1" of the Stress System, what signals the Adrenal medulla?`,
+          opts: [
+            `ACTH from the anterior pituitary`,
+            `The Sympathetic nervous system (via the Brainstem)`,
+            `Estrogen and Progesterone`,
+            `Cortisol feedback`
+          ],
+          ans: 1,
+          rationale: `ARM #1 travels from Hypothalamus → Brainstem → Sympathetic nervous system → Adrenal medulla.`,
+          citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · "The Two 'Arms' of the Stress System"`
+        },
+        {
+          id: `q4_6`,
+          q: `Which region of the adrenal gland is the Adrenal medulla, and what hormone does it release into the bloodstream?`,
+          opts: [
+            `Outer region; Cortisol`,
+            `Inner region; Adrenaline`,
+            `Outer region; ACTH`,
+            `Inner region; Testosterone`
+          ],
+          ans: 1,
+          rationale: `Lecture 13 labels the Adrenal medulla as the "(inner region)" releasing Adrenaline into the bloodstream.`,
+          citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · "The Two 'Arms' of the Stress System"`
+        },
+        {
+          id: `q4_7`,
+          q: `In "ARM #2" of the Stress System, what gland receives a signal from the Hypothalamus and releases ACTH?`,
+          opts: [
+            `Adrenal medulla`,
+            `Anterior pituitary gland`,
+            `Brainstem`,
+            `Testes`
+          ],
+          ans: 1,
+          rationale: `In ARM #2, the Hypothalamus sends a signal to the Anterior pituitary gland, which releases ACTH.`,
+          citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · "The Two 'Arms' of the Stress System"`
+        },
+        {
+          id: `q4_8`,
+          q: `Where does ACTH travel in ARM #2, and what does it stimulate?`,
+          opts: [
+            `Throughout the body, including the Adrenal cortex (outer region), stimulating Cortisol release`,
+            `Directly to the Adrenal medulla (inner region), stimulating Adrenaline`,
+            `Only to the Brainstem to trigger startle`,
+            `To the Ovaries to trigger Progesterone`
+          ],
+          ans: 0,
+          rationale: `ACTH circulates throughout the body, including the Adrenal cortex (outer region), driving Cortisol release into the bloodstream.`,
+          citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · "The Two 'Arms' of the Stress System"`
+        },
+        {
+          id: `q4_9`,
+          q: `Where are the adrenal glands (adrenal cortex and adrenal medulla) anatomically located in Lecture 13's diagram?`,
+          opts: [
+            `Inside the brainstem`,
+            `Atop the Kidneys`,
+            `Beneath the anterior pituitary`,
+            `Inside the hippocampus`
+          ],
+          ans: 1,
+          rationale: `The Lecture 13 diagram explicitly labels the Kidneys beneath the Adrenal gland (composed of outer Adrenal cortex and inner Adrenal medulla).`,
+          citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · "The Two 'Arms' of the Stress System"`
+        },
+        {
+          id: `q4_10`,
+          q: `Which pairing accurately matches Arm #1 and Arm #2 outputs in Lecture 13?`,
+          opts: [
+            `Arm #1 → Cortisol; Arm #2 → Adrenaline`,
+            `Arm #1 → Adrenaline (Adrenal medulla); Arm #2 → Cortisol (Adrenal cortex)`,
+            `Arm #1 → ACTH; Arm #2 → Sympathetic nervous system`,
+            `Arm #1 → Estrogen; Arm #2 → Testosterone`
+          ],
+          ans: 1,
+          rationale: `Arm #1 is the sympathetic neural pathway yielding Adrenaline from the inner adrenal medulla; Arm #2 is the ACTH endocrine pathway yielding Cortisol from the outer adrenal cortex.`,
+          citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · "The Two 'Arms' of the Stress System"`
+        }
+      ],
+      mod5: [
+        {
+          id: `q5_1`,
+          q: `According to Lecture 14, what is the most common reaction of adults exposed to traumatic events?`,
+          opts: [
+            `Chronic PTSD`,
+            `Resilience`,
+            `Pre-existing anxiety disorder`,
+            `Complete amnesia`
+          ],
+          ans: 1,
+          rationale: `Lecture 14 opens with: "The most common reaction of adults exposed to traumatic events is resilience!"`,
+          citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf · Trauma & Resilience Slide`
+        },
+        {
+          id: `q5_2`,
+          q: `Which factors are associated with developing PTSD in Lecture 14?`,
+          opts: [
+            `Number of traumatic events exposed to, pre-existing anxiety disorders, and early life adversity`,
+            `Only adult lifestyle choices and diet`,
+            `Viewing happy facial expressions`,
+            `Self-serving bias alone`
+          ],
+          ans: 0,
+          rationale: `PTSD is associated with traumatic event count, other pre-existing anxiety disorders, and a history of early life adversity or stressful experiences.`,
+          citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf · Trauma & Resilience Slide`
+        },
+        {
+          id: `q5_3`,
+          q: `What is described as a "major predictor" of who will develop PTSD?`,
+          opts: [
+            `A history of early life adversity or stressful experiences`,
+            `High testosterone levels`,
+            `Using the availability heuristic`,
+            `Having an optimistic attribution style`
+          ],
+          ans: 0,
+          rationale: `Lecture 14 bolds: "A history of early life adversity or stressful experiences is a major predictor of who will develop PTSD."`,
+          citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf · Trauma & Resilience Slide`
+        },
+        {
+          id: `q5_4`,
+          q: `Which two elements are labeled in "The Diathesis Stress Model & PTSD" in Lecture 14?`,
+          opts: [
+            `Id and Superego`,
+            `Genetic Predisposition and Childhood Adversity`,
+            `Adrenaline and Cortisol`,
+            `Beliefs and Predispositions to Act`
+          ],
+          ans: 1,
+          rationale: `The Diathesis-Stress Model & PTSD diagram labels Genetic Predisposition and Childhood Adversity.`,
+          citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf · "The Diathesis Stress Model & PTSD"`
+        },
+        {
+          id: `q5_5`,
+          q: `What mechanistic brain question does Lecture 14 pose regarding stressful or adverse early experiences?`,
+          opts: [
+            `Whether adverse events erase all long-term declarative memory`,
+            `Whether stressful/adverse events alter the structure and function of emotion circuits in the brain in a long-term manner`,
+            `Whether the pituitary stops releasing all hormones`,
+            `Whether humans lack an amygdala`
+          ],
+          ans: 1,
+          rationale: `Lecture 14 asks: "Do these stressful/adverse events alter the structure and function of emotion circuits in the brain in a long-term manner?"`,
+          citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf · Trauma & Resilience Slide`
+        },
+        {
+          id: `q5_6`,
+          q: `Who developed Cognitive-Behavioral Therapy (CBT), and when?`,
+          opts: [
+            `B.F. Skinner in the 1940s`,
+            `Psychiatrist Aaron Beck in the 1960s`,
+            `Sigmund Freud in the 1910s`,
+            `Abraham Maslow in the 1980s`
+          ],
+          ans: 1,
+          rationale: `The CBT slide states it was "Developed by psychiatrist Aaron Beck in the 1960s."`,
+          citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf · "Cognitive-Behavioral Therapy (CBT)"`
+        },
+        {
+          id: `q5_7`,
+          q: `What did Aaron Beck hypothesize causes and sustains psychological disorders?`,
+          opts: [
+            `Unresolved conflicts between the id and superego only`,
+            `Maladaptive thought and behavioral patterns`,
+            `Purely ovarian and testicular hormone imbalances`,
+            `Unavoidable genetic determinism`
+          ],
+          ans: 1,
+          rationale: `Beck hypothesized that psychological disorders are caused and sustained by maladaptive thought and behavioral patterns.`,
+          citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf · "Cognitive-Behavioral Therapy (CBT)"`
+        },
+        {
+          id: `q5_8`,
+          q: `What is Beck's famous framing of "symptoms" in CBT?`,
+          opts: [
+            `Symptoms are irrelevant distractions from childhood dreams`,
+            `The "symptoms" are the cause — treat the symptoms, and you treat the disorder!`,
+            `Symptoms cannot be treated empirically`,
+            `Symptoms disappear only after ego defense analysis`
+          ],
+          ans: 1,
+          rationale: `The slide emphasizes: "According to Beck, the 'symptoms' are the cause!" and "Treat the symptoms, and you treat the disorder!"`,
+          citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf · "Cognitive-Behavioral Therapy (CBT)"`
+        },
+        {
+          id: `q5_9`,
+          q: `Which two bodies of knowledge does CBT use to develop empirically-verified, targeted therapies?`,
+          opts: [
+            `Psychoanalytic dream theory and humanistic spirituality`,
+            `Cognitive psychology and associative learning theory`,
+            `Neuroanatomy and evolutionary anthropology`,
+            `Sociology and confirmation bias`
+          ],
+          ans: 1,
+          rationale: `CBT uses knowledge of cognitive psychology and associative learning theory to develop empirically-verified, targeted therapies.`,
+          citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf · "Cognitive-Behavioral Therapy (CBT)"`
+        },
+        {
+          id: `q5_10`,
+          q: `What three interconnected domains make up "The Vicious Cycle" in Lecture 14?`,
+          opts: [
+            `Beliefs, Emotions, and Discrimination`,
+            `Maladaptive Thinking, Affect, and Behavior`,
+            `Id, Ego, and Superego`,
+            `Hypothalamus, Pituitary, and Adrenal Cortex`
+          ],
+          ans: 1,
+          rationale: `The final CBT slide title is "The Vicious Cycle of Maladaptive Thinking, Affect & Behavior."`,
+          citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf · Final Slide`
+        }
+      ],
+      mod6: [
+        {
+          id: `q6_1`,
+          q: `Combining Lecture 12 and Lecture 13, how does Threat reach Cortisol release in the bloodstream?`,
+          opts: [
+            `Amygdala → Brainstem → Sympathetic → Adrenal medulla → Cortisol`,
+            `Threat/Amygdala → Hypothalamus → Anterior pituitary → ACTH → Adrenal cortex → Cortisol`,
+            `Hippocampus → Testes → Adrenal cortex → Cortisol`,
+            `Amygdala → Startle → Adrenal medulla → Cortisol`
+          ],
+          ans: 1,
+          rationale: `Lecture 12 notes Cortisol via HPA axis, and Lecture 13 maps Arm #2: Hypothalamus → Anterior pituitary → ACTH → Adrenal cortex → Cortisol.`,
+          citation: `Source: Lecture 12 - Emotion-2.pdf & Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf`
+        },
+        {
+          id: `q6_2`,
+          q: `Combining Lecture 12 and Lecture 13, which adrenal region releases Adrenaline during Threat/Sympathetic arousal?`,
+          opts: [
+            `Adrenal cortex (outer region)`,
+            `Adrenal medulla (inner region)`,
+            `Anterior pituitary gland`,
+            `Hippocampus`
+          ],
+          ans: 1,
+          rationale: `Lecture 12 links threat to Brainstem/Sympathetic arousal and Adrenaline, and Lecture 13 specifies Arm #1 terminates at the inner Adrenal medulla.`,
+          citation: `Source: Lecture 12 - Emotion-2.pdf & Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf`
+        },
+        {
+          id: `q6_3`,
+          q: `Which Lecture 12 study demonstrates that amygdala activation tracks graded fearful versus happy facial expressions?`,
+          opts: [
+            `Beck (1960s)`,
+            `Morris et al. (1996)`,
+            `Skinner (1990)`,
+            `Maslow (1954)`
+          ],
+          ans: 1,
+          rationale: `Morris et al. (1996) examined Amygdala Activation across 100%, 75%, and 25% Happy through Neutral to Fearful facial expressions.`,
+          citation: `Source: Lecture 12 - Emotion-2.pdf · Morris et al. (1996) Slides`
+        },
+        {
+          id: `q6_4`,
+          q: `How does Lecture 14's Diathesis-Stress Model connect to Lecture 12's emotion circuitry?`,
+          opts: [
+            `It asks whether genetic predisposition and childhood adversity alter emotion-circuit structure and function long-term`,
+            `It denies any involvement of brain emotion circuits in PTSD`,
+            `It attributes PTSD solely to the self-serving bias`,
+            `It replaces the amygdala with ego defense mechanisms`
+          ],
+          ans: 0,
+          rationale: `Lecture 14 asks whether early adversity and stressful events alter the structure and function of emotion circuits long-term.`,
+          citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf & Lecture 12 - Emotion-2.pdf`
+        },
+        {
+          id: `q6_5`,
+          q: `In Lecture 10, why do both actors and observers frequently miss situational causes of behavior?`,
+          opts: [
+            `Because situational causes never exist for other people`,
+            `Because examining situational factors that are not readily apparent requires "slow thinking"`,
+            `Because ACTH blocks social perception`,
+            `Because everyone is statistically above average`
+          ],
+          ans: 1,
+          rationale: `Lecture 10 emphasizes that uncovering non-obvious situational factors requires "slow thinking," even though situational causes usually exist for everyone's behavior.`,
+          citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · "The Actor-Observer Bias"`
+        },
+        {
+          id: `q6_6`,
+          q: `Contrast the Availability Heuristic and Confirmation Bias in sustaining Stereotypes (Lecture 10):`,
+          opts: [
+            `Availability relies on vivid cases instead of statistics; Confirmation ignores or misses counterexamples`,
+            `Availability relies on statistics; Confirmation seeks out counterexamples`,
+            `Both biases eliminate prejudice through slow thinking`,
+            `Availability governs behavior; Confirmation governs cortisol`
+          ],
+          ans: 0,
+          rationale: `Availability builds stereotypes from vivid cases rather than statistics, while Confirmation Bias overlooks counterexamples.`,
+          citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · "Prejudice is Reinforced By Multiple Cognitive Biases!"`
+        },
+        {
+          id: `q6_7`,
+          q: `Which two Personality & Treatment frameworks share an emphasis on learning and changeability rather than fixed inner traits?`,
+          opts: [
+            `Freud's Psychodynamic Theory and Personality "Types"`,
+            `Skinner's Behavioral Theory and Beck's Cognitive-Behavioral Therapy (CBT)`,
+            `Maslow's Humanistic Theory and Ego Defense Mechanisms`,
+            `Self-Serving Bias and Availability Heuristic`
+          ],
+          ans: 1,
+          rationale: `Skinner views personality as learned, changeable behavior shaped by reinforcement; Beck's CBT applies cognitive psychology and associative learning theory to modify maladaptive patterns.`,
+          citation: `Source: ally_overwrite_file_7563181176797322297.pdf & Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf`
+        },
+        {
+          id: `q6_8`,
+          q: `Which response is the MOST common outcome among adults exposed to traumatic events, and what role does CBT play when disorders persist?`,
+          opts: [
+            `PTSD is universal; CBT suppresses pituitary hormones`,
+            `Resilience is most common; when disorders persist, CBT targets the maladaptive Thinking–Affect–Behavior cycle`,
+            `Prejudice is most common; CBT strengthens ego defense mechanisms`,
+            `Startle extinction fails; CBT relies solely on Freudian analysis`
+          ],
+          ans: 1,
+          rationale: `Lecture 14 states resilience is the most common adult reaction to trauma, and when disorders develop, CBT treats symptoms by disrupting the maladaptive Thinking, Affect & Behavior cycle.`,
+          citation: `Source: Psych 100-F26-Lecture 14-Psychological Disorders & Treatment-Post.pdf`
+        },
+        {
+          id: `q6_9`,
+          q: `Which hormone class in Lecture 13 is specifically linked to regulating "male-typical" sexual/reproductive behavior and aggressive behavior?`,
+          opts: [
+            `Estrogen & Progesterone`,
+            `Testosterone`,
+            `ACTH`,
+            `Cortisol`
+          ],
+          ans: 1,
+          rationale: `Lecture 13 identifies Testosterone (from the testes) as regulating male-typical sexual/reproductive behavior and aggressive behavior.`,
+          citation: `Source: Psych 100-F26-Lecture 13 - Stress, Health & Resilience-Post.pdf · Testosterone Slide`
+        },
+        {
+          id: `q6_10`,
+          q: `In Lecture 10, if someone views an outgroup with fear and disgust, assumes negative stereotypes from vivid news stories, and refuses to hire them, which labels map each piece?`,
+          opts: [
+            `Fear/disgust = Emotions of Prejudice; Vivid news stereotype = Availability Heuristic; Refusal to hire = Discrimination`,
+            `Fear/disgust = Discrimination; Vivid news = Confirmation Bias; Refusal to hire = Self-Serving Bias`,
+            `All three are purely Actor-Observer dispositional errors`,
+            `All three are examples of HPA-axis Cortisol release`
+          ],
+          ans: 0,
+          rationale: `Lecture 10 defines Emotions (anger, envy, fear, disgust) as a component of Prejudice, vivid cases over statistics as Availability Heuristic, and unjustified selective behavior as Discrimination.`,
+          citation: `Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · Prejudice & Cognitive Biases Slides`
+        }
+      ]
+    };
+
+    // =========================================================================
+    // PERSISTED STATE & DEFAULTS
+    // =========================================================================
+    function formatDateISO(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, `0`);
+      const day = String(d.getDate()).padStart(2, `0`);
+      return `${y}-${m}-${day}`;
+    }
+
+    function getTodayMidnight() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
+    function getDefaultExamDate() {
+      const d = getTodayMidnight();
+      d.setDate(d.getDate() + 14);
+      return formatDateISO(d);
+    }
+
+    let appState = {
+      activeModuleId: `mod1`,
+      unlockedCount: 1, // 1..6 (mod1 starts unlocked)
+      completedChunks: {}, // { c1a: true }
+      recallState: {}, // { r1_1: 'mastered' | 'flagged' }
+      recallRevealed: {}, // { r1_1: true }
+      quizBestScores: {}, // { mod1: 90 }
+      quizMode: `mod1`, // 'mod1'..'mod6' or 'mock'
+      quizAnswers: {}, // { qId: optionIndex }
+      quizCurrentIndex: 0,
+      quizSubmitted: false,
+      examDate: getDefaultExamDate(),
+      scheduleDone: {}, // { 'day-1': true }
+      // Interactive concept lab state
+      labMod1Tab: `psychodynamic`,
+      labMod2Branch: `behavioral`,
+      labMod2MorphIdx: 3, // Neutral
+      labMod3Role: `actor`,
+      labMod3Outcome: `good`,
+      labMod4Arm: `arm1`,
+      labMod5Node: `thinking`,
+      labMod6Focus: `neural`
+    };
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback if host rejects
+        }
+      }
+    }
+
+    function getModuleIndex(modId) {
+      return MODULES.findIndex((m) => m.id === modId);
+    }
+
+    function isModuleUnlocked(modId) {
+      const idx = getModuleIndex(modId);
+      return idx >= 0 && idx < appState.unlockedCount;
+    }
+
+    // =========================================================================
+    // HELPER: COMPUTE WEAK AREAS & SCHEDULE
+    // =========================================================================
+    function getWeakAreas() {
+      const weak = [];
+      MODULES.forEach((mod) => {
+        const flaggedRecall = mod.recall.filter((r) => appState.recallState[r.id] === `flagged`);
+        const score = appState.quizBestScores[mod.id];
+        const failedQuiz = typeof score === `number` && score < 90;
+        if (flaggedRecall.length > 0 || failedQuiz) {
+          weak.push({
+            modId: mod.id,
+            modNum: mod.num,
+            shortTitle: mod.shortTitle,
+            flaggedCount: flaggedRecall.length,
+            bestScore: typeof score === `number` ? score : null
+          });
+        }
+      });
+      return weak;
+    }
+
+    function getMockQuestions() {
+      const list = [];
+      MODULES.forEach((mod) => {
+        const bank = QUIZ_BANK[mod.id] || [];
+        // 4 representative questions per module = 24-question Full Mock Exam
+        [0, 2, 5, 8].forEach((idx) => {
+          if (bank[idx]) {
+            list.push({
+              ...bank[idx],
+              id: `mock_${bank[idx].id}`,
+              moduleLabel: `Module ${mod.num}`
+            });
+          }
+        });
+      });
+      return list;
+    }
+
+    function getActiveQuizQuestions() {
+      if (appState.quizMode === `mock`) {
+        return getMockQuestions();
+      }
+      return QUIZ_BANK[appState.quizMode] || QUIZ_BANK.mod1;
+    }
+
+    // =========================================================================
+    // RENDER: KPI STRIP & MODULE ROADMAP
+    // =========================================================================
+    function renderKPIs() {
+      const unlockedEl = document.getElementById(`kpi-unlocked`);
+      const chunksEl = document.getElementById(`kpi-chunks`);
+      const recallEl = document.getElementById(`kpi-recall`);
+      const weakSubEl = document.getElementById(`kpi-weak-sub`);
+      const cdEl = document.getElementById(`kpi-countdown`);
+      const cdSubEl = document.getElementById(`kpi-countdown-sub`);
+
+      const doneChunks = Object.values(appState.completedChunks).filter(Boolean).length;
+      const masteredRecall = Object.values(appState.recallState).filter((v) => v === `mastered`).length;
+      const flaggedRecall = Object.values(appState.recallState).filter((v) => v === `flagged`).length;
+
+      if (unlockedEl) unlockedEl.textContent = `${appState.unlockedCount} / 6`;
+      if (chunksEl) chunksEl.textContent = `${doneChunks} / 12`;
+      if (recallEl) recallEl.textContent = `${masteredRecall} / 18`;
+      if (weakSubEl) weakSubEl.textContent = `${flaggedRecall} item${flaggedRecall === 1 ? `` : `s`} flagged for weak-area drill`;
+
+      const daysLeft = getDaysUntilExam();
+      if (cdEl) cdEl.textContent = daysLeft === 1 ? `1 Day` : `${daysLeft} Days`;
+      if (cdSubEl) {
+        if (daysLeft <= 0) {
+          cdSubEl.textContent = `Exam date reached or passed — review mode`;
+        } else if (daysLeft <= 4) {
+          cdSubEl.textContent = `Inside Final 4-Day Taper Window`;
+        } else {
+          cdSubEl.textContent = `${daysLeft - 4} content days + 4 taper days`;
+        }
+      }
+    }
+
+    function renderRoadmap() {
+      const rail = document.getElementById(`module-rail`);
+      if (!rail) return;
+
+      rail.innerHTML = MODULES.map((mod, idx) => {
+        const unlocked = idx < appState.unlockedCount;
+        const active = appState.activeModuleId === mod.id;
+        const best = appState.quizBestScores[mod.id];
+        const chunksDone = mod.chunks.filter((c) => appState.completedChunks[c.id]).length;
+
+        let statusTag = ``;
+        if (!unlocked) {
+          statusTag = `<span class="tag tag-neutral">Locked · 90% Gate</span>`;
+        } else if (typeof best === `number` && best >= 90) {
+          statusTag = `<span class="tag tag-positive">Mastered · ${best}%</span>`;
+        } else {
+          statusTag = `<span class="tag tag-slate">Unlocked</span>`;
+        }
+
+        return `
+          <button
+            type="button"
+            class="module-tile ${active ? `is-active` : ``} ${unlocked ? `` : `is-locked`}"
+            onclick="selectModule('${mod.id}')"
+            aria-pressed="${active ? `true` : `false`}">
+            <div>
+              <div class="module-tile-head">
+                <span class="index-num">MODULE ${mod.num}</span>
+                ${statusTag}
+              </div>
+              <div class="module-tile-title" style="margin-top: var(--space-xs);">${mod.shortTitle}</div>
+            </div>
+            <div class="module-tile-foot">
+              <span>Chunks: ${chunksDone}/2</span>
+              <span>Quiz: ${typeof best === `number` ? `${best}%` : `—`}</span>
+            </div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    let pendingRequiredModId = `mod1`;
+
+    function selectModule(modId) {
+      const idx = getModuleIndex(modId);
+      const notice = document.getElementById(`gate-notice`);
+      const noticeText = document.getElementById(`gate-notice-text`);
+
+      if (idx >= appState.unlockedCount) {
+        const prereq = MODULES[appState.unlockedCount - 1];
+        pendingRequiredModId = prereq.id;
+        if (notice && noticeText) {
+          noticeText.innerHTML = `<strong>Module ${MODULES[idx].num} (${MODULES[idx].shortTitle}) is locked.</strong> Achieve at least <strong>90% (9/10)</strong> on <strong>Module ${prereq.num}: ${prereq.shortTitle}</strong> in Quiz Studio to unlock it.`;
+          notice.classList.add(`is-visible`);
+        }
+        return;
+      }
+
+      if (notice) notice.classList.remove(`is-visible`);
+      appState.activeModuleId = modId;
+      saveState();
+      renderRoadmap();
+      renderActiveModule();
+    }
+
+    function jumpToRequiredQuiz() {
+      selectQuizMode(pendingRequiredModId);
+      const el = document.getElementById(`quiz-studio`);
+      if (el) el.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function launchActiveModuleQuiz() {
+      selectQuizMode(appState.activeModuleId);
+      const el = document.getElementById(`quiz-studio`);
+      if (el) el.scrollIntoView({ behavior: `smooth` });
+    }
+
+    // =========================================================================
+    // RENDER: ACTIVE MODULE CANVAS, CHUNKS, MNEMONICS, CONCEPT LAB & RECALL
+    // =========================================================================
+    function renderActiveModule() {
+      const mod = MODULES.find((m) => m.id === appState.activeModuleId) || MODULES[0];
+      const pill = document.getElementById(`active-mod-pill`);
+      const src = document.getElementById(`active-mod-source`);
+      const heading = document.getElementById(`study-heading`);
+      const sub = document.getElementById(`active-mod-subtitle`);
+
+      if (pill) pill.textContent = `MODULE ${mod.num}`;
+      if (src) src.textContent = `Source: ${mod.sourceFile}`;
+      if (heading) heading.textContent = mod.title;
+      if (sub) sub.textContent = mod.subtitle;
+
+      renderChunks(mod);
+      renderHooks(mod);
+      renderConceptLab(mod);
+      renderRecall(mod);
+    }
+
+    function renderChunks(mod) {
+      const container = document.getElementById(`chunks-container`);
+      if (!container) return;
+
+      container.innerHTML = mod.chunks.map((chunk) => {
+        const done = !!appState.completedChunks[chunk.id];
+        return `
+          <article class="chunk-card ${done ? `is-done` : ``}" id="chunk-${chunk.id}">
+            <div class="chunk-header">
+              <div>
+                <span class="tag ${done ? `tag-positive` : `tag-gold`}">${chunk.label}</span>
+                <h3 class="subhead-title" style="margin-top: var(--space-xs);">${chunk.title}</h3>
+              </div>
+              <button
+                type="button"
+                class="btn ${done ? `btn-primary` : `btn-secondary`} btn-sm"
+                onclick="toggleChunkDone('${chunk.id}')">
+                ${done ? `Completed` : `Mark Chunk Complete`}
+              </button>
+            </div>
+            <ul class="chunk-points">
+              ${chunk.points.map((pt) => `<li>${pt}</li>`).join(``)}
+            </ul>
+            <div class="source-note">${chunk.citation}</div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleChunkDone(chunkId) {
+      appState.completedChunks[chunkId] = !appState.completedChunks[chunkId];
+      saveState();
+      renderKPIs();
+      renderRoadmap();
+      renderActiveModule();
+    }
+
+    function renderHooks(mod) {
+      const container = document.getElementById(`hooks-container`);
+      if (!container) return;
+      container.innerHTML = mod.hooks.map((h) => `
+        <div class="hook-item">
+          <div class="hook-code">${h.code}</div>
+          <div style="font-size: 0.9rem;">${h.text}</div>
+        </div>
+      `).join(``);
+    }
+
+    function renderConceptLab(mod) {
+      const container = document.getElementById(`concept-lab-container`);
+      if (!container) return;
+
+      if (mod.id === `mod1`) {
+        const tabs = [
+          { id: `psychodynamic`, label: `Psychodynamic (Freud)` },
+          { id: `behavioral`, label: `Behavioral (Skinner)` },
+          { id: `humanistic`, label: `Humanistic (Maslow)` }
+        ];
+        const details = {
+          psychodynamic: {
+            heading: `Classical Psychodynamic Theory (Freud's Psychoanalytic Theory)`,
+            bullets: [
+              `Mind Structure: Dynamic interplay between 3 distinct areas — the "id", the "ego", and the "superego".`,
+              `Conflict Resolution: Conflicts between divisions of the mind are resolved by ego defense mechanisms.`,
+              `Source Scope Note: Slide excerpt notes "Personality develops in..." without listing additional stages; stick to the 3 divisions and ego defense mechanisms.`
+            ],
+            cite: `Source: ally_overwrite_file_7563181176797322297.pdf · Classical Psychodynamic Theory`
+          },
+          behavioral: {
+            heading: `Behavioral Theory (B.F. Skinner, 1904–1990)`,
+            bullets: [
+              `Definition: "Personality" is a collection of behaviors governed by the laws of learning and based on a lifetime of experiences shaped by reinforcement (e.g., incentives).`,
+              `Core Principle: "Personality is acquired, and, like any other behavior, is changeable!"`,
+              `Slide Quote: "I have no personality!" — B.F. Skinner (1904–1990).`
+            ],
+            cite: `Source: ally_overwrite_file_7563181176797322297.pdf · Behavioral Theory`
+          },
+          humanistic: {
+            heading: `Humanistic Theories (Abraham Maslow)`,
+            bullets: [
+              `Motivation Span: Human motivations range from the biological to the spiritual.`,
+              `Growth Trajectory: Each of us is designed to develop into a competent, fulfilled, and compassionate human being.`,
+              `Source Scope Note: Excerpt concludes at "...provided that we have a", without listing external stages.`
+            ],
+            cite: `Source: ally_overwrite_file_7563181176797322297.pdf · Humanistic Theories`
+          }
+        };
+        const cur = details[appState.labMod1Tab] || details.psychodynamic;
+        container.innerHTML = `
+          <div class="index-num">INTERACTIVE SOURCE EXPLORER · GRAND THEORIES COMPARATOR</div>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">Compare the Three Grand Theories Side-by-Side</h3>
+          <div class="pill-tabs">
+            ${tabs.map((t) => `<button type="button" class="pill-tab ${appState.labMod1Tab === t.id ? `is-selected` : ``}" onclick="setLabMod1('${t.id}')">${t.label}</button>`).join(``)}
+          </div>
+          <div class="lab-output">
+            <strong>${cur.heading}</strong>
+            <ul class="chunk-points" style="margin-top: var(--space-sm);">
+              ${cur.bullets.map((b) => `<li>${b}</li>`).join(``)}
+            </ul>
+            <div class="source-note">${cur.cite}</div>
+          </div>
+        `;
+      } else if (mod.id === `mod2`) {
+        const b = appState.labMod2Branch;
+        const morphLabels = [`100% Happy`, `75% Happy`, `25% Happy`, `Neutral`, `25% Fearful`, `75% Fearful`, `100% Fearful`];
+        const mIdx = Math.max(0, Math.min(6, Number(appState.labMod2MorphIdx) || 0));
+        const branchDetails = {
+          behavioral: `Behavioral Reactions: Amygdala drives Startle and Fearful facial expressions.`,
+          brainstem: `Brainstem → Sympathetic Arousal: drives Heart Rate, Sweating, Blood Pressure, and Respiration.`,
+          hormone: `Stress Hormone Release: Cortisol (via HPA axis) and Adrenaline (via hypothalamus).`
+        };
+
+        container.innerHTML = `
+          <div class="index-num">INTERACTIVE SOURCE EXPLORER · LECTURE 12 THREAT &amp; FACIAL MORPH</div>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">Trace Amygdala Threat Pathways &amp; Morris et al. (1996) Stimulus Range</h3>
+          <div class="pill-tabs">
+            <button type="button" class="pill-tab ${b === `behavioral` ? `is-selected` : ``}" onclick="setLabMod2Branch('behavioral')">1. Behavioral Reactions</button>
+            <button type="button" class="pill-tab ${b === `brainstem` ? `is-selected` : ``}" onclick="setLabMod2Branch('brainstem')">2. Brainstem / Sympathetic</button>
+            <button type="button" class="pill-tab ${b === `hormone` ? `is-selected` : ``}" onclick="setLabMod2Branch('hormone')">3. Stress Hormone Release</button>
+          </div>
+          <div class="lab-output" style="margin-bottom: var(--space-md);">
+            <svg class="schematic-svg" viewBox="0 0 640 200" aria-hidden="true">
+              <rect x="20" y="75" width="90" height="46" rx="4" class="svg-box-gold"></rect>
+              <text x="65" y="103" text-anchor="middle" class="svg-text-head">THREAT</text>
+
+              <line x1="110" y1="98" x2="165" y2="98" class="svg-line-active"></line>
+
+              <rect x="165" y="45" width="120" height="46" rx="4" class="svg-box-active"></rect>
+              <text x="225" y="72" text-anchor="middle" class="svg-text-head">Amygdala</text>
+
+              <rect x="165" y="110" width="120" height="40" rx="4" class="svg-box"></rect>
+              <text x="225" y="135" text-anchor="middle" class="svg-text-meta">Hippocampus</text>
+
+              <line x1="285" y1="68" x2="360" y2="34" class="${b === `behavioral` ? `svg-line-active` : `svg-line`}"></line>
+              <line x1="285" y1="68" x2="360" y2="98" class="${b === `brainstem` ? `svg-line-active` : `svg-line`}"></line>
+              <line x1="285" y1="68" x2="360" y2="162" class="${b === `hormone` ? `svg-line-active` : `svg-line`}"></line>
+
+              <rect x="360" y="12" width="260" height="44" rx="4" class="${b === `behavioral` ? `svg-box-active` : `svg-box`}"></rect>
+              <text x="490" y="31" text-anchor="middle" class="svg-text-head">Behavioral Reactions</text>
+              <text x="490" y="47" text-anchor="middle" class="svg-text-meta">Startle · Fearful facial expressions</text>
+
+              <rect x="360" y="76" width="260" height="44" rx="4" class="${b === `brainstem` ? `svg-box-active` : `svg-box`}"></rect>
+              <text x="490" y="95" text-anchor="middle" class="svg-text-head">Brainstem (Sympathetic)</text>
+              <text x="490" y="111" text-anchor="middle" class="svg-text-meta">HR · Sweating · BP · Respiration</text>
+
+              <rect x="360" y="140" width="260" height="44" rx="4" class="${b === `hormone` ? `svg-box-active` : `svg-box`}"></rect>
+              <text x="490" y="159" text-anchor="middle" class="svg-text-head">Stress Hormone Release</text>
+              <text x="490" y="175" text-anchor="middle" class="svg-text-meta">Cortisol (HPA) · Adrenaline (Hypothal.)</text>
+            </svg>
+            <p style="margin: var(--space-sm) 0 0 0;"><strong>Active Pathway:</strong> ${branchDetails[b]}</p>
+          </div>
+          <div class="lab-output">
+            <label for="morph-slider" class="field-label">Morris et al. (1996) Facial Expression Continuum: <span style="color: var(--secondary);">${morphLabels[mIdx]}</span></label>
+            <input id="morph-slider" type="range" min="0" max="6" step="1" value="${mIdx}" class="range-input" oninput="setLabMod2Morph(this.value)">
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-label); font-size: 0.72rem; color: var(--on-surface-variant);">
+              <span>100% Happy</span>
+              <span>Neutral</span>
+              <span>100% Fearful</span>
+            </div>
+            <div class="source-note">Source: Lecture 12 - Emotion-2.pdf · Morris et al. (1996) stimulus labels &amp; Threat diagram</div>
+          </div>
+        `;
+      } else if (mod.id === `mod3`) {
+        const role = appState.labMod3Role;
+        const outcome = appState.labMod3Outcome;
+        let attribution = ``;
+        if (role === `actor` && outcome === `good`) {
+          attribution = `Dispositional Causes — as the actor, we attribute our good behavior to personal traits or effort.`;
+        } else if (role === `actor` && outcome === `bad`) {
+          attribution = `Situational Causes — as the actor, we attribute our bad behavior to external circumstances, bad luck, or others.`;
+        } else if (role === `observer` && outcome === `good`) {
+          attribution = `Situational Causes — as the observer, we find a way to attribute others' good behavior to situational luck or circumstances.`;
+        } else {
+          attribution = `Dispositional Causes — as the observer, we tend to attribute others' bad behavior to their personal disposition.`;
+        }
+        container.innerHTML = `
+          <div class="index-num">INTERACTIVE SOURCE EXPLORER · ACTOR-OBSERVER SWITCHBOARD</div>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">Test How Perspective Flips Dispositional vs. Situational Causes</h3>
+          <div class="pill-tabs">
+            <button type="button" class="pill-tab ${role === `actor` ? `is-selected` : ``}" onclick="setLabMod3('actor', '${outcome}')">Perspective: Actor (Self)</button>
+            <button type="button" class="pill-tab ${role === `observer` ? `is-selected` : ``}" onclick="setLabMod3('observer', '${outcome}')">Perspective: Observer (Other)</button>
+            <button type="button" class="pill-tab ${outcome === `good` ? `is-selected` : ``}" onclick="setLabMod3('${role}', 'good')">Good Behavior</button>
+            <button type="button" class="pill-tab ${outcome === `bad` ? `is-selected` : ``}" onclick="setLabMod3('${role}', 'bad')">Bad Behavior</button>
+          </div>
+          <div class="lab-output">
+            <div class="tag tag-gold" style="margin-bottom: var(--space-xs);">${role.toUpperCase()} · ${outcome.toUpperCase()} BEHAVIOR</div>
+            <p style="margin: 0;"><strong>Default Bias Attribution:</strong> ${attribution}</p>
+            <p style="margin: var(--space-sm) 0 0 0; color: var(--secondary); font-weight: 600;">Lecture 10 Reminder: "Examination of situational factors, if they are not readily apparent, requires 'slow thinking'!" There are usually always situational causes for both our own and others' behavior.</p>
+            <div class="source-note">Source: Psych 100-F26-Lecture 10-Social Psychology-Smallest-Post - Copy.pdf · "The Actor-Observer Bias"</div>
+          </div>
+        `;
+      } else if (mod.id === `mod4`) {
+        const arm = appState.labMod4Arm;
+        const armCopy = arm === `arm1`
+          ? `ARM #1 (Sympathetic Route): Hypothalamus → Brainstem → Sympathetic nervous system → Adrenal medulla (inner region) → Adrenaline released into the bloodstream.`
+          : `ARM #2 (HPA Endocrine Route): Hypothalamus signal to Anterior pituitary gland → ACTH (throughout the body) → Adrenal cortex (outer region) → Cortisol released into the bloodstream.`;
+        container.innerHTML = `
+          <div class="index-num">INTERACTIVE SOURCE EXPLORER · TWO "ARMS" OF THE STRESS SYSTEM</div>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">Compare Arm #1 (Adrenal Medulla) vs. Arm #2 (Adrenal Cortex)</h3>
+          <div class="pill-tabs">
+            <button type="button" class="pill-tab ${arm === `arm1` ? `is-selected` : ``}" onclick="setLabMod4('arm1')">ARM #1: Sympathetic → Adrenaline</button>
+            <button type="button" class="pill-tab ${arm === `arm2` ? `is-selected` : ``}" onclick="setLabMod4('arm2')">ARM #2: Pituitary ACTH → Cortisol</button>
+          </div>
+          <div class="lab-output">
+            <svg class="schematic-svg" viewBox="0 0 640 190" aria-hidden="true">
+              <rect x="240" y="10" width="160" height="36" rx="4" class="svg-box-gold"></rect>
+              <text x="320" y="33" text-anchor="middle" class="svg-text-head">Hypothalamus</text>
+
+              <line x1="280" y1="46" x2="150" y2="70" class="${arm === `arm1` ? `svg-line-active` : `svg-line`}"></line>
+              <line x1="360" y1="46" x2="490" y2="70" class="${arm === `arm2` ? `svg-line-active` : `svg-line`}"></line>
+
+              <rect x="30" y="70" width="240" height="44" rx="4" class="${arm === `arm1` ? `svg-box-active` : `svg-box`}"></rect>
+              <text x="150" y="89" text-anchor="middle" class="svg-text-head">ARM #1: Brainstem → Sympathetic</text>
+              <text x="150" y="105" text-anchor="middle" class="svg-text-meta">Fast neural signal to Adrenal medulla</text>
+
+              <rect x="370" y="70" width="240" height="44" rx="4" class="${arm === `arm2` ? `svg-box-active` : `svg-box`}"></rect>
+              <text x="490" y="89" text-anchor="middle" class="svg-text-head">ARM #2: Anterior Pituitary → ACTH</text>
+              <text x="490" y="105" text-anchor="middle" class="svg-text-meta">Hormone signal to Adrenal cortex</text>
+
+              <line x1="150" y1="114" x2="150" y2="134" class="${arm === `arm1` ? `svg-line-active` : `svg-line`}"></line>
+              <line x1="490" y1="114" x2="490" y2="134" class="${arm === `arm2` ? `svg-line-active` : `svg-line`}"></line>
+
+              <rect x="30" y="134" width="240" height="44" rx="4" class="${arm === `arm1` ? `svg-box-active` : `svg-box`}"></rect>
+              <text x="150" y="153" text-anchor="middle" class="svg-text-head">Adrenal Medulla (Inner Region)</text>
+              <text x="150" y="169" text-anchor="middle" class="svg-text-meta">Adrenaline released into bloodstream</text>
+
+              <rect x="370" y="134" width="240" height="44" rx="4" class="${arm === `arm2` ? `svg-box-active` : `svg-box`}"></rect>
+              <text x="490" y="153" text-anchor="middle" class="svg-text-head">Adrenal Cortex (Outer Region)</text>
+              <text x="490" y="169" text-anchor="middle" class="svg-text-meta">Cortisol released into bloodstream</text>
+            </svg>
+            <p style="margin: var(--space-sm) 0 0 0;"><strong>${armCopy}</strong></p>
+            <div class="source-note">Source: Psych 100-F26-Lecture 13 - Stress, Health &amp; Resilience-Post.pdf · "The Two 'Arms' of the Stress System"</div>
+          </div>
+        `;
+      } else if (mod.id === `mod5`) {
+        const node = appState.labMod5Node;
+        const nodeText = {
+          thinking: `Maladaptive Thinking: Beck (1960s) proposed disorders are sustained by maladaptive thought patterns — cognitive psychology tools help interrupt these distorted patterns directly.`,
+          affect: `Maladaptive Affect: Distressing emotional states feed back into negative thinking and avoidance behaviors; treating the active symptoms treats the disorder.`,
+          behavior: `Maladaptive Behavior: Associative learning theory guides empirically-verified behavioral interventions to break the reinforcing loop.`
+        };
+        container.innerHTML = `
+          <div class="index-num">INTERACTIVE SOURCE EXPLORER · BECK'S VICIOUS CYCLE (CBT)</div>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">Inspect the Three Nodes of Maladaptive Thinking, Affect &amp; Behavior</h3>
+          <div class="pill-tabs">
+            <button type="button" class="pill-tab ${node === `thinking` ? `is-selected` : ``}" onclick="setLabMod5('thinking')">1. Thinking</button>
+            <button type="button" class="pill-tab ${node === `affect` ? `is-selected` : ``}" onclick="setLabMod5('affect')">2. Affect</button>
+            <button type="button" class="pill-tab ${node === `behavior` ? `is-selected` : ``}" onclick="setLabMod5('behavior')">3. Behavior</button>
+          </div>
+          <div class="lab-output">
+            <p style="margin: 0;"><strong>${nodeText[node]}</strong></p>
+            <p style="margin: var(--space-sm) 0 0 0; color: var(--secondary); font-weight: 600;">Beck's Core Principle (1960s): "The 'symptoms' are the cause! Treat the symptoms, and you treat the disorder!"</p>
+            <div class="source-note">Source: Psych 100-F26-Lecture 14-Psychological Disorders &amp; Treatment-Post.pdf · CBT &amp; Vicious Cycle Slides</div>
+          </div>
+        `;
+      } else {
+        const focus = appState.labMod6Focus;
+        const copy = focus === `neural`
+          ? `Neural-Endocrine Synthesis: Threat activates Amygdala & Hippocampus (Lec 12) → Sympathetic Arm #1 (Adrenal medulla → Adrenaline) and HPA Arm #2 (Anterior pituitary → ACTH → Adrenal cortex → Cortisol) (Lec 13). Lecture 14 adds the Diathesis-Stress question: whether early-life adversity + genetic predisposition alter emotion circuits long-term.`
+          : `Cognitive-Learning Synthesis: Unchecked Thinking Habits (Self-Serving Bias, Actor-Observer Bias, Availability Heuristic, Confirmation Bias in Lec 10) contrast with deliberate "slow thinking." Likewise, CBT (Beck, 1960s in Lec 14) unites cognitive psychology and associative learning theory — echoing Skinner's view that learned patterns are changeable.`;
+        container.innerHTML = `
+          <div class="index-num">INTERACTIVE SOURCE EXPLORER · PS5 CROSS-LECTURE SYNTHESIS</div>
+          <h3 class="subhead-title" style="margin-top: var(--space-xs);">Bridge Biological Stress/Emotion Circuits with Cognitive &amp; Learning Mechanisms</h3>
+          <div class="pill-tabs">
+            <button type="button" class="pill-tab ${focus === `neural` ? `is-selected` : ``}" onclick="setLabMod6('neural')">Neural &amp; Endocrine Axis (Lec 12–14)</button>
+            <button type="button" class="pill-tab ${focus === `cognitive` ? `is-selected` : ``}" onclick="setLabMod6('cognitive')">Cognitive Habits &amp; Learning (Lec 10, 14, Personality)</button>
+          </div>
+          <div class="lab-output">
+            <p style="margin: 0;">${copy}</p>
+            <div class="source-note">Source: Strictly synthesized from uploaded Lectures 10, 12, 13, 14 &amp; Personality slides</div>
+          </div>
+        `;
+      }
+    }
+
+    function setLabMod1(val) { appState.labMod1Tab = val; saveState(); renderConceptLab(MODULES[0]); }
+    function setLabMod2Branch(val) { appState.labMod2Branch = val; saveState(); renderConceptLab(MODULES[1]); }
+    function setLabMod2Morph(val) { appState.labMod2MorphIdx = Number(val); saveState(); renderConceptLab(MODULES[1]); }
+    function setLabMod3(role, outcome) { appState.labMod3Role = role; appState.labMod3Outcome = outcome; saveState(); renderConceptLab(MODULES[2]); }
+    function setLabMod4(val) { appState.labMod4Arm = val; saveState(); renderConceptLab(MODULES[3]); }
+    function setLabMod5(val) { appState.labMod5Node = val; saveState(); renderConceptLab(MODULES[4]); }
+    function setLabMod6(val) { appState.labMod6Focus = val; saveState(); renderConceptLab(MODULES[5]); }
+
+    function renderRecall(mod) {
+      const container = document.getElementById(`recall-container`);
+      if (!container) return;
+
+      container.innerHTML = mod.recall.map((item, idx) => {
+        const revealed = !!appState.recallRevealed[item.id];
+        const status = appState.recallState[item.id] || ``;
+        return `
+          <article class="recall-card ${status === `mastered` ? `is-mastered` : status === `flagged` ? `is-flagged` : ``}">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs); margin-bottom: var(--space-xs);">
+                <span class="index-num">CHECKPOINT 0${idx + 1}</span>
+                ${status === `mastered` ? `<span class="tag tag-positive">Mastered</span>` : status === `flagged` ? `<span class="tag tag-error">Weak Area Flagged</span>` : `<span class="tag tag-neutral">Unrated</span>`}
+              </div>
+              <p style="margin: 0; font-weight: 600;">${item.prompt}</p>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-secondary btn-sm" style="width: 100%;" onclick="toggleRecallReveal('${item.id}')">
+                ${revealed ? `Hide Answer &amp; Rationale` : `Reveal Answer &amp; Rationale`}
+              </button>
+
+              <div class="recall-answer ${revealed ? `is-open` : ``}" style="margin-top: var(--space-sm);">
+                <p style="margin: 0 0 var(--space-xs) 0;"><strong>Model Answer:</strong> ${item.answer}</p>
+                <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);"><strong>Rationale:</strong> ${item.rationale}</p>
+                <div class="citation-line">${item.citation}</div>
+                <div class="btn-row" style="margin-top: var(--space-sm);">
+                  <button type="button" class="btn ${status === `mastered` ? `btn-primary` : `btn-secondary`} btn-sm" onclick="rateRecall('${item.id}', 'mastered')">Got It</button>
+                  <button type="button" class="btn ${status === `flagged` ? `btn-danger-outline` : `btn-secondary`} btn-sm" onclick="rateRecall('${item.id}', 'flagged')">Flag Weak Area</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleRecallReveal(recallId) {
+      appState.recallRevealed[recallId] = !appState.recallRevealed[recallId];
+      saveState();
+      renderActiveModule();
+    }
+
+    function rateRecall(recallId, rating) {
+      appState.recallState[recallId] = rating;
+      saveState();
+      renderKPIs();
+      renderActiveModule();
+      renderPlanner();
+    }
+
+    // =========================================================================
+    // QUIZ STUDIO (90% UNLOCK GATE + 24-Q FULL MOCK EXAM)
+    // =========================================================================
+    function renderQuizSelector() {
+      const container = document.getElementById(`quiz-selector`);
+      if (!container) return;
+
+      const modBtns = MODULES.map((mod, idx) => {
+        const unlocked = idx < appState.unlockedCount;
+        const active = appState.quizMode === mod.id;
+        const best = appState.quizBestScores[mod.id];
+        const badge = typeof best === `number` ? ` (${best}%)` : unlocked ? `` : ` [Locked]`;
+        return `
+          <button
+            type="button"
+            class="quiz-mode-btn ${active ? `is-active` : ``} ${unlocked ? `` : `is-locked`}"
+            onclick="selectQuizMode('${mod.id}')">
+            Module ${mod.num}${badge}
+          </button>
+        `;
+      }).join(``);
+
+      const mockActive = appState.quizMode === `mock`;
+      const mockBtn = `
+        <button
+          type="button"
+          class="quiz-mode-btn ${mockActive ? `is-active` : ``}"
+          onclick="selectQuizMode('mock')">
+          Full Mock Exam (24 Qs · All Modules)
+        </button>
+      `;
+
+      container.innerHTML = modBtns + mockBtn;
+    }
+
+    function selectQuizMode(mode) {
+      if (mode !== `mock`) {
+        const idx = getModuleIndex(mode);
+        if (idx >= appState.unlockedCount) {
+          const prereq = MODULES[appState.unlockedCount - 1];
+          const body = document.getElementById(`quiz-body`);
+          if (body) {
+            body.innerHTML = `
+              <div class="quiz-results-banner is-fail">
+                <strong>Module ${MODULES[idx].num} Quiz is Locked.</strong>
+                <p style="margin: var(--space-xs) 0 0 0;">You must achieve at least <strong>90% (9/10)</strong> on <strong>Module ${prereq.num}: ${prereq.shortTitle}</strong> before unlocking Module ${MODULES[idx].num}.</p>
+                <div style="margin-top: var(--space-md);">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="selectQuizMode('${prereq.id}')">Load Module ${prereq.num} Quiz Now</button>
+                </div>
+              </div>
+            `;
+          }
+          return;
+        }
+      }
+
+      appState.quizMode = mode;
+      appState.quizAnswers = {};
+      appState.quizCurrentIndex = 0;
+      appState.quizSubmitted = false;
+      saveState();
+      renderQuizSelector();
+      renderQuizBody();
+    }
+
+    function renderQuizBody() {
+      const container = document.getElementById(`quiz-body`);
+      if (!container) return;
+
+      const questions = getActiveQuizQuestions();
+      const total = questions.length;
+      const curIdx = Math.max(0, Math.min(total - 1, appState.quizCurrentIndex || 0));
+      const curQ = questions[curIdx];
+      const answeredCount = questions.filter((q) => typeof appState.quizAnswers[q.id] === `number`).length;
+
+      let summaryHtml = ``;
+      if (appState.quizSubmitted) {
+        let correctCount = 0;
+        questions.forEach((q) => {
+          if (appState.quizAnswers[q.id] === q.ans) correctCount += 1;
+        });
+        const pct = Math.round((correctCount / total) * 100);
+        const passed = pct >= 90;
+        const isMock = appState.quizMode === `mock`;
+
+        let unlockMsg = ``;
+        if (!isMock) {
+          const mIdx = getModuleIndex(appState.quizMode);
+          if (passed && mIdx + 1 === appState.unlockedCount && appState.unlockedCount < MODULES.length) {
+            unlockMsg = ` Next unit unlocked!`;
+          } else if (passed) {
+            unlockMsg = ` Mastery threshold satisfied (≥ 90%).`;
+          } else {
+            unlockMsg = ` Strict 90% (${Math.ceil(total * 0.9)}/${total}) required to unlock the next section. Review the rationales below and retry.`;
+          }
+        } else {
+          unlockMsg = passed ? ` Mock Exam Mastery Achieved (≥ 90%).` : ` Review missed items below and target flagged weak areas in your final 4-day review.`;
+        }
+
+        summaryHtml = `
+          <div class="quiz-results-banner ${passed ? `is-pass` : `is-fail`}">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+              <div>
+                <div class="tag ${passed ? `tag-positive` : `tag-error`}">${passed ? `PASSED ≥ 90%` : `BELOW 90% GATE`}</div>
+                <h3 class="section-title" style="margin-top: var(--space-xs);">${pct}% (${correctCount} / ${total} Correct)</h3>
+                <p style="margin: var(--space-xs) 0 0 0;">${unlockMsg}</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="retakeCurrentQuiz()">Retake Assessment</button>
+                ${(!isMock && passed && getModuleIndex(appState.quizMode) + 1 < MODULES.length)
+                  ? `<button type="button" class="btn btn-primary btn-sm" onclick="goToNextUnlockedModule()">Study Next Unlocked Module</button>`
+                  : ``}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const pillsHtml = questions.map((q, i) => {
+        const chosen = appState.quizAnswers[q.id];
+        let cls = `q-pill`;
+        if (i === curIdx) cls += ` is-current`;
+        if (appState.quizSubmitted) {
+          cls += chosen === q.ans ? ` is-correct` : ` is-wrong`;
+        } else if (typeof chosen === `number`) {
+          cls += ` is-answered`;
+        }
+        return `<button type="button" class="${cls}" onclick="jumpQuizQuestion(${i})" aria-label="Question ${i + 1}">${i + 1}</button>`;
+      }).join(``);
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const chosenIdx = appState.quizAnswers[curQ.id];
+
+      const optionsHtml = curQ.opts.map((opt, oIdx) => {
+        let cls = `quiz-option`;
+        if (appState.quizSubmitted) {
+          if (oIdx === curQ.ans) cls += ` is-correct-choice`;
+          else if (chosenIdx === oIdx) cls += ` is-wrong-choice`;
+        } else if (chosenIdx === oIdx) {
+          cls += ` is-selected`;
+        }
+        return `
+          <button
+            type="button"
+            class="${cls}"
+            ${appState.quizSubmitted ? `disabled` : ``}
+            onclick="selectQuizAnswer('${curQ.id}', ${oIdx})">
+            <span class="option-letter">${letters[oIdx]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let postFeedbackHtml = ``;
+      if (appState.quizSubmitted) {
+        const isCorrect = chosenIdx === curQ.ans;
+        postFeedbackHtml = `
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <div class="tag ${isCorrect ? `tag-positive` : `tag-error`}" style="margin-bottom: var(--space-xs);">
+              ${isCorrect ? `Correct` : `Incorrect · Correct Answer: ${letters[curQ.ans]}`}
+            </div>
+            <p style="margin: 0 0 var(--space-xs) 0;"><strong>Rationale:</strong> ${curQ.rationale}</p>
+            <div class="citation-line">${curQ.citation}</div>
+          </div>
+        `;
+      }
+
+      let fullReviewHtml = ``;
+      if (appState.quizSubmitted) {
+        fullReviewHtml = `
+          <div style="margin-top: var(--space-xl);">
+            <div class="index-num" style="margin-bottom: var(--space-sm);">COMPLETE ANSWER RATIONALES &amp; SOURCE CITATIONS</div>
+            <div class="review-list">
+              ${questions.map((q, idx) => {
+                const uAns = appState.quizAnswers[q.id];
+                const ok = uAns === q.ans;
+                return `
+                  <div class="review-item">
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+                      <span class="index-num">Q${idx + 1} ${q.moduleLabel ? `· ${q.moduleLabel}` : ``}</span>
+                      <span class="tag ${ok ? `tag-positive` : `tag-error`}">${ok ? `Correct` : `Missed`}</span>
+                    </div>
+                    <p style="margin: 0 0 var(--space-xs) 0; font-weight: 600;">${q.q}</p>
+                    <p style="margin: 0 0 var(--space-xs) 0; font-size: 0.875rem;">
+                      <strong>Your Choice:</strong> ${typeof uAns === `number` ? `${letters[uAns]}. ${q.opts[uAns]}` : `No answer selected`} ·
+                      <strong>Correct:</strong> ${letters[q.ans]}. ${q.opts[q.ans]}
+                    </p>
+                    <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);"><strong>Rationale:</strong> ${q.rationale}</p>
+                    <div class="citation-line">${q.citation}</div>
+                  </div>
+                `;
+              }).join(``)}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        ${summaryHtml}
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <span class="index-num">QUESTION ${curIdx + 1} OF ${total} · ${answeredCount}/${total} ANSWERED</span>
+          <span class="tag tag-gold">Passing Gate: 90% (${Math.ceil(total * 0.9)}/${total})</span>
+        </div>
+
+        <div class="quiz-nav-pills">${pillsHtml}</div>
+
+        <div class="quiz-question-box">
+          <h3 class="subhead-title">${curQ.q}</h3>
+          <div class="quiz-options">${optionsHtml}</div>
+          ${postFeedbackHtml}
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-top: var(--space-md);">
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" ${curIdx === 0 ? `disabled` : ``} onclick="jumpQuizQuestion(${curIdx - 1})">Previous</button>
+              <button type="button" class="btn btn-secondary btn-sm" ${curIdx === total - 1 ? `disabled` : ``} onclick="jumpQuizQuestion(${curIdx + 1})">Next</button>
+            </div>
+            ${!appState.quizSubmitted
+              ? `<button type="button" class="btn btn-primary" onclick="submitCurrentQuiz()">Grade Assessment (${answeredCount}/${total})</button>`
+              : `<button type="button" class="btn btn-secondary btn-sm" onclick="retakeCurrentQuiz()">Start Fresh Attempt</button>`}
+          </div>
+        </div>
+        ${fullReviewHtml}
+      `;
+    }
+
+    function jumpQuizQuestion(idx) {
+      appState.quizCurrentIndex = idx;
+      saveState();
+      renderQuizBody();
+    }
+
+    function selectQuizAnswer(qId, optIdx) {
+      if (appState.quizSubmitted) return;
+      appState.quizAnswers[qId] = optIdx;
+      saveState();
+      renderQuizBody();
+    }
+
+    function submitCurrentQuiz() {
+      const questions = getActiveQuizQuestions();
+      let correct = 0;
+      questions.forEach((q) => {
+        if (appState.quizAnswers[q.id] === q.ans) correct += 1;
+      });
+      const pct = Math.round((correct / questions.length) * 100);
+      appState.quizSubmitted = true;
+
+      if (appState.quizMode !== `mock`) {
+        const prevBest = appState.quizBestScores[appState.quizMode] || 0;
+        appState.quizBestScores[appState.quizMode] = Math.max(prevBest, pct);
+        const modIdx = getModuleIndex(appState.quizMode);
+        if (pct >= 90 && modIdx + 1 === appState.unlockedCount && appState.unlockedCount < MODULES.length) {
+          appState.unlockedCount += 1;
+        }
+      }
+
+      saveState();
+      renderKPIs();
+      renderRoadmap();
+      renderQuizSelector();
+      renderQuizBody();
+      renderPlanner();
+    }
+
+    function retakeCurrentQuiz() {
+      appState.quizAnswers = {};
+      appState.quizCurrentIndex = 0;
+      appState.quizSubmitted = false;
+      saveState();
+      renderQuizBody();
+    }
+
+    function goToNextUnlockedModule() {
+      const modIdx = getModuleIndex(appState.quizMode);
+      if (modIdx >= 0 && modIdx + 1 < MODULES.length) {
+        selectModule(MODULES[modIdx + 1].id);
+        const el = document.getElementById(`study-canvas`);
+        if (el) el.scrollIntoView({ behavior: `smooth` });
+      }
+    }
+
+    // =========================================================================
+    // EXAM COUNTDOWN & 4-DAY TAPER SCHEDULE PLANNER
+    // =========================================================================
+    function getDaysUntilExam() {
+      const today = getTodayMidnight();
+      const parts = (appState.examDate || getDefaultExamDate()).split(`-`).map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return 14;
+      const target = new Date(parts[0], parts[1] - 1, parts[2]);
+      const diffMs = target.getTime() - today.getTime();
+      return Math.round(diffMs / 86400000);
+    }
+
+    function updateExamDate(val) {
+      if (!val) return;
+      appState.examDate = val;
+      saveState();
+      renderKPIs();
+      renderPlanner();
+    }
+
+    function applyExamPreset(daysOut) {
+      const d = getTodayMidnight();
+      d.setDate(d.getDate() + daysOut);
+      appState.examDate = formatDateISO(d);
+      const input = document.getElementById(`exam-date-input`);
+      if (input) input.value = appState.examDate;
+      saveState();
+      renderKPIs();
+      renderPlanner();
+    }
+
+    function buildScheduleRows(daysLeft) {
+      const today = getTodayMidnight();
+      const allChunks = [];
+      MODULES.forEach((mod) => {
+        mod.chunks.forEach((ch) => {
+          allChunks.push({
+            modId: mod.id,
+            modNum: mod.num,
+            modTitle: mod.shortTitle,
+            chunkId: ch.id,
+            chunkLabel: ch.label,
+            chunkTitle: ch.title
+          });
+        });
+      });
+
+      const weakAreas = getWeakAreas();
+      const weakLabel = weakAreas.length > 0
+        ? weakAreas.map((w) => `Mod ${w.modNum} (${w.shortTitle}${w.flaggedCount ? ` · ${w.flaggedCount} flagged` : ``}${w.bestScore !== null && w.bestScore < 90 ? ` · quiz ${w.bestScore}%` : ``})`).join(`; `)
+        : `All flagged Active Recall checkpoints & lowest-confidence modules (flag checkpoints above to auto-populate)`;
+
+      const rows = [];
+      if (daysLeft <= 0) {
+        return { rows: [], contentDays: 0, taperDays: 0, compressed: true, weakLabel };
+      }
+
+      const taperDays = Math.min(4, daysLeft);
+      const contentDays = Math.max(0, daysLeft - 4);
+
+      if (contentDays > 0) {
+        // Distribute all 12 daily chunks strictly across days 0 .. contentDays - 1 (ending before T-4)
+        const basePerDay = Math.floor(allChunks.length / contentDays);
+        let remainder = allChunks.length % contentDays;
+        let cursor = 0;
+
+        for (let d = 0; d < contentDays; d += 1) {
+          const dateObj = new Date(today);
+          dateObj.setDate(today.getDate() + d);
+          const count = basePerDay + (remainder > 0 ? 1 : 0);
+          if (remainder > 0) remainder -= 1;
+
+          const dayChunks = allChunks.slice(cursor, cursor + count);
+          cursor += count;
+
+          let focusText = ``;
+          let actionModId = dayChunks.length > 0 ? dayChunks[0].modId : null;
+          if (dayChunks.length > 0) {
+            focusText = dayChunks.map((c) => `<strong>Mod ${c.modNum} ${c.chunkLabel}:</strong> ${c.chunkTitle}`).join(`<br>`);
+            // Check if a module's Chunk B finishes today -> add Quiz Gate reminder
+            const finishedMods = dayChunks.filter((c) => c.chunkLabel.endsWith(`B`));
+            if (finishedMods.length > 0) {
+              focusText += `<br><span style="color: var(--secondary); font-weight: 600;">+ Quiz Studio 90% Gate: ${finishedMods.map((m) => `Module ${m.modNum}`).join(`, `)}</span>`;
+            }
+          } else {
+            focusText = `Active Recall & Memory Hook Consolidation Day (review unlocked chunks & flag weak items before taper).`;
+          }
+
+          rows.push({
+            key: `day-${d}`,
+            dayNum: `Day ${d + 1}`,
+            tMinus: `T-${daysLeft - d}`,
+            dateStr: formatDateISO(dateObj),
+            phase: `Content & Gate`,
+            isTaper: false,
+            focusHtml: focusText,
+            actionType: actionModId ? `module` : `none`,
+            actionTarget: actionModId
+          });
+        }
+      }
+
+      // Final 4 Days strictly reserved for weak-area practice & full mock exams
+      const taperTemplates = [
+        {
+          offsetFromEnd: 4,
+          phase: `Final 4-Day Review`,
+          focusHtml: `<strong>Weak-Area Drill + Mock Exam #1:</strong> Targeted Active Recall on: ${weakLabel}. Then run a 24-question Full Mock Exam in Quiz Studio.`,
+          actionType: `mock`
+        },
+        {
+          offsetFromEnd: 3,
+          phase: `Final 4-Day Review`,
+          focusHtml: `<strong>Weak-Area Remediation &amp; Quiz Studio Retakes:</strong> Re-drill flagged checkpoints and retake any module quiz below 90% until mastered.`,
+          actionType: `weak`
+        },
+        {
+          offsetFromEnd: 2,
+          phase: `Final 4-Day Review`,
+          focusHtml: `<strong>Full Mock Exam #2 (Timed Simulation):</strong> Complete all 24 questions across Modules 01–06 and audit every missed source rationale.`,
+          actionType: `mock`
+        },
+        {
+          offsetFromEnd: 1,
+          phase: `Final 4-Day Review`,
+          focusHtml: `<strong>Final Memory Hook &amp; Weak-Area Sweep:</strong> Rapid review of mnemonics (I-E-S, B-B-H, Actor-Observer S-D Flip, Arm 1 vs. Arm 2, Beck's TAB Cycle). Zero new cramming.`,
+          actionType: `weak`
+        }
+      ];
+
+      const activeTapers = taperTemplates.slice(4 - taperDays);
+      activeTapers.forEach((tpl, idx) => {
+        const dayIndex = contentDays + idx;
+        const dateObj = new Date(today);
+        dateObj.setDate(today.getDate() + dayIndex);
+        rows.push({
+          key: `taper-${tpl.offsetFromEnd}`,
+          dayNum: `Day ${dayIndex + 1}`,
+          tMinus: `T-${tpl.offsetFromEnd}`,
+          dateStr: formatDateISO(dateObj),
+          phase: tpl.phase,
+          isTaper: true,
+          focusHtml: tpl.focusHtml,
+          actionType: tpl.actionType,
+          actionTarget: null
+        });
+      });
+
+      return {
+        rows,
+        contentDays,
+        taperDays,
+        compressed: contentDays === 0,
+        weakLabel
+      };
+    }
+
+    function renderPlanner() {
+      const dateInput = document.getElementById(`exam-date-input`);
+      if (dateInput && dateInput.value !== appState.examDate) {
+        dateInput.value = appState.examDate;
+      }
+
+      const daysLeft = getDaysUntilExam();
+      const plan = buildScheduleRows(daysLeft);
+      const summaryEl = document.getElementById(`planner-summary-area`);
+      const schedEl = document.getElementById(`planner-schedule-area`);
+      if (!summaryEl || !schedEl) return;
+
+      const totalForBar = Math.max(1, plan.contentDays + plan.taperDays);
+      const contentPct = Math.round((plan.contentDays / totalForBar) * 100);
+      const taperPct = 100 - contentPct;
+      const weakAreas = getWeakAreas();
+
+      summaryEl.innerHTML = `
+        <div class="figure-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+            <div>
+              <div class="kpi-label">Schedule Allocation Verdict</div>
+              <div class="value">${daysLeft > 0 ? `${plan.contentDays} Content Days + ${plan.taperDays} Reserved Taper Days` : `Exam Date Reached / Passed`}</div>
+              <div class="kpi-sub">${daysLeft > 4
+                ? `All 12 course chunks conclude by T-5, protecting your final 4 days strictly for weak-area practice and Full Mock Exams.`
+                : daysLeft > 0
+                  ? `Notice: With ${daysLeft} day(s) remaining, you are already inside the 4-day review window — prioritize weak areas and Full Mock Exams.`
+                  : `Select a future exam date above to generate your content + 4-day taper schedule.`}</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="launchFullMockExam()">Launch 24-Q Full Mock Exam</button>
+          </div>
+
+          <div class="phase-bar-wrap">
+            <div class="phase-bar" aria-label="Study phase ratio">
+              <div class="phase-seg-content" style="width: ${contentPct}%;"></div>
+              <div class="phase-seg-taper" style="width: ${taperPct}%;"></div>
+            </div>
+            <div class="phase-legend">
+              <span><span class="legend-dot dot-content"></span>Content &amp; 90% Quiz Gates (${plan.contentDays}d)</span>
+              <span><span class="legend-dot dot-taper"></span>Final 4 Days: Weak Areas &amp; Full Mocks (${plan.taperDays}d)</span>
+            </div>
+          </div>
+
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <div class="index-num">ACTIVE WEAK-AREA WATCHLIST (AUTO-LINKED TO FINAL 4 DAYS)</div>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: 0.9rem;">
+              ${weakAreas.length > 0
+                ? plan.weakLabel
+                : `No weak areas flagged yet. Flag any Active Recall checkpoint ("Flag Weak Area") or score below 90% on a Quiz Studio attempt to auto-populate your final 4-day drills.`}
+            </p>
+          </div>
+        </div>
+      `;
+
+      if (plan.rows.length === 0) {
+        schedEl.innerHTML = `
+          <div class="figure-card">
+            <strong>No future study days to schedule.</strong>
+            <p style="margin: var(--space-xs) 0 0 0;">Choose a future exam date or click one of the Quick Presets (7, 14, or 21 Days Out) above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      schedEl.innerHTML = `
+        <div class="table-scroll">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>Done</th>
+                <th>Day</th>
+                <th>Date</th>
+                <th>Phase</th>
+                <th>Assigned Material &amp; Activities</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${plan.rows.map((r) => {
+                const isDone = !!appState.scheduleDone[r.key];
+                let actionBtn = `—`;
+                if (r.actionType === `module` && r.actionTarget) {
+                  actionBtn = `<button type="button" class="btn btn-secondary btn-sm" onclick="jumpToPlannedModule('${r.actionTarget}')">Open Mod</button>`;
+                } else if (r.actionType === `mock`) {
+                  actionBtn = `<button type="button" class="btn btn-primary btn-sm" onclick="launchFullMockExam()">Full Mock</button>`;
+                } else if (r.actionType === `weak`) {
+                  actionBtn = `<button type="button" class="btn btn-accent btn-sm" onclick="jumpToWeakestArea()">Drill Weak</button>`;
+                }
+                return `
+                  <tr class="${r.isTaper ? `is-taper-row` : ``} ${isDone ? `is-day-done` : ``}">
+                    <td>
+                      <button
+                        type="button"
+                        class="btn ${isDone ? `btn-primary` : `btn-secondary`} btn-sm"
+                        aria-label="Toggle ${r.dayNum} complete"
+                        onclick="toggleScheduleDay('${r.key}')">
+                        ${isDone ? `Done` : `Mark`}
+                      </button>
+                    </td>
+                    <td class="tabular"><strong>${r.dayNum}</strong><br><span style="color: var(--on-surface-variant);">${r.tMinus}</span></td>
+                    <td class="tabular">${r.dateStr}</td>
+                    <td><span class="tag ${r.isTaper ? `tag-gold` : `tag-slate`}">${r.phase}</span></td>
+                    <td>${r.focusHtml}</td>
+                    <td>${actionBtn}</td>
+                  </tr>
+                `;
+              }).join(``)}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function toggleScheduleDay(dayKey) {
+      appState.scheduleDone[dayKey] = !appState.scheduleDone[dayKey];
+      saveState();
+      renderPlanner();
+    }
+
+    function jumpToPlannedModule(modId) {
+      const idx = getModuleIndex(modId);
+      if (idx < appState.unlockedCount) {
+        selectModule(modId);
+        const el = document.getElementById(`study-canvas`);
+        if (el) el.scrollIntoView({ behavior: `smooth` });
+      } else {
+        selectModule(modId);
+        const el = document.getElementById(`roadmap`);
+        if (el) el.scrollIntoView({ behavior: `smooth` });
+      }
+    }
+
+    function launchFullMockExam() {
+      selectQuizMode(`mock`);
+      const el = document.getElementById(`quiz-studio`);
+      if (el) el.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function jumpToWeakestArea() {
+      const weak = getWeakAreas();
+      if (weak.length > 0 && isModuleUnlocked(weak[0].modId)) {
+        selectModule(weak[0].modId);
+      }
+      const el = document.getElementById(`study-canvas`);
+      if (el) el.scrollIntoView({ behavior: `smooth` });
+    }
+
+    // =========================================================================
+    // EXPORT & INLINE TWO-STEP RESET
+    // =========================================================================
+    function exportStudyPlan() {
+      const daysLeft = getDaysUntilExam();
+      const plan = buildScheduleRows(daysLeft);
+      const lines = [
+        `PSYCH 100 STUDY LAB — PERSONALIZED STUDY SCHEDULE`,
+        `Exam Date: ${appState.examDate} (${daysLeft} days remaining)`,
+        `Modules Unlocked: ${appState.unlockedCount}/6`,
+        `Chunks Completed: ${Object.values(appState.completedChunks).filter(Boolean).length}/12`,
+        ``,
+        `--- DAY-BY-DAY PLAN (FINAL 4 DAYS RESERVED FOR WEAK AREAS & FULL MOCK EXAMS) ---`
+      ];
+      plan.rows.forEach((r) => {
+        const plainFocus = r.focusHtml.replace(/<br>/g, ` | `).replace(/<[^>]+>/g, ``);
+        lines.push(`${r.dayNum} (${r.tMinus} · ${r.dateStr}) [${r.phase}]: ${plainFocus}`);
+      });
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `psych100_study_plan.txt`
+        });
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Confirm Reset`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset Progress`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset Progress`;
+      appState = {
+        activeModuleId: `mod1`,
+        unlockedCount: 1,
+        completedChunks: {},
+        recallState: {},
+        recallRevealed: {},
+        quizBestScores: {},
+        quizMode: `mod1`,
+        quizAnswers: {},
+        quizCurrentIndex: 0,
+        quizSubmitted: false,
+        examDate: getDefaultExamDate(),
+        scheduleDone: {},
+        labMod1Tab: `psychodynamic`,
+        labMod2Branch: `behavioral`,
+        labMod2MorphIdx: 3,
+        labMod3Role: `actor`,
+        labMod3Outcome: `good`,
+        labMod4Arm: `arm1`,
+        labMod5Node: `thinking`,
+        labMod6Focus: `neural`
+      };
+      saveState();
+      renderAll();
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderRoadmap();
+      renderActiveModule();
+      renderQuizSelector();
+      renderQuizBody();
+      renderPlanner();
+    }
+
+    // =========================================================================
+    // INITIALIZATION WITH NOTEBOOK APP API SHIM
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...appState,
+              ...saved,
+              completedChunks: saved.completedChunks || {},
+              recallState: saved.recallState || {},
+              recallRevealed: saved.recallRevealed || {},
+              quizBestScores: saved.quizBestScores || {},
+              quizAnswers: saved.quizAnswers || {},
+              scheduleDone: saved.scheduleDone || {}
+            };
+          }
+        } catch (err) {
+          // Use defaults if state fetch fails
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, () => {
+      initApp();
+    });
+  </script>
+</body>
+</html>
