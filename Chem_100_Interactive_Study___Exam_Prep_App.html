@@ -1,0 +1,3620 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="./assets/hub.css">
+<script defer src="./assets/courses.js"></script>
+<script defer src="./assets/hub.js"></script>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="vitals">
+<title>CHEM 100 Exam #4 Mastery Workbench — Units 8A, 8B &amp; 9</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@300..900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Vitals style palette & surface tokens */
+  --background: #ffffff;
+  --surface-container-low: #f1f7f8;
+  --surface-container: #e3f1f3;
+  --surface-container-high: #d5e9ec;
+
+  /* Text */
+  --on-surface: #1b2b33;
+  --on-surface-variant: #46585f;
+
+  /* Rules */
+  --outline: #7b9198;
+  --outline-variant: #d5e3e5;
+
+  /* Accents */
+  --primary: #0f7c8a;
+  --on-primary: #ffffff;
+  --primary-container: #e3f1f3;
+  --on-primary-container: #0a5560;
+  --secondary: #1d5e3a;
+  --tertiary: #2e7d4f;
+  --error: #b3261e;
+  --on-error: #ffffff;
+
+  /* Data series */
+  --data-1: #0f7c8a;
+  --data-2: #2e7d4f;
+  --data-3: #b86e00;
+  --data-4: #5c5fb0;
+  --data-context: #b8c7ca;
+
+  /* Fonts */
+  --font-headline: 'Figtree', sans-serif;
+  --font-body: 'Atkinson Hyperlegible', sans-serif;
+  --font-label: 'Figtree', sans-serif;
+
+  /* Shape */
+  --rounded: 0.625rem;
+  --rounded-lg: 0.875rem;
+  --rounded-full: 9999px;
+
+  /* Style effects */
+  --top-bar: 6px solid var(--primary);
+  --status-bar-width: 4px;
+  --card-border: 1px solid var(--outline-variant);
+  --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+  --chip-ok-bg: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+  --chip-warn-bg: color-mix(in srgb, var(--data-3) 14%, var(--background));
+  --chip-alert-bg: color-mix(in srgb, var(--error) 10%, var(--background));
+  --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--on-surface));
+  --band-ok: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+  --band-warn: color-mix(in srgb, var(--data-3) 14%, var(--background));
+  --band-alert: color-mix(in srgb, var(--error) 12%, var(--background));
+
+  /* 3. Shared Foundation Tokens */
+  --positive: #2e7d4f;
+  --warning: #b86e00;
+  --focus: #0f7c8a;
+
+  /* Type scale (Focused Tool + legible Atkinson body) */
+  --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+  --body-size: clamp(1rem, 0.95rem + 0.15vw, 1.0625rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.6;
+}
+header { position: static !important; }
+
+.page {
+  border-top: var(--top-bar);
+  min-height: 100vh;
+}
+
+.page-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+}
+.page-shell * { min-width: 0; }
+
+/* Header & Title */
+.hero-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+.hero-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.kicker {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--display-size);
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--headline-size);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.subhead {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  line-height: 1.25;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.lede {
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: var(--space-sm) 0 0 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Status Cards & Key Figures */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.status-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+.status-card[data-status="warn"] { border-left-color: var(--data-3); }
+.status-card[data-status="alert"] { border-left-color: var(--error); }
+
+.kpi-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--on-surface-variant);
+}
+
+.kpi-value {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-surface);
+}
+
+.kpi-caption {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.kpi-caption[data-status="ok"] { color: var(--secondary); font-weight: 700; }
+.kpi-caption[data-status="alert"] { color: var(--error); font-weight: 700; }
+
+/* Chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  background: var(--chip-ok-bg);
+  color: var(--secondary);
+  white-space: nowrap;
+}
+.chip[data-status="info"] {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.chip[data-status="warn"] {
+  background: var(--chip-warn-bg);
+  color: var(--on-surface);
+}
+.chip[data-status="alert"] {
+  background: var(--chip-alert-bg);
+  color: var(--error);
+}
+
+/* Primary Workspace Tabs (Vitals 3px teal underline) */
+.workspace-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  border-bottom: 1px solid var(--outline-variant);
+  margin-top: var(--space-lg);
+}
+
+.nav-tab {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: var(--space-md) var(--space-xs);
+  min-height: 44px;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.nav-tab:hover {
+  color: var(--on-surface);
+}
+.nav-tab.is-active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+.btn-secondary {
+  background-color: var(--background);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface-container-low);
+}
+.btn-subtle {
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  border-color: var(--outline-variant);
+}
+.btn-subtle:hover:not(:disabled) {
+  background-color: var(--surface-container);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Bands & Sections */
+.band {
+  margin-top: var(--space-xl);
+}
+.band-wash {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  border: 1px solid var(--outline-variant);
+}
+.band-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.is-hidden { display: none !important; }
+
+/* Form Inputs */
+.controls-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+}
+.field-input {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: 1px solid var(--outline);
+  border-radius: var(--rounded);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  color: var(--on-surface);
+}
+.field-input:focus-visible {
+  border-color: var(--primary);
+}
+select.field-input {
+  padding-right: var(--space-xl);
+}
+
+/* Callouts */
+.callout {
+  background: var(--primary-container);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  color: var(--on-primary-container);
+}
+.callout[data-status="ok"] {
+  background: var(--chip-ok-bg);
+  border-left-color: var(--tertiary);
+  color: var(--secondary);
+}
+.callout[data-status="warn"] {
+  background: var(--chip-warn-bg);
+  border-left-color: var(--data-3);
+  color: var(--on-surface);
+}
+.callout[data-status="alert"] {
+  background: var(--chip-alert-bg);
+  border-left-color: var(--error);
+  color: var(--error);
+}
+
+/* Schedule Table & Timeline */
+.table-wrap {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  overflow-x: auto;
+  margin-top: var(--space-lg);
+}
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.schedule-table th {
+  background: var(--surface-container-low);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--on-surface-variant);
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.schedule-table td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: middle;
+}
+.schedule-table tr:last-child td {
+  border-bottom: none;
+}
+.schedule-table tr.is-buffer-row {
+  background: var(--surface-container-low);
+}
+.schedule-table tr.is-done-row {
+  background: var(--band-ok);
+}
+
+/* Module Layout: 2-Column Asymmetric Workbench */
+.module-workbench {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.module-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.rail-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xs);
+}
+
+.filter-pill {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  cursor: pointer;
+}
+.filter-pill.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.module-nav-btn {
+  text-align: left;
+  width: 100%;
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--outline-variant);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.module-nav-btn:hover {
+  background: var(--surface-container-low);
+}
+.module-nav-btn.is-active {
+  background: var(--surface-container-low);
+  border-left-color: var(--primary);
+  box-shadow: var(--card-lift);
+}
+.module-nav-btn[data-state="mastered"] {
+  border-left-color: var(--tertiary);
+}
+.module-nav-btn[data-state="locked"] {
+  opacity: 0.78;
+}
+
+.module-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.module-nav-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--on-surface);
+}
+
+.module-nav-sub {
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+}
+
+/* Module Main Detail Card */
+.module-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.concept-tile {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+
+.concept-tile h4 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0 0 var(--space-xs) 0;
+  color: var(--on-surface);
+}
+
+.concept-tile p, .concept-tile ul {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--on-surface);
+}
+.concept-tile ul {
+  padding-left: 1.25rem;
+  margin-top: var(--space-xs);
+}
+.concept-tile li + li {
+  margin-top: var(--space-xs);
+}
+
+/* Memory Hooks & Clinical Mnemonics */
+.mnemonic-box {
+  background: var(--primary-container);
+  border: 1px solid var(--outline-variant);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.mnemonic-tag {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-primary-container);
+  margin-bottom: var(--space-xs);
+}
+.mnemonic-title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--on-primary-container);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+/* Active Recall Cards */
+.recall-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.recall-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--outline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.recall-card.is-known {
+  border-left-color: var(--tertiary);
+}
+.recall-card.is-flagged {
+  border-left-color: var(--data-3);
+}
+
+.recall-prompt {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.recall-answer-panel {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--outline-variant);
+}
+
+.rationale-box {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.source-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded);
+}
+
+/* Interactive Diagrams */
+.viz-panel {
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+.viz-svg-wrap {
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  min-height: 220px;
+}
+.viz-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Quiz Studio */
+.quiz-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.quiz-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.option-btn {
+  text-align: left;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.option-btn:hover:not(:disabled) {
+  background: var(--surface-container-low);
+  border-color: var(--primary);
+}
+.option-btn.is-selected {
+  background: var(--primary-container);
+  border-color: var(--primary);
+  font-weight: 700;
+}
+.option-btn.is-correct {
+  background: var(--chip-ok-bg);
+  border-color: var(--tertiary);
+  color: var(--secondary);
+  font-weight: 700;
+}
+.option-btn.is-wrong {
+  background: var(--chip-alert-bg);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.option-letter {
+  font-family: var(--font-label);
+  font-weight: 700;
+  min-width: 1.5rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-container);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  margin: var(--space-sm) 0;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.progress-fill[data-status="ok"] {
+  background: var(--tertiary);
+}
+.progress-fill[data-status="alert"] {
+  background: var(--error);
+}
+
+/* Source Footer */
+.sources-footer {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--outline-variant);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 820px) {
+  .module-workbench {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-md);
+  }
+  .workspace-nav {
+    gap: var(--space-md);
+  }
+  .band-wash {
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <nav class="study-nav" aria-label="Study hub navigation">
+  <a class="study-brand" href="./index.html">Study Hub</a>
+  <a href="./index.html">All courses</a>
+  <details class="study-switch">
+    <summary>Switch course</summary>
+    <div id="study-course-links"></div>
+  </details>
+</nav>
+<div class="page">
+  <div class="page-shell">
+    <header class="hero-header">
+      <div class="hero-top-row">
+        <div>
+          <p class="kicker">CHEM 100 &middot; EXAM #4 PREPARATION WORKBENCH &middot; UNITS 8A, 8B &amp; 9</p>
+          <h1 class="title">Chem 100 Exam #4 Mastery Workbench</h1>
+          <p class="lede">
+            Structured daily study chunks strictly grounded in your uploaded course slides and Exam #4 Review Sheet — featuring active recall checkpoints with slide citations, clinical mnemonics, a 90% mastery gate Quiz Studio, and a 4-day final mock &amp; weak-area buffer planner.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-secondary" onclick="exportStudyPlan()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>Export Study Log</span>
+          </button>
+          <button type="button" class="btn btn-subtle" id="reset-progress-btn" onclick="handleResetProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Reset Progress</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" aria-label="Study readiness summary">
+        <div class="status-card" id="kpi-mastery-card" data-status="info">
+          <span class="kpi-label">90% Mastery Gate</span>
+          <span class="kpi-value" id="kpi-mastery-val">0 / 6</span>
+          <span class="kpi-caption" id="kpi-mastery-cap">Module 1 unlocked &middot; Pass ≥90% to unlock next</span>
+        </div>
+        <div class="status-card" id="kpi-recall-card" data-status="info">
+          <span class="kpi-label">Active Recall Checkpoints</span>
+          <span class="kpi-value" id="kpi-recall-val">0 / 18</span>
+          <span class="kpi-caption" id="kpi-recall-cap">Mark checkpoints mastered as you review</span>
+        </div>
+        <div class="status-card" id="kpi-countdown-card" data-status="info">
+          <span class="kpi-label">Exam #4 Countdown</span>
+          <span class="kpi-value" id="kpi-countdown-val">11 Days</span>
+          <span class="kpi-caption" id="kpi-countdown-cap">Final 4 days locked for mock &amp; weak-area drills</span>
+        </div>
+        <div class="status-card" id="kpi-weak-card" data-status="info">
+          <span class="kpi-label">Weak Areas Queued</span>
+          <span class="kpi-value" id="kpi-weak-val">0 Items</span>
+          <span class="kpi-caption" id="kpi-weak-cap">Missed &amp; flagged items route to Final 4-Day Drill</span>
+        </div>
+      </div>
+
+      <nav class="workspace-nav" aria-label="Workbench sections">
+        <button type="button" class="nav-tab is-active" id="tab-modules" onclick="switchWorkspace('modules')">
+          <i data-lucide="layers" aria-hidden="true"></i>
+          <span>1. Daily GOB Modules &amp; Recall</span>
+        </button>
+        <button type="button" class="nav-tab" id="tab-quiz" onclick="switchWorkspace('quiz')">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <span>2. Quiz Studio (90% Gate &amp; Mocks)</span>
+        </button>
+        <button type="button" class="nav-tab" id="tab-planner" onclick="switchWorkspace('planner')">
+          <i data-lucide="calendar-clock" aria-hidden="true"></i>
+          <span>3. Exam Countdown &amp; 4-Day Planner</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- WORKSPACE 1: DAILY GOB MODULES & ACTIVE RECALL -->
+      <section id="workspace-modules" class="band" aria-labelledby="modules-heading">
+        <div class="band-header">
+          <div>
+            <p class="kicker">CURRICULUM CHUNKS &middot; STRICT SOURCE ADHERENCE</p>
+            <h2 class="section-title" id="modules-heading">Daily GOB Learning Modules &amp; Active Recall</h2>
+          </div>
+          <span class="chip" data-status="info" id="unlocked-banner-chip">1 of 6 Modules Unlocked</span>
+        </div>
+
+        <div class="callout" data-status="info" style="margin-bottom: var(--space-lg);">
+          <strong>Uploaded GOB Scope Note:</strong> Your uploaded Exam #4 sources (<em>Exam #4 Review Sheet.pdf</em>, <em>Unit 8A PPt Lecture.pdf</em>, <em>Unit 8B Lecture PPt1.pdf</em>, <em>Unit 9Pt1 Lecture PPt.pdf</em>, and <em>Unit 9Pt2 Lecture PPt.pdf</em>) cover <strong>General Chemistry</strong> (Units 8A, 8B, and 9 Pt 1) and <strong>Biological Chemistry</strong> (Unit 9 Pt 2: Blood Bicarbonate Buffer System). Organic molecules appear only as reaction examples in those slides (CH<sub>4</sub> combustion in Unit 8B; acetic acid HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub> / acetate C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>−</sup> in Unit 9). No standalone Organic Chemistry lecture files were uploaded, so zero outside material has been added.
+        </div>
+
+        <div class="module-workbench">
+          <aside class="module-rail" aria-label="Module sequence">
+            <div class="rail-filter-row" role="group" aria-label="Filter by GOB domain">
+              <button type="button" class="filter-pill is-active" id="filter-all" onclick="setTrackFilter('ALL')">All (6)</button>
+              <button type="button" class="filter-pill" id="filter-gen" onclick="setTrackFilter('GEN')">Gen Chem (5)</button>
+              <button type="button" class="filter-pill" id="filter-bio" onclick="setTrackFilter('BIO')">Bio Chem (1)</button>
+            </div>
+            <div id="module-rail-list"></div>
+          </aside>
+
+          <div class="module-detail" id="module-detail-container"></div>
+        </div>
+      </section>
+
+      <!-- WORKSPACE 2: QUIZ STUDIO -->
+      <section id="workspace-quiz" class="band is-hidden" aria-labelledby="quiz-heading">
+        <div class="band-wash">
+          <div class="band-header">
+            <div>
+              <p class="kicker">MASTERY VERIFICATION &middot; STRICT 90% THRESHOLD</p>
+              <h2 class="section-title" id="quiz-heading">Interactive Quiz Studio</h2>
+            </div>
+            <span class="chip" id="quiz-gate-chip" data-status="info">Pass ≥90% (9/10) to unlock next module</span>
+          </div>
+
+          <div class="quiz-mode-bar" role="group" aria-label="Quiz Studio modes">
+            <button type="button" class="btn btn-primary" id="qmode-gate" onclick="setQuizMode('gate')">
+              <i data-lucide="shield-check" aria-hidden="true"></i>
+              <span>Module Mastery Gate (10 Qs)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="qmode-weak" onclick="setQuizMode('weak')">
+              <i data-lucide="target" aria-hidden="true"></i>
+              <span>Weak-Area Drill (<span id="weak-btn-count">0</span>)</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="qmode-mock" onclick="setQuizMode('mock')">
+              <i data-lucide="clipboard-check" aria-hidden="true"></i>
+              <span>Full Exam #4 Mock (18 Qs)</span>
+            </button>
+          </div>
+
+          <div id="quiz-studio-body"></div>
+        </div>
+      </section>
+
+      <!-- WORKSPACE 3: EXAM COUNTDOWN & SCHEDULE PLANNER -->
+      <section id="workspace-planner" class="band is-hidden" aria-labelledby="planner-heading">
+        <div class="band-wash">
+          <div class="band-header">
+            <div>
+              <p class="kicker">COUNTDOWN ALLOCATOR &middot; FINAL 4-DAY BUFFER RULE</p>
+              <h2 class="section-title" id="planner-heading">Exam #4 Countdown &amp; Study Schedule Planner</h2>
+            </div>
+            <span class="chip" id="planner-status-chip" data-status="ok">4-Day Final Reserve Active</span>
+          </div>
+
+          <div class="card" style="margin-bottom: var(--space-lg);">
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="plan-start-date">Study Start Date (Today)</label>
+                <input type="date" id="plan-start-date" class="field-input" value="2026-12-12" oninput="updatePlannerDates()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="plan-exam-date">Exam #4 Test Date</label>
+                <input type="date" id="plan-exam-date" class="field-input" value="2026-12-23" oninput="updatePlannerDates()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="plan-preset">Quick Schedule Preset</label>
+                <select id="plan-preset" class="field-input" onchange="applySchedulePreset(this.value)">
+                  <option value="custom">Custom / Current Date</option>
+                  <option value="11">11 Days Out (6 Core + 1 Buffer + 4 Final)</option>
+                  <option value="14">14 Days Out (2-Week Steady Pace)</option>
+                  <option value="7">7 Days Out (Compressed 3 Core + 4 Final)</option>
+                  <option value="4">4 Days Out (Emergency Final Reserve)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <button type="button" class="btn btn-primary" onclick="autoMarkCompletedModules()">
+                  <i data-lucide="check-check" aria-hidden="true"></i>
+                  <span>Sync Completed Modules</span>
+                </button>
+              </div>
+            </div>
+            <div id="planner-alert-slot" style="margin-top: var(--space-md);"></div>
+          </div>
+
+          <div class="kpi-grid" id="planner-summary-kpis"></div>
+
+          <div class="table-wrap">
+            <table class="schedule-table" aria-label="Generated Exam 4 daily study schedule">
+              <thead>
+                <tr>
+                  <th>Day &amp; Date</th>
+                  <th>Phase</th>
+                  <th>Assigned Learning Chunk / Mock Task</th>
+                  <th>GOB &amp; Source Scope</th>
+                  <th>Action &amp; Status</th>
+                </tr>
+              </thead>
+              <tbody id="planner-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="sources-footer">
+      <p><strong>Uploaded Course Sources Used Exclusively:</strong> <em>Exam #4 Review Sheet.pdf</em> &middot; <em>Unit 8A PPt Lecture.pdf</em> (Dr. K Grant) &middot; <em>Unit 8B Lecture PPt1.pdf</em> (Dr. K Grant) &middot; <em>Unit 9Pt1 Lecture PPt.pdf</em> &middot; <em>Unit 9Pt2 Lecture PPt.pdf</em> (including Karen C. Timberlake Bicarbonate Buffer System slide). No outside chemistry content or unverified claims have been introduced.</p>
+    </footer>
+  </div>
+</div>
+
+<api-shim></api-shim>
+<script>
+const MODULES = [
+  {
+    id: 1,
+    slug: `unit-8a-energy`,
+    dayLabel: `Day 1 Chunk`,
+    track: `GEN`,
+    trackLabel: `General Chemistry`,
+    title: `Unit 8A: Energy, Bonds & Spontaneity`,
+    sourceFile: `Unit 8A PPt Lecture.pdf & Exam #4 Review Sheet.pdf`,
+    reviewPrerequisites: `Unit 2 (Energy & Heat), Unit 4Pt1 (Ionic Bonds), Unit 4Pt2 (Covalent Bonds), Unit 7pt1 (Chemical Equations), Unit 7pt2 (Stoichiometry)`,
+    summary: `Distinguish stored chemical potential energy from kinetic motion, read endothermic (+ΔH) vs. exothermic (−ΔH) reaction diagrams, and predict spontaneity using ΔG = ΔH − TΔS.`,
+    concepts: [
+      {
+        heading: `Potential vs. Kinetic Energy & Heat (Q)`,
+        bullets: [
+          `<strong>Potential energy</strong> is stored energy (water behind a dam, a car poised downhill, a coiled spring, and <strong>chemical bond energy</strong> — attractive forces between ions or atoms).`,
+          `<strong>Kinetic energy</strong> is the energy of motion (water turning a turbine, car rolling downhill, uncoiling spring).`,
+          `<strong>Heat (Q or q)</strong> is energy transferred between two objects due to a temperature difference and measures particle kinetic energy.`
+        ]
+      },
+      {
+        heading: `Bond Breaking, Formation & Stability`,
+        bullets: [
+          `<strong>Breaking chemical bonds</strong> requires energy to be <strong>absorbed</strong>.`,
+          `<strong>Forming chemical bonds</strong> causes energy to be <strong>released</strong>.`,
+          `If products have <strong>less potential energy</strong> than reactants, the products are <strong>more stable</strong> (little remaining potential energy and little tendency to undergo further change).`
+        ]
+      },
+      {
+        heading: `Enthalpy (ΔH) & Energy Diagrams`,
+        bullets: [
+          `<strong>Exothermic (−ΔH):</strong> Products sit lower in energy than reactants; heat is released and appears on the <em>product</em> side of a balanced equation (e.g., CH<sub>4</sub> + 2O<sub>2</sub> → CO<sub>2</sub> + 2H<sub>2</sub>O + 211 kcal).`,
+          `<strong>Endothermic (+ΔH):</strong> Products sit higher in energy than reactants; heat is absorbed and appears on the <em>reactant</em> side (e.g., ΔH = +43 kcal/mol).`,
+          `<strong>Activation Energy (E<sub>A</sub>):</strong> Peak height minus reactant energy; determines reaction speed, not ΔH.`
+        ]
+      },
+      {
+        heading: `Gibbs Free Energy & Spontaneity (ΔG)`,
+        bullets: [
+          `<strong>ΔG = ΔH − TΔS</strong>, where ΔH is heat of reaction and ΔS is change in entropy.`,
+          `<strong>−ΔG (Exergonic):</strong> Reaction is <strong>spontaneous</strong> under the given conditions.`,
+          `<strong>+ΔG (Endergonic):</strong> Reaction is <strong>non-spontaneous</strong>.`
+        ]
+      }
+    ],
+    mnemonic: {
+      hook: `B.A.F.R. + "G-Minus Goes"`,
+      detail: `<strong>B</strong>reak <strong>A</strong>bsorbs, <strong>F</strong>orm <strong>R</strong>eleases (bonds). For spontaneity, remember <strong>"G-Minus Goes"</strong>: <strong>−ΔG</strong> = exer<strong>g</strong>onic = reaction <strong>goes</strong> spontaneously; <strong>−ΔH</strong> = exo<strong>h</strong>ermic = <strong>h</strong>eat exits to the product side.`
+    },
+    interactiveType: `energy-diagram`,
+    recall: [
+      {
+        id: `r1-1`,
+        prompt: `When chemical bonds are broken vs. formed, which direction absorbs energy and which releases energy?`,
+        answer: `Breaking bonds absorbs energy; forming bonds releases energy.`,
+        rationale: `Attractive forces between ions or atoms store potential energy. Energy must be put in (absorbed) to pull bonded atoms apart, whereas forming new lower-energy attractions releases potential energy often converted into heat.`,
+        source: `Unit 8A PPt Lecture.pdf — Slide: "When bonds between ions or atoms are formed or broken"`
+      },
+      {
+        id: `r1-2`,
+        prompt: `If the products of a reaction have lower potential energy than the reactants, what does that tell you about product stability and the sign of ΔH?`,
+        answer: `Products are more stable, and ΔH is negative (−ΔH, exothermic).`,
+        rationale: `A substance with less remaining potential energy is more stable with little tendency for further change. Because energy dropped from reactants to products, heat is released (−ΔH).`,
+        source: `Unit 8A PPt Lecture.pdf & Exam #4 Review Sheet.pdf — Unit 8A Energy Diagrams`
+      },
+      {
+        id: `r1-3`,
+        prompt: `Write the Gibbs free energy equation and state what −ΔG and +ΔG indicate.`,
+        answer: `ΔG = ΔH − TΔS. −ΔG is spontaneous (exergonic); +ΔG is non-spontaneous (endergonic).`,
+        rationale: `Spontaneity combines enthalpy (ΔH), absolute temperature (T), and entropy change (ΔS). Negative ΔG indicates an exergonic process that can occur spontaneously.`,
+        source: `Exam #4 Review Sheet.pdf — Unit 8A: Energy and Reactions`
+      }
+    ]
+  },
+  {
+    id: 2,
+    slug: `unit-8b-kinetics`,
+    dayLabel: `Day 2 Chunk`,
+    track: `GEN`,
+    trackLabel: `General Chemistry`,
+    title: `Unit 8B Pt 1: Kinetics & Collision Theory`,
+    sourceFile: `Unit 8B Lecture PPt1.pdf`,
+    reviewPrerequisites: `Unit 2 (Energy & Heat), Unit 7A (Chemical Equations), Unit 7B (Stoichiometry)`,
+    summary: `Explain why ΔG does not predict reaction speed, apply the three conditions of collision theory, and predict how temperature, concentration, and catalysts alter reaction rates.`,
+    concepts: [
+      {
+        heading: `Thermodynamics (ΔG) vs. Kinetics`,
+        bullets: [
+          `<strong>ΔG</strong> tells us <em>only whether</em> a reaction can occur; it says <strong>nothing about how fast</strong> it will occur.`,
+          `<strong>Kinetics</strong> is the study of the rate (or speed) of chemical reactions.`,
+          `<strong>Activation energy (E<sub>A</sub>)</strong> is the minimum energy needed for a reaction to occur and determines the reaction rate.`
+        ]
+      },
+      {
+        heading: `Three Conditions for an Effective Collision`,
+        bullets: [
+          `<strong>1. Collision:</strong> Reactant molecules must physically collide (e.g., CH<sub>4</sub> and O<sub>2</sub> must collide to break C–H and O=O bonds).`,
+          `<strong>2. Orientation:</strong> Molecules must align properly so old bonds can break and new bonds (C=O, O–H) can form.`,
+          `<strong>3. Energy:</strong> The collision must supply at least the activation energy (E<sub>A</sub>).`
+        ]
+      },
+      {
+        heading: `Activation Energy Height & Rate`,
+        bullets: [
+          `Reactions with <strong>low E<sub>A</sub></strong> proceed <strong>faster</strong>.`,
+          `Reactions with <strong>high E<sub>A</sub></strong> proceed <strong>slower</strong>.`
+        ]
+      },
+      {
+        heading: `Three Factors That Change Reaction Rate`,
+        bullets: [
+          `<strong>1. Temperature:</strong> Higher temperature raises kinetic energy so molecules move faster, collide <em>more often</em> (higher frequency), and collide with <em>more energy</em> (greater forcefulness). Placing a flask in ice decreases rate.`,
+          `<strong>2. Reactant Concentration:</strong> Increasing reactant concentration increases rate; removing a reactant decreases rate.`,
+          `<strong>3. Catalyst:</strong> Lowers activation energy (E<sub>A</sub>), speeding up the reaction.`
+        ]
+      }
+    ],
+    mnemonic: {
+      hook: `C.O.E. Makes a Collision Effective`,
+      detail: `Reactants need all three letters of <strong>C.O.E.</strong> to react: <strong>C</strong>ollision + proper <strong>O</strong>rientation + sufficient <strong>E</strong>nergy (E<sub>A</sub>). Missing any one means an ineffective bounce.`
+    },
+    interactiveType: null,
+    recall: [
+      {
+        id: `r2-1`,
+        prompt: `Does a large negative ΔG guarantee that a chemical reaction happens rapidly? Explain.`,
+        answer: `No. ΔG only indicates whether a reaction can occur spontaneously; it says nothing about speed.`,
+        rationale: `Reaction speed belongs to kinetics and is governed by the height of the activation energy barrier (E<sub>A</sub>), not by the overall free-energy change ΔG.`,
+        source: `Unit 8B Lecture PPt1.pdf — Slide: "How Do Chemical Reactions Occur? Reaction Rates"`
+      },
+      {
+        id: `r2-2`,
+        prompt: `Give the three molecular conditions required for an effective collision.`,
+        answer: `(1) Collision, (2) Proper orientation, and (3) Sufficient energy (≥ E<sub>A</sub>).`,
+        rationale: `Even when two molecules collide in the right geometric orientation, bonds will not break unless the collision delivers at least the activation energy E<sub>A</sub>.`,
+        source: `Unit 8B Lecture PPt1.pdf — Slide: "Three Conditions Required for a Reaction to Occur"`
+      },
+      {
+        id: `r2-3`,
+        prompt: `Predict whether rate Increases (I) or Decreases (D): (a) placing flask in ice, (b) removing one reactant, (c) adding a catalyst.`,
+        answer: `(a) Decreases (D), (b) Decreases (D), (c) Increases (I).`,
+        rationale: `Ice lowers temperature and molecular kinetic energy (fewer/weaker collisions); removing a reactant reduces collision frequency; a catalyst lowers E<sub>A</sub> so more collisions succeed.`,
+        source: `Unit 8B Lecture PPt1.pdf — Slide: "Study Check: Factors That Affect the Rate of a Reaction"`
+      }
+    ]
+  },
+  {
+    id: 3,
+    slug: `unit-8b-equilibrium`,
+    dayLabel: `Day 3 Chunk`,
+    track: `GEN`,
+    trackLabel: `General Chemistry`,
+    title: `Unit 8B Pt 2: Reversible Reactions & Equilibrium (Kc)`,
+    sourceFile: `Unit 8B Lecture PPt1.pdf & Exam #4 Review Sheet.pdf`,
+    reviewPrerequisites: `Unit 7A (Chemical Equations), Unit 8B Pt 1 (Forward & Reverse Rates)`,
+    summary: `Define dynamic chemical equilibrium, write equilibrium constant expressions (Kc) omitting pure solids and liquid water, and use the magnitude of K to predict whether reactants or products are favored.`,
+    concepts: [
+      {
+        heading: `Reversible Reactions & Equilibrium State`,
+        bullets: [
+          `A <strong>reversible reaction</strong> occurs in both forward and reverse directions at the same time, e.g., H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g).`,
+          `At chemical equilibrium, the <strong>rate of the forward reaction equals the rate of the reverse reaction</strong>.`,
+          `At equilibrium, reactant and product concentrations <strong>do not change</strong> (they stay constant, though not necessarily equal to each other).`
+        ]
+      },
+      {
+        heading: `Writing Equilibrium Constant Expressions (K / Kc)`,
+        bullets: [
+          `For aA + bB ⇌ mM + nN, products go over reactants raised to their balanced coefficients: K<sub>c</sub> = [M]<sup>m</sup>[N]<sup>n</sup> / ([A]<sup>a</sup>[B]<sup>b</sup>).`,
+          `<strong>Pure solids (s) and liquid solvent water (l)</strong> are omitted from K<sub>c</sub>.`,
+          `Example: 2H<sub>2</sub>S(g) + O<sub>2</sub>(g) ⇌ 2S(s) + 3H<sub>2</sub>O(g) → omit S(s), giving K<sub>c</sub> = [H<sub>2</sub>O]<sup>3</sup> / ([H<sub>2</sub>S]<sup>2</sup>[O<sub>2</sub>]).`
+        ]
+      },
+      {
+        heading: `Magnitude of Kc & Favored Direction`,
+        bullets: [
+          `<strong>K &gt; 1:</strong> Products favored (forward direction favored). Example: 2Fe<sub>2</sub>O<sub>3</sub>(s) + 3CO(g) ⇌ 2Fe(s) + 3CO<sub>2</sub>(g), K (@ 727 °C) = <strong>24.2</strong> → favors products.`,
+          `<strong>K &lt; 1:</strong> Reactants favored (reverse direction favored). Examples: NH<sub>3</sub> + H<sub>2</sub>O ⇌ NH<sub>4</sub><sup>+</sup> + OH<sup>−</sup>, K = <strong>1.6 × 10<sup>−5</sup></strong>; and 3O<sub>2</sub>(g) ⇌ 2O<sub>3</sub>(g), K<sub>c</sub> = <strong>1.8 × 10<sup>−7</sup></strong> → mostly reactants.`,
+          `<strong>K ≈ 1:</strong> Significant amounts of both reactants and products at equilibrium.`
+        ]
+      },
+      {
+        heading: `Kc & Spontaneity`,
+        bullets: [
+          `Large K (&gt; 1) corresponds to a product-favored, spontaneous forward tendency (−ΔG).`,
+          `Very small K (&lt; 1) corresponds to a reactant-favored equilibrium (+ΔG in the forward direction).`
+        ]
+      }
+    ],
+    mnemonic: {
+      hook: `E.R.C.C. + "Products Over Reactants (P/R)"`,
+      detail: `At Equilibrium: <strong>E</strong>qual <strong>R</strong>ates, <strong>C</strong>onstant <strong>C</strong>oncentrations. For K = P/R: if K &gt; 1, numerator (<strong>P</strong>roducts) wins; if K &lt; 1, denominator (<strong>R</strong>eactants) wins. Leave solids (s) and liquid water (l) out of the fraction.`
+    },
+    interactiveType: null,
+    recall: [
+      {
+        id: `r3-1`,
+        prompt: `Complete the equilibrium rules: At equilibrium, the forward and reverse rates are ____, and reactant concentration ____.`,
+        answer: `Rates are equal; reactant concentration does not change.`,
+        rationale: `Dynamic equilibrium means products form at the exact same speed that reactants reform, keeping macroscopic concentrations constant over time.`,
+        source: `Unit 8B Lecture PPt1.pdf — Slides: "Reversible Reactions" & "In-Class Question 3"`
+      },
+      {
+        id: `r3-2`,
+        prompt: `Write the Kc expression for 2H2S(g) + O2(g) ⇌ 2S(s) + 3H2O(g). Why is S(s) missing?`,
+        answer: `Kc = [H2O]^3 / ([H2S]^2[O2]). Pure solid S(s) is omitted because solids have constant density/concentration.`,
+        rationale: `Only gases and aqueous solutes appear in the equilibrium expression; coefficients become exponents on products over reactants.`,
+        source: `Unit 8B Lecture PPt1.pdf — Slide: "Write equilibrium equations for the following reaction"`
+      },
+      {
+        id: `r3-3`,
+        prompt: `For 3O2(g) ⇌ 2O3(g), Kc = 1.8 × 10^−7. Does the equilibrium mixture contain mostly reactants or products?`,
+        answer: `Mostly reactants (O2).`,
+        rationale: `Because Kc = 1.8 × 10^−7 is much less than 1, the denominator ([O2]^3) dominates, meaning reactants are strongly favored at equilibrium.`,
+        source: `Unit 8B Lecture PPt1.pdf — Slide: "In-Class Question 4"`
+      }
+    ]
+  },
+  {
+    id: 4,
+    slug: `unit-8b-lechatelier`,
+    dayLabel: `Day 4 Chunk`,
+    track: `GEN`,
+    trackLabel: `General Chemistry`,
+    title: `Unit 8B Pt 3: Le Châtelier's Principle`,
+    sourceFile: `Unit 8B Lecture PPt1.pdf & Exam #4 Review Sheet.pdf`,
+    reviewPrerequisites: `Unit 8A (Endothermic/Exothermic ΔH), Unit 8B Pt 2 (Equilibrium)`,
+    summary: `Predict how an equilibrium mixture shifts to relieve stresses from adding or removing reactants/products, changing temperature, changing gas volume/pressure, or adding a catalyst.`,
+    concepts: [
+      {
+        heading: `Core Principle & Catalyst Rule`,
+        bullets: [
+          `<strong>Le Châtelier's principle:</strong> When a stress is applied to a system at equilibrium, the equilibrium shifts to relieve the stress.`,
+          `<strong>Catalyst:</strong> Lowers E<sub>A</sub> and speeds up both forward and reverse rates, shortening time to reach equilibrium, but <strong>does NOT change the equilibrium mixture</strong>.`
+        ]
+      },
+      {
+        heading: `Concentration Changes`,
+        bullets: [
+          `In H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2HI(g):`,
+          `<strong>Add reactant (H<sub>2</sub> or I<sub>2</sub>)</strong> or <strong>remove product (HI)</strong> → shifts toward <strong>products</strong> (right).`,
+          `<strong>Remove reactant (H<sub>2</sub> or I<sub>2</sub>)</strong> or <strong>add product (HI)</strong> → shifts toward <strong>reactants</strong> (left).`
+        ]
+      },
+      {
+        heading: `Temperature Changes (Treat Heat as a Participant)`,
+        bullets: [
+          `<strong>Exothermic</strong> (2SO<sub>2</sub> + O<sub>2</sub> ⇌ 2SO<sub>3</sub> + heat, or 2H<sub>2</sub> + O<sub>2</sub> ⇌ 2H<sub>2</sub>O, ΔH = −58 kcal/mol): Decreasing temp shifts toward <strong>products</strong> (making more heat); increasing temp shifts toward <strong>reactants</strong>.`,
+          `<strong>Endothermic</strong> (N<sub>2</sub> + O<sub>2</sub> ⇌ 2NO, ΔH = +43 kcal/mol): Increasing temp shifts toward <strong>products</strong> (using up heat, increasing [NO]).`
+        ]
+      },
+      {
+        heading: `Pressure & Volume Changes (Gas Phase)`,
+        bullets: [
+          `In 2H<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2H<sub>2</sub>O(g), there are <strong>3 moles of gas</strong> on the left and <strong>2 moles of gas</strong> on the right.`,
+          `<strong>Increasing pressure</strong> (decreasing volume) shifts toward <strong>fewer moles of gas</strong> (right → more H<sub>2</sub>O).`,
+          `<strong>Increasing volume</strong> (decreasing pressure) shifts toward <strong>more moles of gas</strong> (left → reactants).`
+        ]
+      }
+    ],
+    mnemonic: {
+      hook: `"Add = Push Away; Remove = Pull Toward"`,
+      detail: `Treat heat just like a molecule! In an exothermic reaction, heat sits on the product side; in an endothermic reaction, heat sits on the reactant side. <strong>Add</strong> anything (even heat) → shifts <strong>away</strong>. <strong>Remove</strong> anything (cool it down) → shifts <strong>toward</strong> it. Catalysts never push either side.`
+    },
+    interactiveType: `lechatelier-sim`,
+    recall: [
+      {
+        id: `r4-1`,
+        prompt: `For N2(g) + O2(g) ⇌ 2NO(g) with ΔH = +43 kcal/mol, what happens to [NO] when (1) temperature increases, (2) NO is added, or (3) a catalyst is added?`,
+        answer: `(1) Increases; (2) Shifts toward reactants (uses added NO); (3) No change in equilibrium concentrations.`,
+        rationale: `Because ΔH = +43 kcal/mol is endothermic, heat is a reactant—raising temp shifts right toward NO. Adding NO pushes left. A catalyst only speeds up reaching equilibrium.`,
+        source: `Unit 8B Lecture PPt1.pdf — Slide: "Practice Problems: Nitrogen reacts with oxygen to give NO"`
+      },
+      {
+        id: `r4-2`,
+        prompt: `In 2H2(g) + O2(g) ⇌ 2H2O(g) (ΔH = −58 kcal/mol), what is the effect on water formed when (1) temperature decreases and (2) pressure increases?`,
+        answer: `(1) Increases, (2) Increases (Choice D).`,
+        rationale: `Heat is a product (−58 kcal/mol), so cooling shifts right to replace heat (more H2O). Increasing pressure favors the side with fewer gas moles (2 mol H2O vs. 3 mol reactants).`,
+        source: `Unit 8B Lecture PPt1.pdf — Slide: "In-Class Question 5"`
+      },
+      {
+        id: `r4-3`,
+        prompt: `In 2H2(g) + O2(g) ⇌ 2H2O(g), which direction does equilibrium shift if container volume increases?`,
+        answer: `Shifts left toward reactants (H2 and O2), decreasing H2O.`,
+        rationale: `Increasing volume lowers pressure, so the system relieves the stress by shifting to the side with more moles of gas (3 moles on the left vs. 2 moles on the right).`,
+        source: `Unit 8B Lecture PPt1.pdf — Slide: "In-Class Question 6 & Gas Volume"`
+      }
+    ]
+  },
+  {
+    id: 5,
+    slug: `unit-9-acids-bases`,
+    dayLabel: `Day 5 Chunk`,
+    track: `GEN`,
+    trackLabel: `General Chemistry`,
+    title: `Unit 9 Pt 1: Acids, Bases & Conjugate Pairs`,
+    sourceFile: `Unit 9Pt1 Lecture PPt.pdf`,
+    reviewPrerequisites: `Unit 6pt2 (Molarity & Ion Equivalents), Unit 7A (Neutralization), Unit 8B (Equilibrium & Constants)`,
+    summary: `Identify proton donors and acceptors, match conjugate acid-base pairs differing by exactly one H+, distinguish strong vs. weak acids (including HF), and compare [H3O+] to [OH−].`,
+    concepts: [
+      {
+        heading: `Acids, Bases & Hydronium Ion (H3O+)`,
+        bullets: [
+          `<strong>Arrhenius acids</strong> produce hydrogen ions (H<sup>+</sup>) when dissolved in water.`,
+          `<strong>Hydronium ion (H<sub>3</sub>O<sup>+</sup>)</strong> forms when an acid donates H<sup>+</sup> to water.`,
+          `<strong>Amphoteric:</strong> A substance (such as H<sub>2</sub>O) that can react as either an acid or a base.`
+        ]
+      },
+      {
+        heading: `Conjugate Acid–Base Pairs (Differ by 1 H+)`,
+        bullets: [
+          `An <strong>acid donates 1 H<sup>+</sup></strong> to become its <strong>conjugate base</strong> (de-protonated). Example: HF → F<sup>−</sup>; H<sub>2</sub>CO<sub>3</sub> → HCO<sub>3</sub><sup>−</sup>.`,
+          `A <strong>base receives 1 H<sup>+</sup></strong> to become its <strong>conjugate acid</strong> (protonated). Example: NH<sub>3</sub> → NH<sub>4</sub><sup>+</sup>; OH<sup>−</sup> → H<sub>2</sub>O.`,
+          `<strong>Watch the 1 H<sup>+</sup> trap:</strong> H<sub>2</sub>CO<sub>3</sub> and CO<sub>3</sub><sup>2−</sup> are <em>NOT</em> a conjugate pair because they differ by <strong>two</strong> H<sup>+</sup> ions.`
+        ]
+      },
+      {
+        heading: `Strong vs. Weak Acids & Ka / Kb`,
+        bullets: [
+          `<strong>HI, HCl, and HBr</strong> are strong acids; <strong>HF</strong> is <strong>NOT</strong> considered a strong acid.`,
+          `In weak-acid/base equilibria, water is the solvent and its concentration is essentially constant (omitted from K<sub>a</sub>/K<sub>b</sub>).`,
+          `In CH<sub>3</sub>CO<sub>2</sub><sup>−</sup> + H<sub>2</sub>O → CH<sub>3</sub>CO<sub>2</sub>H + OH<sup>−</sup> (K<sub>b</sub> = 5.6 × 10<sup>−10</sup>), the strongest acid and strongest base are <strong>acetic acid (CH<sub>3</sub>CO<sub>2</sub>H) and hydroxide ion (OH<sup>−</sup>)</strong>.`
+        ]
+      },
+      {
+        heading: `Acidic, Basic & Neutral Solutions`,
+        bullets: [
+          `<strong>Neutral:</strong> [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>] = 1.0 × 10<sup>−7</sup> M.`,
+          `<strong>Acidic:</strong> [H<sub>3</sub>O<sup>+</sup>] &gt; 1.0 × 10<sup>−7</sup> M and <strong>[H<sub>3</sub>O<sup>+</sup>] &gt; [OH<sup>−</sup>]</strong>.`,
+          `<strong>Basic:</strong> [OH<sup>−</sup>] &gt; 1.0 × 10<sup>−7</sup> M and <strong>[OH<sup>−</sup>] &gt; [H<sub>3</sub>O<sup>+</sup>]</strong>.`
+        ]
+      }
+    ],
+    mnemonic: {
+      hook: `A.D. / B.A. + "Rule of One H+"`,
+      detail: `<strong>A</strong>cid <strong>D</strong>onates H<sup>+</sup> (becomes conjugate base); <strong>B</strong>ase <strong>A</strong>ccepts H<sup>+</sup> (becomes conjugate acid). Every true conjugate pair differs by <strong>exactly one H<sup>+</sup></strong> — never two! Remember <strong>HF is the halogen exception</strong> (weak acid).`
+    },
+    interactiveType: null,
+    recall: [
+      {
+        id: `r5-1`,
+        prompt: `Write the conjugate base (lose 1 H+) of HBr, H2S, and H2CO3, and explain why H2CO3 / CO3^2− is NOT a conjugate pair.`,
+        answer: `Conjugate bases: Br−, HS−, and HCO3−. H2CO3 / CO3^2− differ by 2 H+ ions, not 1 H+.`,
+        rationale: `Conjugate acid-base pairs are related strictly by the loss or gain of a single proton (1 H+). Losing two H+ skips the intermediate species HCO3−.`,
+        source: `Unit 9Pt1 Lecture PPt.pdf — Practice Slides: "Identify conjugate acid-base pairs"`
+      },
+      {
+        id: `r5-2`,
+        prompt: `Among HI, HF, HCl, and HBr, which one is NOT considered a strong acid?`,
+        answer: `HF (hydrofluoric acid).`,
+        rationale: `HI, HCl, and HBr are strong acids that dissociate completely, whereas HF is a weak acid (partial dissociation, reversible equilibrium).`,
+        source: `Unit 9Pt1 Lecture PPt.pdf — Slide: "In-Class Question 7"`
+      },
+      {
+        id: `r5-3`,
+        prompt: `In an acidic solution, how do [H3O+] and [OH−] compare to each other and to 1.0 × 10^−7 M?`,
+        answer: `[H3O+] is greater than [OH−], and [H3O+] exceeds 1.0 × 10^−7 M.`,
+        rationale: `Adding an acid raises [H3O+] above 1.0 × 10^−7 M and simultaneously lowers [OH−], leaving [H3O+] > [OH−].`,
+        source: `Unit 9Pt1 Lecture PPt.pdf — Slides: "Neutral, Basic, and Acidic Solutions" & "In-Class Question 9"`
+      }
+    ]
+  },
+  {
+    id: 6,
+    slug: `unit-9-blood-buffer`,
+    dayLabel: `Day 6 Chunk`,
+    track: `BIO`,
+    trackLabel: `Biological Chemistry`,
+    title: `Unit 9 Pt 2: Buffers & Blood Bicarbonate System`,
+    sourceFile: `Unit 9Pt2 Lecture PPt.pdf & Exam #4 Review Sheet.pdf`,
+    reviewPrerequisites: `Unit 8B (Le Châtelier's Principle), Unit 9 Pt 1 (Conjugate Acid-Base Pairs)`,
+    summary: `Explain how a weak acid/conjugate base buffer resists pH swings, and apply Le Châtelier's Principle to the arterial blood bicarbonate buffer system (pH 7.35–7.45) involving cellular CO2, lungs, and kidneys.`,
+    concepts: [
+      {
+        heading: `What Makes a Buffer Work`,
+        bullets: [
+          `A <strong>buffer</strong> prevents drastic changes in pH; it consists of a <strong>weak acid and its conjugate base</strong> (e.g., H<sub>2</sub>PO<sub>4</sub><sup>−</sup>/HPO<sub>4</sub><sup>2−</sup>, HPO<sub>4</sub><sup>2−</sup>/PO<sub>4</sub><sup>3−</sup>, HCO<sub>3</sub><sup>−</sup>/CO<sub>3</sub><sup>2−</sup>, NH<sub>4</sub><sup>+</sup>/NH<sub>3</sub>).`,
+          `In an acetic acid (HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub>) + sodium acetate (NaC<sub>2</sub>H<sub>3</sub>O<sub>2</sub>) buffer, the salt supplies extra conjugate base C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>−</sup> while <strong>Na<sup>+</sup> ions play no role</strong> in buffer function. A good lab buffer has [acid] ≈ [conj. base].`,
+          `Adding strong acid (H<sub>3</sub>O<sup>+</sup>) reacts with conjugate base → shifts left to form weak acid. Adding strong base (OH<sup>−</sup>) neutralizes weak acid → shifts right to form conjugate base. Large amounts exceed <strong>buffering capacity</strong>.`
+        ]
+      },
+      {
+        heading: `Arterial Blood Plasma pH Limits`,
+        bullets: [
+          `Normal arterial blood plasma pH is tightly regulated at <strong>7.35 to 7.45</strong>.`,
+          `If pH drops <strong>below 6.8</strong> or rises <strong>above 8.0</strong>, cells cannot function properly and death may result.`,
+          `To hold blood pH at 7.35–7.45, the ratio <strong>[H<sub>2</sub>CO<sub>3</sub>] / [HCO<sub>3</sub><sup>−</sup>]</strong> is maintained near <strong>1 to 10</strong> (about 0.0024 M H<sub>2</sub>CO<sub>3</sub> and 0.024 M HCO<sub>3</sub><sup>−</sup>).`
+        ]
+      },
+      {
+        heading: `The Coupled Blood Bicarbonate Equilibrium`,
+        bullets: [
+          `<strong>CO<sub>2</sub>(g) + H<sub>2</sub>O(l) ⇌ H<sub>2</sub>CO<sub>3</sub>(aq) ⇌ HCO<sub>3</sub><sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq)</strong>`,
+          `<strong>Body cells</strong> continually produce CO<sub>2</sub> from cellular metabolism; <strong>lungs</strong> eliminate excess CO<sub>2</sub>, while remaining CO<sub>2</sub> dissolves to form carbonic acid (H<sub>2</sub>CO<sub>3</sub>).`,
+          `<strong>Kidneys</strong> supply bicarbonate anion (HCO<sub>3</sub><sup>−</sup>) to maintain the 1:10 reserve.`
+        ]
+      },
+      {
+        heading: `Blood Compensation Against Excess Acid or Base`,
+        bullets: [
+          `<strong>Excess H<sub>3</sub>O<sup>+</sup> entering body fluids</strong> reacts with HCO<sub>3</sub><sup>−</sup> → equilibrium shifts <strong>left (←)</strong> toward reactants (H<sub>2</sub>CO<sub>3</sub> / CO<sub>2</sub> + H<sub>2</sub>O).`,
+          `<strong>Excess OH<sup>−</sup> entering body fluids</strong> reacts with H<sub>2</sub>CO<sub>3</sub>: H<sub>2</sub>CO<sub>3</sub>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l) + HCO<sub>3</sub><sup>−</sup>(aq).`
+        ]
+      }
+    ],
+    mnemonic: {
+      hook: `"Lungs = CO₂ (Acid Side) · Kidneys = HCO₃⁻ (Base Side) · 1:10 Keeps 7.35–7.45 Alive"`,
+      detail: `Picture the blood equation like a seesaw: <strong>Lungs</strong> exhale <strong>CO<sub>2</sub></strong> on the left; <strong>Kidneys</strong> supply <strong>HCO<sub>3</sub><sup>−</sup></strong> on the right (10× more than H<sub>2</sub>CO<sub>3</sub>!). Excess H<sub>3</sub>O<sup>+</sup> gets mopped up by HCO<sub>3</sub><sup>−</sup> (shifts ←); excess OH<sup>−</sup> gets neutralized by H<sub>2</sub>CO<sub>3</sub> (shifts →).`
+    },
+    interactiveType: `blood-buffer`,
+    recall: [
+      {
+        id: `r6-1`,
+        prompt: `In an acetic acid / sodium acetate buffer, what is the role of Na+ ions, and what happens when strong acid (H3O+) is added?`,
+        answer: `Na+ does not participate in buffer function. Added H3O+ reacts with conjugate base C2H3O2−, shifting equilibrium left to produce more weak acid (HC2H3O2) with negligible pH change.`,
+        rationale: `Sodium acetate dissolves to boost conjugate base concentration ([C2H3O2−]), while Na+ is a spectator. The conjugate base absorbs incoming H3O+ until buffering capacity is exceeded.`,
+        source: `Unit 9Pt2 Lecture PPt.pdf — Slides: "How Buffers Work" & "Working Buffers"`
+      },
+      {
+        id: `r6-2`,
+        prompt: `State the normal arterial blood plasma pH range, the fatal thresholds, and the required [H2CO3] to [HCO3−] ratio.`,
+        answer: `Normal pH: 7.35–7.45. Fatal thresholds: below 6.8 or above 8.0. Ratio: about 1 to 10 (0.0024 M H2CO3 to 0.024 M HCO3−).`,
+        rationale: `Because metabolism continually generates CO2 and acidic byproducts, blood carries 10 times more bicarbonate base (supplied by kidneys) than carbonic acid to absorb acid loads.`,
+        source: `Unit 9Pt2 Lecture PPt.pdf — Slide: "Bicarbonate Buffer System (Karen C. Timberlake)"`
+      },
+      {
+        id: `r6-3`,
+        prompt: `Describe what happens in the blood bicarbonate buffer when (a) excess H3O+ enters and (b) excess OH− enters.`,
+        answer: `(a) Excess H3O+ reacts with HCO3−, shifting equilibrium left (←) toward H2CO3 and CO2 + H2O. (b) Excess OH− reacts with H2CO3 to form H2O + HCO3−.`,
+        rationale: `Both components of the weak acid/conjugate base pair act as chemical sponges via Le Châtelier's principle to keep [H3O+] within the narrow 7.35–7.45 window.`,
+        source: `Unit 9Pt2 Lecture PPt.pdf — Slide: "Bicarbonate Buffer System" & Exam #4 Review Sheet.pdf`
+      }
+    ]
+  }
+];
+
+/* 60 STRICTLY SOURCE-GROUNDED QUESTIONS (10 PER MODULE = EXACT 90% GATE) */
+const QUIZ_BANK = [
+  /* MODULE 1 — UNIT 8A */
+  {
+    id: `q1-1`, moduleId: 1,
+    question: `Which of the following is an example of potential energy rather than kinetic energy?`,
+    options: [
+      `Water falling over a dam and turning a turbine`,
+      `An automobile rolling downhill`,
+      `Attractive forces stored within chemical bonds between ions or atoms`,
+      `A spring uncoiling to move the hands on a clock`
+    ],
+    correct: 2,
+    rationale: `Potential energy is stored energy—such as water behind a dam, a coiled spring, or chemical bond energy (attractive forces between ions or atoms). The other three describe motion (kinetic energy).`,
+    source: `Unit 8A PPt Lecture.pdf — Slides: "Potential vs. Kinetic Energy"`
+  },
+  {
+    id: `q1-2`, moduleId: 1,
+    question: `What happens to energy when chemical bonds are broken versus when chemical bonds are formed?`,
+    options: [
+      `Breaking absorbs energy; forming releases energy`,
+      `Breaking releases energy; forming absorbs energy`,
+      `Both breaking and forming absorb energy`,
+      `Both breaking and forming release energy`
+    ],
+    correct: 0,
+    rationale: `Energy must be absorbed to break attractive forces in reactant bonds, while forming new bonds releases potential energy (often converted into heat).`,
+    source: `Unit 8A PPt Lecture.pdf — Slide: "When bonds between ions or atoms are formed or broken"`
+  },
+  {
+    id: `q1-3`, moduleId: 1,
+    question: `In a chemical reaction, if the products have less potential energy than the reactants, the products are:`,
+    options: [
+      `Less stable and more likely to decompose`,
+      `More stable with little remaining potential energy`,
+      `Always at a higher temperature than the reactants`,
+      `Formed only in an endothermic reaction`
+    ],
+    correct: 1,
+    rationale: `"Stable" describes a substance with little remaining potential energy and little tendency to undergo further change.`,
+    source: `Unit 8A PPt Lecture.pdf — Slide: "For chemical reactions"`
+  },
+  {
+    id: `q1-4`, moduleId: 1,
+    question: `On a reaction energy diagram, how is ΔH determined and what does a negative ΔH (−ΔH) signify?`,
+    options: [
+      `Peak energy minus reactants; endothermic reaction`,
+      `Energy of products minus reactants; exothermic reaction`,
+      `Energy of reactants minus peak energy; non-spontaneous reaction`,
+      `Activation energy plus product energy; endergonic reaction`
+    ],
+    correct: 1,
+    rationale: `ΔH equals the energy difference between products and reactants. When products lie lower than reactants, ΔH is negative (−ΔH), indicating an exothermic reaction that releases heat.`,
+    source: `Exam #4 Review Sheet.pdf — Unit 8A: Energy and Reactions`
+  },
+  {
+    id: `q1-5`, moduleId: 1,
+    question: `In the combustion equation CH4(g) + 2O2(g) → CO2(g) + 2H2O(g) + 211 kcal, how is heat represented and what is the sign of ΔH?`,
+    options: [
+      `Heat is absorbed as a reactant; ΔH = +211 kcal`,
+      `Heat is released as a product; ΔH = −211 kcal`,
+      `Heat is neither absorbed nor released; ΔH = 0`,
+      `Heat acts as a catalyst; ΔH = +211 kcal`
+    ],
+    correct: 1,
+    rationale: `Because 211 kcal is written on the product side, energy is released to the surroundings, meaning the reaction is exothermic with ΔH = −211 kcal.`,
+    source: `Unit 8B Lecture PPt1.pdf ("CH4 + 2O2") & Exam #4 Review Sheet.pdf (Unit 8A)`
+  },
+  {
+    id: `q1-6`, moduleId: 1,
+    question: `What does the symbol "Q" (or "q") represent in thermodynamics?`,
+    options: [
+      `The activation energy barrier on a reaction diagram`,
+      `The equilibrium constant of a reversible reaction`,
+      `Heat—the transfer of energy between two objects due to a temperature difference`,
+      `The entropy change of the products minus reactants`
+    ],
+    correct: 2,
+    rationale: `Heat (Q or q) is the transfer of energy between two objects due to a temperature difference and serves as a measure of the kinetic energy of the particles making up a molecule.`,
+    source: `Unit 8A PPt Lecture.pdf — Slide: "Heat = the transfer of E between two objects"`
+  },
+  {
+    id: `q1-7`, moduleId: 1,
+    question: `Which equation correctly relates free-energy change (ΔG) to enthalpy (ΔH) and entropy (ΔS)?`,
+    options: [
+      `ΔG = ΔH + TΔS`,
+      `ΔG = ΔH − TΔS`,
+      `ΔG = TΔS − ΔH`,
+      `ΔG = ΔH / (TΔS)`
+    ],
+    correct: 1,
+    rationale: `Free-energy change is calculated from ΔG = ΔH − TΔS, where ΔH is heat of reaction, T is temperature, and ΔS is change in entropy.`,
+    source: `Exam #4 Review Sheet.pdf — Unit 8A: Energy and Reactions`
+  },
+  {
+    id: `q1-8`, moduleId: 1,
+    question: `A chemical process has ΔG = −18 kcal/mol. How is this reaction classified?`,
+    options: [
+      `Non-spontaneous and endergonic`,
+      `Spontaneous and exergonic`,
+      `At chemical equilibrium`,
+      `Guaranteed to occur instantaneously`
+    ],
+    correct: 1,
+    rationale: `A negative ΔG (−ΔG) indicates a spontaneous, exergonic reaction. Note that ΔG does not specify reaction speed.`,
+    source: `Exam #4 Review Sheet.pdf (Unit 8A) & Unit 8B Lecture PPt1.pdf`
+  },
+  {
+    id: `q1-9`, moduleId: 1,
+    question: `If a reaction is endergonic, what must be true about its ΔG value?`,
+    options: [
+      `ΔG is negative (−ΔG) and the reaction is spontaneous`,
+      `ΔG is positive (+ΔG) and the reaction is non-spontaneous`,
+      `ΔG equals ΔH regardless of entropy`,
+      `ΔG is zero`
+    ],
+    correct: 1,
+    rationale: `A positive ΔG (+ΔG) corresponds to a non-spontaneous, endergonic process.`,
+    source: `Exam #4 Review Sheet.pdf — Unit 8A: Energy and Reactions`
+  },
+  {
+    id: `q1-10`, moduleId: 1,
+    question: `On an energy diagram, which vertical distance represents the activation energy (EA)?`,
+    options: [
+      `From the reactants level to the products level`,
+      `From the products level to zero energy`,
+      `From the reactants level up to the peak (transition barrier)`,
+      `From zero energy up to the products level`
+    ],
+    correct: 2,
+    rationale: `Activation energy (EA) is the energy climb from the reactants up to the top of the barrier needed to break bonds and initiate reaction.`,
+    source: `Exam #4 Review Sheet.pdf (Unit 8A) & Unit 8B Lecture PPt1.pdf`
+  },
+
+  /* MODULE 2 — UNIT 8B KINETICS */
+  {
+    id: `q2-1`, moduleId: 2,
+    question: `What does the value of ΔG tell us about a reaction, and what does it NOT tell us?`,
+    options: [
+      `ΔG tells how fast the reaction occurs, not whether it can occur`,
+      `ΔG tells whether a reaction can occur, but says nothing about how fast it will occur`,
+      `ΔG predicts both the rate constant and activation energy`,
+      `ΔG determines the catalyst needed to start the reaction`
+    ],
+    correct: 1,
+    rationale: `ΔG tells only whether a reaction can occur spontaneously; kinetics is the separate study of the rate (or speed) of chemical reactions.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "How Do Chemical Reactions Occur? Reaction Rates"`
+  },
+  {
+    id: `q2-2`, moduleId: 2,
+    question: `Which three conditions are ALL required for a chemical reaction to occur according to collision theory?`,
+    options: [
+      `High pressure, a catalyst, and negative ΔH`,
+      `Collision, proper orientation, and sufficient activation energy (EA)`,
+      `Equal concentrations, high temperature, and negative ΔG`,
+      `Liquid solvent, orientation, and constant volume`
+    ],
+    correct: 1,
+    rationale: `Reacting molecules must (1) collide, (2) align with proper orientation to break and form bonds, and (3) collide with sufficient activation energy (EA).`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Three Conditions Required for a Reaction to Occur"`
+  },
+  {
+    id: `q2-3`, moduleId: 2,
+    question: `What defines an "effective collision"?`,
+    options: [
+      `Any collision between two gas molecules`,
+      `A collision that transfers heat without breaking bonds`,
+      `A collision that has proper orientation and sufficient energy to produce product molecules`,
+      `A collision that only occurs in the presence of a catalyst`
+    ],
+    correct: 2,
+    rationale: `An effective collision is one that supplies sufficient energy in the proper orientation so reactant bonds break and atoms recombine into product molecules.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Reaction Rates"`
+  },
+  {
+    id: `q2-4`, moduleId: 2,
+    question: `How does the height of activation energy (EA) relate to the reaction rate?`,
+    options: [
+      `Reactions with high EA go faster than reactions with low EA`,
+      `Reactions with low EA go faster than reactions with high EA`,
+      `Activation energy has no effect on reaction rate`,
+      `Only endothermic reactions have an activation energy`
+    ],
+    correct: 1,
+    rationale: `Activation energy determines the reaction rate: reactions with low activation energies go faster than reactions with high activation energies.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Factors That Affect the Rate of a Reaction"`
+  },
+  {
+    id: `q2-5`, moduleId: 2,
+    question: `Why does raising the temperature increase the rate of a chemical reaction?`,
+    options: [
+      `It eliminates the need for proper orientation`,
+      `It raises kinetic energy so molecules move faster, collide more often, and collide with more energy`,
+      `It permanently lowers ΔH of the products`,
+      `It converts all endothermic reactions into exothermic ones`
+    ],
+    correct: 1,
+    rationale: `At higher temperatures, the increase in kinetic energy makes reactant molecules move faster, collide more frequently, and collide more forcefully.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Rate of Reaction: 1. Temperature"`
+  },
+  {
+    id: `q2-6`, moduleId: 2,
+    question: `In the Study Check, what is the effect of placing the reaction flask in ice on the reaction rate?`,
+    options: [
+      `(I) Increases rate`,
+      `(D) Decreases rate`,
+      `(N) No change`,
+      `Reverses the sign of ΔH`
+    ],
+    correct: 1,
+    rationale: `Placing the flask in ice decreases the temperature, lowering molecular kinetic energy, collision frequency, and collision forcefulness—so the rate decreases.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Study Check: Factors That Affect the Rate"`
+  },
+  {
+    id: `q2-7`, moduleId: 2,
+    question: `In the Study Check, what happens to the reaction rate when one of the reactants is removed?`,
+    options: [
+      `(I) Increases rate`,
+      `(D) Decreases rate`,
+      `(N) No change`,
+      `Activation energy drops to zero`
+    ],
+    correct: 1,
+    rationale: `Removing a reactant lowers reactant concentration, resulting in fewer collisions per second and a decreased reaction rate.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Study Check: removing one of the reactants"`
+  },
+  {
+    id: `q2-8`, moduleId: 2,
+    question: `How does adding a catalyst speed up a chemical reaction?`,
+    options: [
+      `By increasing the kinetic energy of the reactants`,
+      `By lowering the activation energy (EA) barrier`,
+      `By making ΔG more negative`,
+      `By increasing the potential energy of the reactants`
+    ],
+    correct: 1,
+    rationale: `A catalyst helps reactants over the barrier by lowering the activation energy (EA), increasing the rate of reaction.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slides: "Factors That Affect Rate" & "Effect of a Catalyst"`
+  },
+  {
+    id: `q2-9`, moduleId: 2,
+    question: `Which change will INCREASE (I) the reaction rate according to Unit 8B?`,
+    options: [
+      `Decreasing the temperature`,
+      `Removing one of the reactants`,
+      `Increasing the concentration of a reactant`,
+      `Placing the flask in ice`
+    ],
+    correct: 2,
+    rationale: `Increasing reactant concentration increases collision frequency, thereby increasing the reaction rate; the other three options decrease the rate.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Study Check"`
+  },
+  {
+    id: `q2-10`, moduleId: 2,
+    question: `In the combustion of methane, CH4(g) + 2O2(g) → CO2(g) + 2H2O(g) + 211 kcal, which bonds must be broken before new bonds form?`,
+    options: [
+      `C=O and O–H bonds`,
+      `C–H and O=O bonds`,
+      `Only O–H bonds`,
+      `C–C and H–H bonds`
+    ],
+    correct: 1,
+    rationale: `Reactant bonds (C–H in CH4 and O=O in O2) must be broken using collision energy before product bonds (C=O and O–H) can form.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Reaction Rates: Consider CH4 + 2O2"`
+  },
+
+  /* MODULE 3 — UNIT 8B EQUILIBRIUM & Kc */
+  {
+    id: `q3-1`, moduleId: 3,
+    question: `What is true about the rates of the forward and reverse reactions once a reversible system reaches chemical equilibrium?`,
+    options: [
+      `The forward rate is greater than the reverse rate`,
+      `Both forward and reverse reactions stop completely`,
+      `The forward reaction rate equals the reverse reaction rate`,
+      `The reverse rate is double the forward rate`
+    ],
+    correct: 2,
+    rationale: `At chemical equilibrium, both reactions continue to occur simultaneously, and the rate forming products equals the rate forming reactants.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "In-Class Question 3"`
+  },
+  {
+    id: `q3-2`, moduleId: 3,
+    question: `At equilibrium, how does the reactant concentration behave over time?`,
+    options: [
+      `It continually drops to zero`,
+      `It does not change`,
+      `It must equal the product concentration`,
+      `It oscillates randomly`
+    ],
+    correct: 1,
+    rationale: `Because the forward and reverse rates are equal at equilibrium, the concentrations of reactants and products remain constant (do not change).`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "LO: Define chemical equilibrium"`
+  },
+  {
+    id: `q3-3`, moduleId: 3,
+    question: `For the reversible reaction 2H2S(g) + O2(g) ⇌ 2S(s) + 3H2O(g), which equilibrium expression (Kc) is correct?`,
+    options: [
+      `Kc = [S]^2 [H2O]^3 / ([H2S]^2 [O2])`,
+      `Kc = [H2O]^3 / ([H2S]^2 [O2])`,
+      `Kc = [H2S]^2 [O2] / [H2O]^3`,
+      `Kc = 3[H2O] / (2[H2S] + [O2])`
+    ],
+    correct: 1,
+    rationale: `Pure solids like S(s) are omitted from the equilibrium constant expression; gas concentrations are raised to their balanced coefficients with products over reactants.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Write equilibrium equations for the following reaction"`
+  },
+  {
+    id: `q3-4`, moduleId: 3,
+    question: `In the equilibrium NH3(aq) + H2O(l) ⇌ NH4+(aq) + OH−(aq), K = 1.6 × 10^−5. Which side does this reaction favor at equilibrium?`,
+    options: [
+      `Favors products because K is positive`,
+      `Favors reactants because K is much less than 1`,
+      `Contains equal concentrations of reactants and products`,
+      `Cannot reach equilibrium because water is liquid`
+    ],
+    correct: 1,
+    rationale: `Because K = 1.6 × 10^−5 is much smaller than 1, the denominator (reactants) is much larger than the numerator, so reactants are favored.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Do the following reactions favor reactants or products"`
+  },
+  {
+    id: `q3-5`, moduleId: 3,
+    question: `For 2Fe2O3(s) + 3CO(g) ⇌ 2Fe(s) + 3CO2(g), K (@ 727 °C) = 24.2. Does this reaction favor reactants or products?`,
+    options: [
+      `Favors reactants because solids are present`,
+      `Favors products because K > 1`,
+      `Neither side is favored`,
+      `Reverse direction is favored`
+    ],
+    correct: 1,
+    rationale: `Since K = 24.2 is greater than 1, the equilibrium mixture favors the products (forward direction).`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Do the following reactions favor reactants or products"`
+  },
+  {
+    id: `q3-6`, moduleId: 3,
+    question: `For 3O2(g) ⇌ 2O3(g), Kc = 1.8 × 10^−7. What does the equilibrium mixture mostly contain?`,
+    options: [
+      `Mostly products (O3)`,
+      `Mostly reactants (O2)`,
+      `Exactly 50% O2 and 50% O3`,
+      `Only a catalyst`
+    ],
+    correct: 1,
+    rationale: `With Kc = 1.8 × 10^−7 (< 1), the equilibrium lies far toward the reactant side, so the mixture contains mostly O2.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "In-Class Question 4"`
+  },
+  {
+    id: `q3-7`, moduleId: 3,
+    question: `What does Kc ≈ 1 indicate about an equilibrium mixture?`,
+    options: [
+      `The reaction has stopped`,
+      `Comparable amounts of both reactants and products are present at equilibrium`,
+      `Only pure solids remain`,
+      `ΔG must be strongly negative`
+    ],
+    correct: 1,
+    rationale: `When Kc is approximately 1, neither reactants nor products strongly dominate; both exist in comparable concentrations at equilibrium.`,
+    source: `Exam #4 Review Sheet.pdf — Unit 8B: Magnitude of Kc`
+  },
+  {
+    id: `q3-8`, moduleId: 3,
+    question: `In the reversible reaction H2(g) + I2(g) ⇌ 2HI(g), what is the reverse reaction?`,
+    options: [
+      `H2(g) + I2(g) → 2HI(g)`,
+      `2HI(g) → H2(g) + I2(g)`,
+      `H2(g) → 2HI(g)`,
+      `2HI(g) → H2(g)`
+    ],
+    correct: 1,
+    rationale: `The forward reaction converts H2 + I2 into 2HI, while the reverse reaction breaks 2HI back down into H2 + I2.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Reversible Reactions"`
+  },
+  {
+    id: `q3-9`, moduleId: 3,
+    question: `How does a large Kc (Kc >> 1) relate to the favored direction and spontaneity of the forward reaction?`,
+    options: [
+      `Reverse direction favored; non-spontaneous forward (+ΔG)`,
+      `Forward direction favored; spontaneous toward products (−ΔG)`,
+      `Forward direction favored; requires +ΔG`,
+      `Kc is unrelated to favored direction`
+    ],
+    correct: 1,
+    rationale: `A large equilibrium constant (Kc > 1) indicates products are favored in the forward direction, matching a spontaneous (−ΔG) tendency.`,
+    source: `Exam #4 Review Sheet.pdf — Unit 8B: Kc and Spontaneity`
+  },
+  {
+    id: `q3-10`, moduleId: 3,
+    question: `Why is liquid water H2O(l) omitted from the equilibrium constant expression in aqueous acid-base reactions?`,
+    options: [
+      `Water never participates in proton transfer`,
+      `Water is a gas at room temperature`,
+      `Water is the solvent, so its concentration is essentially constant and has no effect on the equilibrium`,
+      `Water acts as a spectator ion like Na+`
+    ],
+    correct: 2,
+    rationale: `Because water is the solvent for the reaction, its concentration stays essentially constant and is omitted from the equilibrium expression.`,
+    source: `Unit 9Pt1 Lecture PPt.pdf — Slide: "Acid Dissociation Constants"`
+  },
+
+  /* MODULE 4 — UNIT 8B LE CHATELIER */
+  {
+    id: `q4-1`, moduleId: 4,
+    question: `What does Le Châtelier's principle state when a stress is applied to a system at equilibrium?`,
+    options: [
+      `The reaction stops permanently`,
+      `The equilibrium shifts to relieve the stress`,
+      `The equilibrium constant Kc always equals 1`,
+      `A catalyst is generated to consume the products`
+    ],
+    correct: 1,
+    rationale: `Le Châtelier's principle states that when any stress (concentration, temperature, or pressure change) disturbs an equilibrium, the system shifts to relieve that stress.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Le Châtelier's Principle"`
+  },
+  {
+    id: `q4-2`, moduleId: 4,
+    question: `How does adding a catalyst affect a system already at equilibrium?`,
+    options: [
+      `Shifts equilibrium toward products`,
+      `Shifts equilibrium toward reactants`,
+      `Shortens the time to reach equilibrium, but does NOT change the equilibrium mixture`,
+      `Increases product concentration only in exothermic reactions`
+    ],
+    correct: 2,
+    rationale: `A catalyst lowers EA and speeds up both forward and reverse reactions, shortening the time to reach equilibrium while leaving the equilibrium ratios unchanged.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Effect of a Catalyst on Equilibrium"`
+  },
+  {
+    id: `q4-3`, moduleId: 4,
+    question: `For H2(g) + I2(g) ⇌ 2HI(g) at equilibrium, what happens if more H2 is added?`,
+    options: [
+      `Equilibrium shifts toward the reactants`,
+      `Equilibrium shifts toward the products (more HI forms)`,
+      `HI decomposes into I2`,
+      `No shift occurs`
+    ],
+    correct: 1,
+    rationale: `Adding more reactant (H2) stresses the left side, so the equilibrium shifts right toward the products to consume the added H2.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Effect of Concentration Change: Changing Reactants"`
+  },
+  {
+    id: `q4-4`, moduleId: 4,
+    question: `For H2(g) + I2(g) ⇌ 2HI(g) at equilibrium, which stress causes the equilibrium to shift toward the reactants?`,
+    options: [
+      `Adding I2`,
+      `Removing HI`,
+      `Adding more product (HI) or removing reactant (H2)`,
+      `Adding a catalyst`
+    ],
+    correct: 2,
+    rationale: `Adding product (HI) or removing reactant (H2) forces the equilibrium to shift left toward the reactants to restore balance.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slides: "Changing Reactants" & "Changing Products"`
+  },
+  {
+    id: `q4-5`, moduleId: 4,
+    question: `Consider the exothermic reaction 2SO2(g) + O2(g) ⇌ 2SO3(g) + heat. What happens if the temperature is INCREASED?`,
+    options: [
+      `Shifts toward products to generate more heat`,
+      `Shifts toward reactants to remove the added heat`,
+      `Does not shift because heat is not a substance`,
+      `Only increases the rate of the forward reaction`
+    ],
+    correct: 1,
+    rationale: `Increasing the temperature of an exothermic reaction adds heat to the product side, causing the system to shift toward the reactants to remove heat.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Temperature: Exothermic Rxns"`
+  },
+  {
+    id: `q4-6`, moduleId: 4,
+    question: `In the same exothermic reaction 2SO2(g) + O2(g) ⇌ 2SO3(g) + heat, what happens if the temperature is DECREASED?`,
+    options: [
+      `Shifts toward products, increasing heat in the system`,
+      `Shifts toward reactants, decreasing heat in the system`,
+      `Produces more SO2 and O2`,
+      `Halts the reverse reaction`
+    ],
+    correct: 0,
+    rationale: `Decreasing the temperature removes heat from the product side, so equilibrium shifts right toward the products to generate more heat.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Temperature: Exothermic Rxns"`
+  },
+  {
+    id: `q4-7`, moduleId: 4,
+    question: `For N2(g) + O2(g) ⇌ 2NO(g) with ΔH = +43 kcal/mol, what happens to reactant and product concentrations when temperature increases?`,
+    options: [
+      `[NO] decreases; [N2] and [O2] increase`,
+      `[NO] increases; [N2] and [O2] decrease`,
+      `All concentrations stay identical`,
+      `[NO] increases only if pressure increases`
+    ],
+    correct: 1,
+    rationale: `Because ΔH = +43 kcal/mol is endothermic, heat is a reactant; raising temperature shifts equilibrium right toward NO, increasing [NO] and decreasing [N2] and [O2].`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "Practice Problems: Nitrogen reacts with oxygen"`
+  },
+  {
+    id: `q4-8`, moduleId: 4,
+    question: `For 2H2(g) + O2(g) ⇌ 2H2O(g) with ΔH = −58 kcal/mol, what effects do (1) decreasing temperature and (2) increasing pressure have on the concentration of H2O formed?`,
+    options: [
+      `(1) decrease, (2) increase`,
+      `(1) increase, (2) decrease`,
+      `(1) decrease, (2) decrease`,
+      `(1) increase, (2) increase`
+    ],
+    correct: 3,
+    rationale: `(1) Cooling an exothermic reaction shifts right toward products (increases H2O). (2) Increasing pressure shifts toward fewer gas moles (2 mol H2O vs. 3 mol reactants), also increasing H2O.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "In-Class Question 5"`
+  },
+  {
+    id: `q4-9`, moduleId: 4,
+    question: `In 2H2(g) + O2(g) ⇌ 2H2O(g), which direction does equilibrium shift when the container volume is INCREASED?`,
+    options: [
+      `Toward the products (2 mol gas)`,
+      `Toward the reactants (3 mol gas)`,
+      `No shift because all species are gases`,
+      `Only shifts if a catalyst is present`
+    ],
+    correct: 1,
+    rationale: `Increasing volume reduces pressure, so equilibrium shifts toward the side with more moles of gas—the reactants (2 mol H2 + 1 mol O2 = 3 mol gas).`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "In-Class Question 6" & Exam #4 Review Sheet.pdf`
+  },
+  {
+    id: `q4-10`, moduleId: 4,
+    question: `In 2H2(g) + O2(g) ⇌ 2H2O(g), what happens when extra H2O(g) is added to the equilibrium mixture?`,
+    options: [
+      `Equilibrium shifts right toward H2O`,
+      `Equilibrium shifts left toward H2 and O2 to relieve the excess product`,
+      `H2 and O2 concentrations decrease`,
+      `Pressure has no effect afterwards`
+    ],
+    correct: 1,
+    rationale: `Adding more product (H2O) applies a stress to the right side, causing equilibrium to shift left toward H2 and O2.`,
+    source: `Unit 8B Lecture PPt1.pdf — Slide: "In-Class Question 6"`
+  },
+
+  /* MODULE 5 — UNIT 9 PT 1 ACIDS & BASES */
+  {
+    id: `q5-1`, moduleId: 5,
+    question: `What is the hydronium ion (H3O+)?`,
+    options: [
+      `The ion formed when a base loses OH−`,
+      `The H3O+ ion formed when an acid reacts with water`,
+      `A neutral water molecule at pH 7`,
+      `The conjugate base of H2O`
+    ],
+    correct: 1,
+    rationale: `Hydronium ion (H3O+) is formed when an acid donates a proton (H+) to a water molecule.`,
+    source: `Unit 9Pt1 Lecture PPt.pdf — Slide: "Hydronium ion"`
+  },
+  {
+    id: `q5-2`, moduleId: 5,
+    question: `In the reaction H2O + HNO3 → H3O+ + NO3−, which species is the acid and why?`,
+    options: [
+      `H2O, because it accepts an H+`,
+      `H2O, because it donates an H+`,
+      `HNO3, because it accepts an H+`,
+      `HNO3, because it donates an H+`
+    ],
+    correct: 3,
+    rationale: `HNO3 donates an H+ ion to H2O, becoming its conjugate base NO3−; therefore HNO3 is the acid.`,
+    source: `Unit 9Pt1 Lecture PPt.pdf — Slide: "In-Class Question 3"`
+  },
+  {
+    id: `q5-3`, moduleId: 5,
+    question: `In the reversible reaction NH3 + H2O ⇌ NH4+ + OH−, what are the two conjugate acid–base pairs?`,
+    options: [
+      `NH3 / OH− and H2O / NH4+`,
+      `NH3 (base) / NH4+ (conj. acid) and H2O (acid) / OH− (conj. base)`,
+      `NH3 / H2O and NH4+ / OH−`,
+      `NH4+ / OH− only`
+    ],
+    correct: 1,
+    rationale: `NH3 accepts 1 H+ to form NH4+, while H2O donates 1 H+ to form OH−.`,
+    source: `Unit 9Pt1 Lecture PPt.pdf — Slide: "Conjugate Acid-Base Pairs"`
+  },
+  {
+    id: `q5-4`, moduleId: 5,
+    question: `What is the correct conjugate acid for each of the following bases: NO2−, NH3, and OH−?`,
+    options: [
+      `HNO2, NH4+, and H2O`,
+      `NO3−, NH2−, and O2−`,
+      `HNO3, NH4+, and H3O+`,
+      `NO2, NH2, and H2O`
+    ],
+    correct: 0,
+    rationale: `Each conjugate acid is formed by gaining exactly one H+: NO2− → HNO2, NH3 → NH4+, and OH− → H2O.`,
+    source: `Unit 9Pt1 Lecture PPt.pdf — Slide: "Write the conjugate acid of each of the following bases"`
+  },
+  {
+    id: `q5-5`, moduleId: 5,
+    question: `Which of the following sets is NOT a valid conjugate acid–base pair?`,
+    options: [
+      `HNO2, NO2−`,
+      `HS−, H2S`,
+      `H2CO3, CO3^2−`,
+      `NH3, NH4+`
+    ],
+    correct: 2,
+    rationale: `H2CO3 and CO3^2− differ by two H+ ions rather than one H+. The true conjugate base of H2CO3 is HCO3−.`,
+    source: `Unit 9Pt1 Lecture PPt.pdf — Slide: "Identify the sets that contain acid-base conjugate pairs"`
+  },
+  {
+    id: `q5-6`, moduleId: 5,
+    question: `Which of the following is NOT considered a strong acid?`,
+    options: [
+      `HI`,
+      `HF`,
+      `HCl`,
+      `HBr`
+    ],
+    correct: 1,
+    rationale: `HI, HCl, and HBr are strong acids, whereas HF is a weak acid.`,
+    source: `Unit 9Pt1 Lecture PPt.pdf — Slide: "In-Class Question 7"`
+  },
+  {
+    id: `q5-7`, moduleId: 5,
+    question: `The Kb for the acetate ion is 5.6 × 10^−10. In CH3CO2− + H2O → CH3CO2H + OH−, which pair represents the strongest acid and strongest base?`,
+    options: [
+      `Acetic acid / acetate ion`,
+      `Acetic acid / hydroxide ion`,
+      `Water / acetate ion`,
+      `Water / hydroxide ion`
+    ],
+    correct: 1,
+    rationale: `Because Kb is very small (5.6 × 10^−10), equilibrium favors the reactants, meaning the products—acetic acid (CH3CO2H) and hydroxide ion (OH−)—are the stronger acid and stronger base.`,
+    source: `Unit 9Pt1 Lecture PPt.pdf — Slide: "In-Class Question 8"`
+  },
+  {
+    id: `q5-8`, moduleId: 5,
+    question: `What does the term "amphoteric" mean?`,
+    options: [
+      `A substance that completely neutralizes any buffer`,
+      `A substance that can react as either an acid or a base`,
+      `A strong acid that lacks a conjugate base`,
+      `An ion that has no effect on pH`
+    ],
+    correct: 1,
+    rationale: `An amphoteric substance (such as water) can donate a proton as an acid or accept a proton as a base.`,
+    source: `Unit 9Pt1 Lecture PPt.pdf — Slide: "Amphoteric"`
+  },
+  {
+    id: `q5-9`, moduleId: 5,
+    question: `In an acidic solution, how does [H3O+] compare to [OH−]?`,
+    options: [
+      `[H3O+] is less than [OH−]`,
+      `[H3O+] is greater than [OH−]`,
+      `They are equal`,
+      `There is not enough information to tell`
+    ],
+    correct: 1,
+    rationale: `Adding an acid raises [H3O+] above 1.0 × 10^−7 M and decreases [OH−], so [H3O+] > [OH−].`,
+    source: `Unit 9Pt1 Lecture PPt.pdf — Slide: "In-Class Question 9"`
+  },
+  {
+    id: `q5-10`, moduleId: 5,
+    question: `In the reaction HNO3(aq) + NH3(aq) ⇌ NO3−(aq) + NH4+(aq), what is the conjugate base of HNO3?`,
+    options: [
+      `NH3`,
+      `NO3−`,
+      `NH4+`,
+      `H3O+`
+    ],
+    correct: 1,
+    rationale: `HNO3 donates one H+ to NH3 and becomes its de-protonated conjugate base, NO3−.`,
+    source: `Unit 9Pt1 Lecture PPt.pdf — Slide: "Identify the conjugate acid-base pairs"`
+  },
+
+  /* MODULE 6 — UNIT 9 PT 2 BUFFERS & BLOOD BICARBONATE */
+  {
+    id: `q6-1`, moduleId: 6,
+    question: `What are the essential components of a buffer solution?`,
+    options: [
+      `A strong acid and a strong base`,
+      `A weak acid and its conjugate base`,
+      `Pure water and sodium chloride`,
+      `Two different strong acids`
+    ],
+    correct: 1,
+    rationale: `A buffer is a combination of substances—usually a weak acid and its conjugate base—that act together to prevent drastic changes in pH.`,
+    source: `Unit 9Pt2 Lecture PPt.pdf — Slide: "Buffer Solutions"`
+  },
+  {
+    id: `q6-2`, moduleId: 6,
+    question: `Which of the following is listed as a valid conjugate acid–base buffer pair in Unit 9 Pt 2?`,
+    options: [
+      `HCl / Cl−`,
+      `H2PO4− / HPO4^2−`,
+      `H2CO3 / CO3^2−`,
+      `NaOH / Na+`
+    ],
+    correct: 1,
+    rationale: `Unit 9 Pt 2 lists H2PO4−/HPO4^2−, HPO4^2−/PO4^3−, HCO3−/CO3^2−, and NH4+/NH3 as valid weak acid/conjugate base buffer pairs.`,
+    source: `Unit 9Pt2 Lecture PPt.pdf — Slide: "Buffer Solutions: Buffers can be prepared from..."`
+  },
+  {
+    id: `q6-3`, moduleId: 6,
+    question: `In a buffer made from acetic acid (HC2H3O2) and sodium acetate (NaC2H3O2), what is the role of the salt and of Na+ ions?`,
+    options: [
+      `Na+ neutralizes added OH− directly`,
+      `The salt supplies a higher concentration of conjugate base (C2H3O2−); Na+ plays no role in buffer function`,
+      `The salt lowers the concentration of weak acid`,
+      `Na+ acts as a catalyst for pH changes`
+    ],
+    correct: 1,
+    rationale: `Sodium acetate dissociates to boost [C2H3O2−] beyond what acetic acid provides alone; Na+ ions do not contribute to buffer function.`,
+    source: `Unit 9Pt2 Lecture PPt.pdf — Slide: "How Buffers Work"`
+  },
+  {
+    id: `q6-4`, moduleId: 6,
+    question: `When strong acid (H3O+) is added to the HC2H3O2 / C2H3O2− buffer, which reaction occurs and which way does equilibrium shift?`,
+    options: [
+      `H3O+ reacts with C2H3O2−; equilibrium shifts left to produce more weak acid`,
+      `H3O+ reacts with HC2H3O2; equilibrium shifts right`,
+      `H3O+ reacts with Na+ to form NaH`,
+      `pH drops drastically immediately regardless of amount`
+    ],
+    correct: 0,
+    rationale: `Added H3O+ reacts with the conjugate base C2H3O2−, shifting equilibrium left to form more HC2H3O2 with negligible pH change (until buffering capacity is exceeded).`,
+    source: `Unit 9Pt2 Lecture PPt.pdf — Slide: "Working Buffers"`
+  },
+  {
+    id: `q6-5`, moduleId: 6,
+    question: `When strong base (OH−) is added to the HC2H3O2 / C2H3O2− buffer, how does the buffer respond?`,
+    options: [
+      `OH− neutralizes the weak acid HC2H3O2 and shifts equilibrium right to produce more conjugate base`,
+      `OH− reacts with C2H3O2− and shifts equilibrium left`,
+      `OH− leaves the buffer untouched`,
+      `The buffer immediately exceeds capacity after one drop`
+    ],
+    correct: 0,
+    rationale: `Added OH− is neutralized by the weak acid HC2H3O2, shifting equilibrium right toward more C2H3O2− with negligible pH change.`,
+    source: `Unit 9Pt2 Lecture PPt.pdf — Slide: "Working Buffers"`
+  },
+  {
+    id: `q6-6`, moduleId: 6,
+    question: `What is the normal pH range of arterial blood plasma, and what are the critical limits where cells fail and death may result?`,
+    options: [
+      `Normal: 7.00–7.20; limits: below 6.5 or above 7.5`,
+      `Normal: 7.35–7.45; limits: below 6.8 or above 8.0`,
+      `Normal: 7.50–7.80; limits: below 7.0 or above 8.5`,
+      `Normal: 6.80–7.35; limits: below 6.0 or above 7.45`
+    ],
+    correct: 1,
+    rationale: `Arterial blood plasma has a normal pH of 7.35 to 7.45; lowering pH below 6.8 or raising it above 8.0 prevents cells from functioning properly and may result in death.`,
+    source: `Unit 9Pt2 Lecture PPt.pdf — Slide: "Bicarbonate Buffer System (Karen C. Timberlake)"`
+  },
+  {
+    id: `q6-7`, moduleId: 6,
+    question: `To maintain blood pH at 7.35–7.45, approximately what ratio of [H2CO3] to [HCO3−] is required?`,
+    options: [
+      `1 to 1 (equal concentrations)`,
+      `10 to 1 (10 times more H2CO3 than HCO3−)`,
+      `1 to 10 (e.g., 0.0024 M H2CO3 and 0.024 M HCO3−)`,
+      `1 to 100`
+    ],
+    correct: 2,
+    rationale: `The ratio [H2CO3]/[HCO3−] needs to be about 1 to 10 (such as 0.0024 M H2CO3 and 0.024 M HCO3−) to maintain blood pH.`,
+    source: `Unit 9Pt2 Lecture PPt.pdf — Slide: "How does the body accomplish this?"`
+  },
+  {
+    id: `q6-8`, moduleId: 6,
+    question: `In the body's bicarbonate buffer system, where does CO2 come from and which organs regulate CO2 and HCO3−?`,
+    options: [
+      `CO2 comes from kidneys; lungs supply HCO3−`,
+      `CO2 is produced by cellular metabolism and eliminated by the lungs; kidneys supply HCO3−`,
+      `CO2 is produced by the lungs; the liver supplies HCO3−`,
+      `Both CO2 and HCO3− are eliminated only through saliva`
+    ],
+    correct: 1,
+    rationale: `Body cells produce CO2 as an end product of cellular metabolism; lungs remove excess CO2 while the rest forms H2CO3, and the kidneys supply bicarbonate anion (HCO3−).`,
+    source: `Unit 9Pt2 Lecture PPt.pdf — Slide: "Bicarbonate Buffer System"`
+  },
+  {
+    id: `q6-9`, moduleId: 6,
+    question: `In the blood buffer CO2(g) + H2O(l) ⇌ H2CO3(aq) ⇌ HCO3−(aq) + H3O+(aq), what happens when excess H3O+ enters body fluids?`,
+    options: [
+      `Excess H3O+ reacts with HCO3−, shifting equilibrium left (←) toward reactants`,
+      `Excess H3O+ reacts with H2CO3, shifting equilibrium right (→)`,
+      `Kidneys stop supplying HCO3−`,
+      `CO2 concentration drops to zero immediately`
+    ],
+    correct: 0,
+    rationale: `Excess H3O+ reacts with HCO3−, shifting the equilibrium left toward H2CO3 (and CO2 + H2O) so blood pH changes very little.`,
+    source: `Unit 9Pt2 Lecture PPt.pdf — Slide: "Bicarbonate Buffer System: Excess H3O+"`
+  },
+  {
+    id: `q6-10`, moduleId: 6,
+    question: `What reaction neutralizes excess OH− entering body fluids in the blood bicarbonate buffer system?`,
+    options: [
+      `HCO3−(aq) + OH−(aq) → H2CO3(aq)`,
+      `H2CO3(aq) + OH−(aq) → H2O(l) + HCO3−(aq)`,
+      `CO2(g) + OH−(aq) → O2(g) + H3O+(aq)`,
+      `Na+(aq) + OH−(aq) → NaOH(s)`
+    ],
+    correct: 1,
+    rationale: `Excess OH− entering body fluids reacts with the weak acid H2CO3 to yield H2O(l) and HCO3−(aq), preventing a dangerous spike in pH.`,
+    source: `Unit 9Pt2 Lecture PPt.pdf — Slide: "Bicarbonate Buffer System: Excess OH−"`
+  }
+];
+
+/* STATE MODEL */
+const DEFAULT_STATE = {
+  activeWorkspace: `modules`,
+  selectedModuleId: 1,
+  trackFilter: `ALL`,
+  unlockedModuleMax: 1,
+  moduleScores: {},
+  recallStatus: {},
+  missedQuestionIds: [],
+  flaggedQuestionIds: [],
+  startDate: `2026-12-12`,
+  examDate: `2026-12-23`,
+  completedPlanDays: {},
+  energyVizMode: `exo`,
+  energyVizCatalyst: false,
+  leChatVizStress: `baseline`,
+  bloodVizStress: `baseline`
+};
+
+let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+/* Quiz runtime (ephemeral session state) */
+let quizSession = {
+  mode: `gate`,
+  gateModuleId: 1,
+  questions: [],
+  currentIndex: 0,
+  answers: {},
+  submitted: false
+};
+
+/* HELPERS */
+function refreshIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === `function`) {
+    window.lucide.createIcons();
+  }
+}
+
+async function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (e) {
+      /* Ignore transient storage write errors */
+    }
+  }
+}
+
+function getModuleById(id) {
+  return MODULES.find(function (m) { return m.id === id; }) || MODULES[0];
+}
+
+function parseLocalDate(str) {
+  if (!str || typeof str !== `string`) return null;
+  const parts = str.split(`-`);
+  if (parts.length !== 3) return null;
+  const y = Number(parts[0]);
+  const m = Number(parts[1]) - 1;
+  const d = Number(parts[2]);
+  const dt = new Date(y, m, d);
+  return Number.isNaN(dt.getTime()) ? null : dt;
+}
+
+function formatDateReadable(dt) {
+  const months = [`Jan`, `Feb`, `Mar`, `Apr`, `May`, `Jun`, `Jul`, `Aug`, `Sep`, `Oct`, `Nov`, `Dec`];
+  const days = [`Sun`, `Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat`];
+  return `${days[dt.getDay()]}, ${months[dt.getMonth()]} ${dt.getDate()}`;
+}
+
+function addDays(dt, n) {
+  const copy = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+  copy.setDate(copy.getDate() + n);
+  return copy;
+}
+
+function dateIso(dt) {
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, `0`);
+  const d = String(dt.getDate()).padStart(2, `0`);
+  return `${y}-${m}-${d}`;
+}
+
+function diffDays(startDt, endDt) {
+  const msPerDay = 24 * 60 * 60 * 1000;
+  const u1 = Date.UTC(startDt.getFullYear(), startDt.getMonth(), startDt.getDate());
+  const u2 = Date.UTC(endDt.getFullYear(), endDt.getMonth(), endDt.getDate());
+  return Math.round((u2 - u1) / msPerDay);
+}
+
+function getWeakQuestionIds() {
+  const set = new Set();
+  (appState.missedQuestionIds || []).forEach(function (id) { set.add(id); });
+  (appState.flaggedQuestionIds || []).forEach(function (id) { set.add(id); });
+  return Array.from(set);
+}
+
+/* WORKSPACE NAVIGATION */
+function switchWorkspace(name) {
+  appState.activeWorkspace = name;
+  const sections = [`modules`, `quiz`, `planner`];
+  sections.forEach(function (sec) {
+    const el = document.getElementById(`workspace-${sec}`);
+    const tab = document.getElementById(`tab-${sec}`);
+    if (el) {
+      if (sec === name) el.classList.remove(`is-hidden`);
+      else el.classList.add(`is-hidden`);
+    }
+    if (tab) {
+      if (sec === name) tab.classList.add(`is-active`);
+      else tab.classList.remove(`is-active`);
+    }
+  });
+  if (name === `quiz`) renderQuizStudio();
+  if (name === `planner`) renderPlanner();
+  if (name === `modules`) renderModulesWorkspace();
+  refreshIcons();
+  persistState();
+}
+
+/* KPI UPDATES */
+function renderKPIs() {
+  let masteredCount = 0;
+  MODULES.forEach(function (m) {
+    const score = appState.moduleScores[String(m.id)];
+    if (typeof score === `number` && score >= 90) masteredCount += 1;
+  });
+
+  const kpiMasteryVal = document.getElementById(`kpi-mastery-val`);
+  const kpiMasteryCap = document.getElementById(`kpi-mastery-cap`);
+  const kpiMasteryCard = document.getElementById(`kpi-mastery-card`);
+  if (kpiMasteryVal) kpiMasteryVal.textContent = `${masteredCount} / 6`;
+  if (kpiMasteryCap) {
+    if (masteredCount === 6) {
+      kpiMasteryCap.textContent = `All 6 modules mastered at ≥90%`;
+      kpiMasteryCap.dataset.status = `ok`;
+    } else {
+      kpiMasteryCap.textContent = `Unlocked through Module ${appState.unlockedModuleMax} · Need ≥90% per gate`;
+      kpiMasteryCap.dataset.status = `info`;
+    }
+  }
+  if (kpiMasteryCard) kpiMasteryCard.dataset.status = masteredCount === 6 ? `ok` : `info`;
+
+  const totalRecall = MODULES.reduce(function (acc, m) { return acc + m.recall.length; }, 0);
+  let knownRecall = 0;
+  Object.keys(appState.recallStatus || {}).forEach(function (k) {
+    if (appState.recallStatus[k] === `known`) knownRecall += 1;
+  });
+
+  const kpiRecallVal = document.getElementById(`kpi-recall-val`);
+  const kpiRecallCard = document.getElementById(`kpi-recall-card`);
+  if (kpiRecallVal) kpiRecallVal.textContent = `${knownRecall} / ${totalRecall}`;
+  if (kpiRecallCard) kpiRecallCard.dataset.status = knownRecall === totalRecall ? `ok` : `info`;
+
+  const sDt = parseLocalDate(appState.startDate);
+  const eDt = parseLocalDate(appState.examDate);
+  const kpiCountVal = document.getElementById(`kpi-countdown-val`);
+  const kpiCountCap = document.getElementById(`kpi-countdown-cap`);
+  const kpiCountCard = document.getElementById(`kpi-countdown-card`);
+  if (sDt && eDt) {
+    const daysLeft = diffDays(sDt, eDt);
+    if (kpiCountVal) kpiCountVal.textContent = daysLeft > 0 ? `${daysLeft} Days` : `Check Date`;
+    if (kpiCountCap && kpiCountCard) {
+      if (daysLeft <= 0) {
+        kpiCountCap.textContent = `Select an exam date after start date`;
+        kpiCountCap.dataset.status = `alert`;
+        kpiCountCard.dataset.status = `alert`;
+      } else if (daysLeft <= 4) {
+        kpiCountCap.textContent = `Inside Final 4-Day Mock & Weak-Area Window`;
+        kpiCountCap.dataset.status = `alert`;
+        kpiCountCard.dataset.status = `warn`;
+      } else {
+        kpiCountCap.textContent = `${daysLeft - 4} core days + 4 final mock/weak-area days`;
+        kpiCountCap.dataset.status = `ok`;
+        kpiCountCard.dataset.status = `ok`;
+      }
+    }
+  }
+
+  const weakCount = getWeakQuestionIds().length;
+  const kpiWeakVal = document.getElementById(`kpi-weak-val`);
+  const kpiWeakCard = document.getElementById(`kpi-weak-card`);
+  const weakBtnCount = document.getElementById(`weak-btn-count`);
+  if (kpiWeakVal) kpiWeakVal.textContent = `${weakCount} Items`;
+  if (weakBtnCount) weakBtnCount.textContent = String(weakCount);
+  if (kpiWeakCard) kpiWeakCard.dataset.status = weakCount > 0 ? `warn` : `ok`;
+
+  const bannerChip = document.getElementById(`unlocked-banner-chip`);
+  if (bannerChip) {
+    bannerChip.textContent = `${appState.unlockedModuleMax} of 6 Modules Unlocked`;
+    bannerChip.dataset.status = appState.unlockedModuleMax === 6 ? `ok` : `info`;
+  }
+}
+
+/* MODULE WORKSPACE */
+function setTrackFilter(filterVal) {
+  appState.trackFilter = filterVal;
+  const ids = { ALL: `filter-all`, GEN: `filter-gen`, BIO: `filter-bio` };
+  Object.keys(ids).forEach(function (k) {
+    const btn = document.getElementById(ids[k]);
+    if (btn) {
+      if (k === filterVal) btn.classList.add(`is-active`);
+      else btn.classList.remove(`is-active`);
+    }
+  });
+  renderModuleRail();
+  persistState();
+}
+
+function selectModule(modId) {
+  appState.selectedModuleId = modId;
+  renderModulesWorkspace();
+  persistState();
+}
+
+function renderModuleRail() {
+  const rail = document.getElementById(`module-rail-list`);
+  if (!rail) return;
+
+  const filtered = MODULES.filter(function (m) {
+    if (appState.trackFilter === `ALL`) return true;
+    return m.track === appState.trackFilter;
+  });
+
+  rail.innerHTML = filtered.map(function (m) {
+    const isUnlocked = m.id <= appState.unlockedModuleMax;
+    const score = appState.moduleScores[String(m.id)];
+    const isMastered = typeof score === `number` && score >= 90;
+    const isActive = m.id === appState.selectedModuleId;
+    const stateAttr = isMastered ? `mastered` : (isUnlocked ? `unlocked` : `locked`);
+    let badgeHtml = `<span class="chip" data-status="info">Unlocked</span>`;
+    if (isMastered) {
+      badgeHtml = `<span class="chip" data-status="ok">${score}% Mastered</span>`;
+    } else if (!isUnlocked) {
+      badgeHtml = `<span class="chip" data-status="alert">Locked (&lt;90% M${m.id - 1})</span>`;
+    } else if (typeof score === `number`) {
+      badgeHtml = `<span class="chip" data-status="warn">Best: ${score}%</span>`;
+    }
+
+    return `
+      <button type="button" class="module-nav-btn ${isActive ? `is-active` : ``}" data-state="${stateAttr}" onclick="selectModule(${m.id})">
+        <div class="module-meta-row">
+          <span class="kpi-label">${m.dayLabel} &middot; ${m.trackLabel}</span>
+          ${badgeHtml}
+        </div>
+        <span class="module-nav-title">${m.id}. ${m.title}</span>
+        <span class="module-nav-sub">${m.sourceFile}</span>
+      </button>
+    `;
+  }).join(``);
+}
+
+function renderInteractiveVisual(mod) {
+  if (mod.interactiveType === `energy-diagram`) {
+    const isExo = appState.energyVizMode === `exo`;
+    const hasCat = Boolean(appState.energyVizCatalyst);
+    const reactantY = isExo ? 95 : 155;
+    const productY = isExo ? 160 : 85;
+    const peakY = hasCat ? 55 : 25;
+    const dhLabel = isExo ? `−ΔH (Exothermic: Heat Released)` : `+ΔH (Endothermic: Heat Absorbed)`;
+    const curvePath = `M 60 ${reactantY} L 130 ${reactantY} C 180 ${reactantY}, 200 ${peakY}, 240 ${peakY} C 280 ${peakY}, 310 ${productY}, 360 ${productY} L 440 ${productY}`;
+    const uncatPath = `M 130 ${reactantY} C 180 ${reactantY}, 200 25, 240 25 C 280 25, 310 ${productY}, 360 ${productY}`;
+
+    return `
+      <div class="viz-panel">
+        <div class="module-meta-row">
+          <h3 class="subhead">Interactive Energy Diagram Explorer (Unit 8A)</h3>
+          <span class="chip" data-status="${isExo ? `ok` : `warn`}">${isExo ? `Exothermic (−ΔH)` : `Endothermic (+ΔH)`}</span>
+        </div>
+        <p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant);">
+          Compare reactant vs. product potential energy, activation energy (E<sub>A</sub>), and catalyst effect.
+        </p>
+        <div class="viz-controls">
+          <button type="button" class="btn ${isExo ? `btn-primary` : `btn-secondary`}" onclick="setEnergyViz('exo', ${hasCat})">Exothermic (−ΔH)</button>
+          <button type="button" class="btn ${!isExo ? `btn-primary` : `btn-secondary`}" onclick="setEnergyViz('endo', ${hasCat})">Endothermic (+ΔH)</button>
+          <button type="button" class="btn ${hasCat ? `btn-primary` : `btn-subtle`}" onclick="setEnergyViz('${appState.energyVizMode}', ${!hasCat})">${hasCat ? `Catalyst Active (Lower EA)` : `Add Catalyst`}</button>
+        </div>
+        <div class="viz-svg-wrap">
+          <svg class="viz-svg" viewBox="0 0 500 220" role="img" aria-label="Reaction energy diagram">
+            <line x1="45" y1="20" x2="45" y2="195" stroke="var(--outline)" stroke-width="2" />
+            <line x1="45" y1="195" x2="475" y2="195" stroke="var(--outline)" stroke-width="2" />
+            <text x="14" y="110" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" transform="rotate(-90 14 110)">Potential Energy</text>
+            <text x="220" y="213" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">Reaction Progress</text>
+
+            ${hasCat ? `<path d="${uncatPath}" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="5 5" />` : ``}
+            <path d="${curvePath}" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linecap="round" />
+
+            <line x1="130" y1="${reactantY}" x2="290" y2="${reactantY}" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <line x1="240" y1="${reactantY}" x2="240" y2="${peakY}" stroke="var(--data-3)" stroke-width="2" />
+            <text x="246" y="${(reactantY + peakY) / 2}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="700">E_A ${hasCat ? `(Lowered)` : ``}</text>
+
+            <line x1="360" y1="${reactantY}" x2="360" y2="${productY}" stroke="${isExo ? `var(--tertiary)` : `var(--error)`}" stroke-width="2.5" />
+            <text x="368" y="${(reactantY + productY) / 2 + 4}" fill="${isExo ? `var(--secondary)` : `var(--error)`}" font-family="var(--font-label)" font-size="11" font-weight="700">${isExo ? `−ΔH` : `+ΔH`}</text>
+
+            <text x="62" y="${reactantY - 8}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="700">Reactants</text>
+            <text x="372" y="${productY - 8}" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="700">Products</text>
+          </svg>
+        </div>
+        <p style="margin: var(--space-sm) 0 0 0; font-size: 0.9375rem;">
+          <strong>Readout:</strong> ${dhLabel}. ${isExo ? `Products have lower potential energy and are more stable.` : `Products have higher potential energy than reactants.`} ${hasCat ? `Adding a catalyst lowers E<sub>A</sub> without changing ΔH.` : ``}
+        </p>
+      </div>
+    `;
+  }
+
+  if (mod.interactiveType === `lechatelier-sim`) {
+    const stressMap = {
+      baseline: { label: `At Equilibrium`, rWidth: 165, pWidth: 165, shift: `Forward Rate = Reverse Rate`, note: `System is balanced: 2 H₂(g) + O₂(g) ⇌ 2 H₂O(g) + 58 kcal (3 mol gas left, 2 mol gas right).` },
+      cool: { label: `Decrease Temperature`, rWidth: 115, pWidth: 215, shift: `Shifts Right (→ Products)`, note: `Decreasing temperature removes heat from the product side (−58 kcal/mol). Equilibrium shifts right to produce heat and more H₂O(g).` },
+      pressure: { label: `Increase Pressure (↓ Volume)`, rWidth: 120, pWidth: 210, shift: `Shifts Right (→ Fewer Gas Moles)`, note: `3 moles of gas reactants → 2 moles of gas products. Increasing pressure shifts toward fewer gas moles, increasing H₂O(g).` },
+      volume: { label: `Increase Volume (↓ Pressure)`, rWidth: 215, pWidth: 115, shift: `Shifts Left (← More Gas Moles)`, note: `Increasing container volume lowers pressure, shifting toward the side with more gas moles (3 mol H₂ + O₂).` },
+      addH2O: { label: `Add More H₂O(g)`, rWidth: 210, pWidth: 130, shift: `Shifts Left (← Reactants)`, note: `Adding excess product H₂O(g) stresses the right side; equilibrium shifts left to form more H₂ and O₂.` },
+      catalyst: { label: `Add Catalyst`, rWidth: 165, pWidth: 165, shift: `No Shift in Equilibrium Mixture`, note: `A catalyst speeds up forward and reverse rates equally—reaching equilibrium faster without altering the equilibrium mixture.` }
+    };
+    const cur = stressMap[appState.leChatVizStress] || stressMap.baseline;
+
+    return `
+      <div class="viz-panel">
+        <div class="module-meta-row">
+          <h3 class="subhead">Le Châtelier Stress Lab: 2H₂(g) + O₂(g) ⇌ 2H₂O(g) (ΔH = −58 kcal/mol)</h3>
+          <span class="chip" data-status="info">${cur.shift}</span>
+        </div>
+        <div class="viz-controls">
+          <button type="button" class="btn ${appState.leChatVizStress === `baseline` ? `btn-primary` : `btn-subtle`}" onclick="setLeChatStress('baseline')">Equilibrium</button>
+          <button type="button" class="btn ${appState.leChatVizStress === `cool` ? `btn-primary` : `btn-subtle`}" onclick="setLeChatStress('cool')">Decrease Temp</button>
+          <button type="button" class="btn ${appState.leChatVizStress === `pressure` ? `btn-primary` : `btn-subtle`}" onclick="setLeChatStress('pressure')">Increase Pressure</button>
+          <button type="button" class="btn ${appState.leChatVizStress === `volume` ? `btn-primary` : `btn-subtle`}" onclick="setLeChatStress('volume')">Increase Volume</button>
+          <button type="button" class="btn ${appState.leChatVizStress === `addH2O` ? `btn-primary` : `btn-subtle`}" onclick="setLeChatStress('addH2O')">Add H₂O</button>
+          <button type="button" class="btn ${appState.leChatVizStress === `catalyst` ? `btn-primary` : `btn-subtle`}" onclick="setLeChatStress('catalyst')">Add Catalyst</button>
+        </div>
+        <div class="viz-svg-wrap">
+          <svg class="viz-svg" viewBox="0 0 500 135" role="img" aria-label="Equilibrium reactant vs product shift bars">
+            <text x="20" y="34" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="700">Reactants (3 mol gas: 2 H₂ + O₂)</text>
+            <rect x="20" y="44" width="${cur.rWidth}" height="24" rx="4" fill="var(--data-4)" />
+            <text x="20" y="94" fill="var(--on-surface)" font-family="var(--font-label)" font-size="12" font-weight="700">Products (2 mol gas: 2 H₂O + 58 kcal)</text>
+            <rect x="20" y="104" width="${cur.pWidth}" height="24" rx="4" fill="var(--data-1)" />
+            <text x="280" y="75" fill="var(--on-surface)" font-family="var(--font-headline)" font-size="14" font-weight="800">${cur.shift}</text>
+          </svg>
+        </div>
+        <p style="margin: var(--space-sm) 0 0 0; font-size: 0.9375rem;"><strong>Explanation:</strong> ${cur.note}</p>
+      </div>
+    `;
+  }
+
+  if (mod.interactiveType === `blood-buffer`) {
+    const bloodCases = {
+      baseline: {
+        phText: `7.40 (Normal Range: 7.35–7.45)`,
+        markerX: 250,
+        status: `ok`,
+        shift: `1 : 10 Ratio Balanced`,
+        note: `Normal arterial blood maintains [H₂CO₃]/[HCO₃⁻] ≈ 1:10 (0.0024 M H₂CO₃ and 0.024 M HCO₃⁻). Lungs eliminate excess CO₂; kidneys supply HCO₃⁻.`
+      },
+      excessH: {
+        phText: `Buffered near 7.36 (Resists Acid Drop)`,
+        markerX: 238,
+        status: `ok`,
+        shift: `Equilibrium Shifts Left (←)`,
+        note: `Excess H₃O⁺ reacts with HCO₃⁻, shifting CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H₃O⁺ to the LEFT toward H₂CO₃ and CO₂ + H₂O so pH barely drops.`
+      },
+      excessOH: {
+        phText: `Buffered near 7.44 (Resists Base Spike)`,
+        markerX: 262,
+        status: `ok`,
+        shift: `H₂CO₃ Neutralizes OH⁻ (→ HCO₃⁻)`,
+        note: `Excess OH⁻ reacts with H₂CO₃: H₂CO₃(aq) + OH⁻(aq) → H₂O(l) + HCO₃⁻(aq), preventing a dangerous rise toward 8.0.`
+      },
+      highCO2: {
+        phText: `pH Drops Below 7.35 (Excess H₃O⁺ Formed)`,
+        markerX: 190,
+        status: `alert`,
+        shift: `↑ CO₂ Drives Equilibrium Right (→ More H₃O⁺)`,
+        note: `If CO₂ is not eliminated by the lungs, more CO₂ dissolves to form H₂CO₃, pushing equilibrium right to raise [H₃O⁺] and lower pH (risking < 6.8 failure if uncompensated).`
+      },
+      highHCO3: {
+        phText: `pH Shifts Upward (Kidneys Supply HCO₃⁻)`,
+        markerX: 285,
+        status: `warn`,
+        shift: `↑ HCO₃⁻ Consumes H₃O⁺ (← Left)`,
+        note: `Increasing [HCO₃⁻] reacts with H₃O⁺ and shifts the buffer left, reducing [H₃O⁺] and raising blood pH.`
+      }
+    };
+    const b = bloodCases[appState.bloodVizStress] || bloodCases.baseline;
+
+    return `
+      <div class="viz-panel">
+        <div class="module-meta-row">
+          <h3 class="subhead">Arterial Blood Plasma Reference Band &amp; Bicarbonate Buffer (Unit 9 Pt 2)</h3>
+          <span class="chip" data-status="${b.status}">${b.phText}</span>
+        </div>
+        <p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant);">
+          CO₂(g) + H₂O(l) ⇌ H₂CO₃(aq) ⇌ HCO₃⁻(aq) + H₃O⁺(aq)
+        </p>
+        <div class="viz-controls">
+          <button type="button" class="btn ${appState.bloodVizStress === `baseline` ? `btn-primary` : `btn-subtle`}" onclick="setBloodStress('baseline')">1:10 Baseline</button>
+          <button type="button" class="btn ${appState.bloodVizStress === `excessH` ? `btn-primary` : `btn-subtle`}" onclick="setBloodStress('excessH')">Excess H₃O⁺</button>
+          <button type="button" class="btn ${appState.bloodVizStress === `excessOH` ? `btn-primary` : `btn-subtle`}" onclick="setBloodStress('excessOH')">Excess OH⁻</button>
+          <button type="button" class="btn ${appState.bloodVizStress === `highCO2` ? `btn-primary` : `btn-subtle`}" onclick="setBloodStress('highCO2')">↑ Blood CO₂</button>
+          <button type="button" class="btn ${appState.bloodVizStress === `highHCO3` ? `btn-primary` : `btn-subtle`}" onclick="setBloodStress('highHCO3')">↑ HCO₃⁻ (Kidneys)</button>
+        </div>
+        <div class="viz-svg-wrap">
+          <svg class="viz-svg" viewBox="0 0 500 125" role="img" aria-label="Arterial blood pH target reference band from 6.5 to 8.3">
+            <rect x="30" y="38" width="75" height="34" fill="var(--band-alert)" />
+            <rect x="105" y="38" width="120" height="34" fill="var(--band-warn)" />
+            <rect x="225" y="38" width="50" height="34" fill="var(--band-ok)" stroke="var(--tertiary)" stroke-width="1.5" />
+            <rect x="275" y="38" width="120" height="34" fill="var(--band-warn)" />
+            <rect x="395" y="38" width="75" height="34" fill="var(--band-alert)" />
+
+            <line x1="105" y1="32" x2="105" y2="82" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="3 3" />
+            <line x1="395" y1="32" x2="395" y2="82" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="3 3" />
+
+            <circle cx="${b.markerX}" cy="55" r="8" fill="var(--primary)" stroke="var(--background)" stroke-width="2" />
+
+            <text x="40" y="26" fill="var(--error)" font-family="var(--font-label)" font-size="11" font-weight="700">&lt; 6.8 Fatal</text>
+            <text x="198" y="26" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="800">Normal: 7.35–7.45</text>
+            <text x="392" y="26" fill="var(--error)" font-family="var(--font-label)" font-size="11" font-weight="700">&gt; 8.0 Fatal</text>
+
+            <text x="95" y="98" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">6.8</text>
+            <text x="215" y="98" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="700">7.35</text>
+            <text x="262" y="98" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" font-weight="700">7.45</text>
+            <text x="387" y="98" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">8.0</text>
+          </svg>
+        </div>
+        <p style="margin: var(--space-sm) 0 0 0; font-size: 0.9375rem;"><strong>${b.shift}:</strong> ${b.note}</p>
+      </div>
+    `;
+  }
+  return ``;
+}
+
+function renderModulesWorkspace() {
+  const container = document.getElementById(`module-detail-container`);
+  if (!container) return;
+
+  renderModuleRail();
+  const mod = getModuleById(appState.selectedModuleId);
+  const isUnlocked = mod.id <= appState.unlockedModuleMax;
+  const bestScore = appState.moduleScores[String(mod.id)];
+
+  if (!isUnlocked) {
+    container.innerHTML = `
+      <div class="card">
+        <div class="module-meta-row">
+          <span class="kicker">${mod.dayLabel} &middot; ${mod.trackLabel}</span>
+          <span class="chip" data-status="alert">Locked by 90% Mastery Gate</span>
+        </div>
+        <h3 class="section-title" style="margin-top: var(--space-xs);">${mod.id}. ${mod.title}</h3>
+        <p class="lede">${mod.summary}</p>
+        <div class="callout" data-status="alert" style="margin-top: var(--space-lg);">
+          <strong>Score ≥ 90% Required in Module ${mod.id - 1}:</strong> To enforce mastery before advancing, complete the Module ${mod.id - 1} Quiz Studio gate with at least <strong>9 out of 10 (90%)</strong> to unlock this daily learning module.
+        </div>
+        <div style="margin-top: var(--space-lg); display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-primary" onclick="launchModuleGateQuiz(${mod.id - 1})">
+            <i data-lucide="award" aria-hidden="true"></i>
+            <span>Open Module ${mod.id - 1} Gate Quiz</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="selectModule(${mod.id - 1})">
+            <span>Review Module ${mod.id - 1} Notes</span>
+          </button>
+        </div>
+      </div>
+    `;
+    refreshIcons();
+    return;
+  }
+
+  const conceptsHtml = mod.concepts.map(function (c) {
+    return `
+      <div class="concept-tile">
+        <h4>${c.heading}</h4>
+        <ul>
+          ${c.bullets.map(function (b) { return `<li>${b}</li>`; }).join(``)}
+        </ul>
+      </div>
+    `;
+  }).join(``);
+
+  const recallHtml = mod.recall.map(function (r, idx) {
+    const status = appState.recallStatus[r.id] || `unanswered`;
+    const isRevealed = status === `revealed` || status === `known` || status === `flagged`;
+    const cardClass = status === `known` ? `is-known` : (status === `flagged` ? `is-flagged` : ``);
+
+    return `
+      <div class="recall-card ${cardClass}" id="recall-card-${r.id}">
+        <div class="module-meta-row" style="margin-bottom: var(--space-xs);">
+          <span class="kpi-label">Active Recall Checkpoint ${idx + 1}</span>
+          ${status === `known` ? `<span class="chip" data-status="ok">Mastered</span>` : ``}
+          ${status === `flagged` ? `<span class="chip" data-status="warn">Queued for Weak-Area Drill</span>` : ``}
+        </div>
+        <p class="recall-prompt">${r.prompt}</p>
+        ${!isRevealed ? `
+          <button type="button" class="btn btn-secondary" onclick="revealRecall('${r.id}')">
+            <i data-lucide="eye" aria-hidden="true"></i>
+            <span>Reveal Answer &amp; Rationale</span>
+          </button>
+        ` : `
+          <div class="recall-answer-panel">
+            <p style="margin: 0;"><strong>Answer:</strong> ${r.answer}</p>
+            <div class="rationale-box">
+              <strong>Rationale:</strong> ${r.rationale}
+              <br>
+              <span class="source-ref">
+                <i data-lucide="book-open" aria-hidden="true"></i>
+                <span>Source: ${r.source}</span>
+              </span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+              <button type="button" class="btn ${status === `known` ? `btn-primary` : `btn-subtle`}" onclick="markRecall('${r.id}', 'known')">
+                <i data-lucide="check" aria-hidden="true"></i>
+                <span>Got It (Mastered)</span>
+              </button>
+              <button type="button" class="btn ${status === `flagged` ? `btn-primary` : `btn-subtle`}" onclick="markRecall('${r.id}', 'flagged')">
+                <i data-lucide="flag" aria-hidden="true"></i>
+                <span>Flag for Final 4-Day Review</span>
+              </button>
+            </div>
+          </div>
+        `}
+      </div>
+    `;
+  }).join(``);
+
+  const vizHtml = renderInteractiveVisual(mod);
+
+  container.innerHTML = `
+    <div class="card">
+      <div class="module-meta-row">
+        <span class="kicker">${mod.dayLabel} &middot; ${mod.trackLabel}</span>
+        ${typeof bestScore === `number` && bestScore >= 90
+          ? `<span class="chip" data-status="ok">Quiz Gate Passed (${bestScore}%)</span>`
+          : `<span class="chip" data-status="info">Quiz Gate: Needs ≥90%</span>`}
+      </div>
+      <h3 class="section-title" style="margin-top: var(--space-xs);">${mod.id}. ${mod.title}</h3>
+      <p class="lede">${mod.summary}</p>
+      <p style="margin: var(--space-sm) 0 0 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+        <strong>Source Material:</strong> ${mod.sourceFile} &middot; <strong>Prior Review Links:</strong> ${mod.reviewPrerequisites}
+      </p>
+
+      <div class="concept-grid">${conceptsHtml}</div>
+    </div>
+
+    <div class="mnemonic-box">
+      <div class="mnemonic-tag">High-Yield Memory Hook &amp; Clinical Mnemonic</div>
+      <h4 class="mnemonic-title">${mod.mnemonic.hook}</h4>
+      <p style="margin: 0;">${mod.mnemonic.detail}</p>
+    </div>
+
+    ${vizHtml}
+
+    <div class="card">
+      <div class="module-meta-row" style="margin-bottom: var(--space-md);">
+        <div>
+          <h3 class="subhead">Active Recall Checkpoints</h3>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--on-surface-variant);">Recall the answer mentally before revealing each rationale and source slide reference.</p>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="launchModuleGateQuiz(${mod.id})">
+          <i data-lucide="award" aria-hidden="true"></i>
+          <span>Take Module ${mod.id} 90% Gate Quiz</span>
+        </button>
+      </div>
+      <div class="recall-list">${recallHtml}</div>
+    </div>
+  `;
+
+  refreshIcons();
+}
+
+function revealRecall(recallId) {
+  appState.recallStatus[recallId] = `revealed`;
+  renderModulesWorkspace();
+  renderKPIs();
+  persistState();
+}
+
+function markRecall(recallId, status) {
+  appState.recallStatus[recallId] = status;
+  renderModulesWorkspace();
+  renderKPIs();
+  persistState();
+}
+
+function setEnergyViz(mode, catalyst) {
+  appState.energyVizMode = mode;
+  appState.energyVizCatalyst = catalyst;
+  renderModulesWorkspace();
+  persistState();
+}
+
+function setLeChatStress(stress) {
+  appState.leChatVizStress = stress;
+  renderModulesWorkspace();
+  persistState();
+}
+
+function setBloodStress(stress) {
+  appState.bloodVizStress = stress;
+  renderModulesWorkspace();
+  persistState();
+}
+
+/* QUIZ STUDIO */
+function buildQuizQuestions(mode, modId) {
+  if (mode === `gate`) {
+    return QUIZ_BANK.filter(function (q) { return q.moduleId === modId; });
+  }
+  if (mode === `weak`) {
+    const weakIds = getWeakQuestionIds();
+    if (weakIds.length > 0) {
+      return QUIZ_BANK.filter(function (q) { return weakIds.indexOf(q.id) !== -1; });
+    }
+    return [];
+  }
+  /* Mock Exam: 3 representative questions per module = 18 total */
+  const mockList = [];
+  MODULES.forEach(function (m) {
+    const pool = QUIZ_BANK.filter(function (q) { return q.moduleId === m.id; });
+    if (pool.length >= 3) {
+      mockList.push(pool[0], pool[4], pool[8]);
+    }
+  });
+  return mockList;
+}
+
+function startQuiz(mode, modId) {
+  const targetMod = modId || quizSession.gateModuleId || 1;
+  quizSession = {
+    mode: mode,
+    gateModuleId: targetMod,
+    questions: buildQuizQuestions(mode, targetMod),
+    currentIndex: 0,
+    answers: {},
+    submitted: false
+  };
+  renderQuizStudio();
+}
+
+function setQuizMode(mode) {
+  const btnMap = { gate: `qmode-gate`, weak: `qmode-weak`, mock: `qmode-mock` };
+  Object.keys(btnMap).forEach(function (k) {
+    const btn = document.getElementById(btnMap[k]);
+    if (btn) {
+      btn.className = k === mode ? `btn btn-primary` : `btn btn-secondary`;
+    }
+  });
+  startQuiz(mode, quizSession.gateModuleId);
+}
+
+function launchModuleGateQuiz(modId) {
+  if (modId > appState.unlockedModuleMax) return;
+  quizSession.gateModuleId = modId;
+  switchWorkspace(`quiz`);
+  setQuizMode(`gate`);
+}
+
+function selectGateModuleSelector(val) {
+  const id = Number(val);
+  if (id <= appState.unlockedModuleMax) {
+    startQuiz(`gate`, id);
+  }
+}
+
+function answerQuizQuestion(qId, optIndex) {
+  if (quizSession.submitted) return;
+  quizSession.answers[qId] = optIndex;
+  const q = quizSession.questions.find(function (item) { return item.id === qId; });
+  if (q && optIndex !== q.correct) {
+    if (appState.missedQuestionIds.indexOf(qId) === -1) {
+      appState.missedQuestionIds.push(qId);
+    }
+  }
+  renderQuizStudio();
+  renderKPIs();
+  persistState();
+}
+
+function toggleFlagQuestion(qId) {
+  const idx = appState.flaggedQuestionIds.indexOf(qId);
+  if (idx === -1) appState.flaggedQuestionIds.push(qId);
+  else appState.flaggedQuestionIds.splice(idx, 1);
+  renderQuizStudio();
+  renderKPIs();
+  persistState();
+}
+
+function nextQuizQuestion() {
+  if (quizSession.currentIndex < quizSession.questions.length - 1) {
+    quizSession.currentIndex += 1;
+    renderQuizStudio();
+  }
+}
+
+function prevQuizQuestion() {
+  if (quizSession.currentIndex > 0) {
+    quizSession.currentIndex -= 1;
+    renderQuizStudio();
+  }
+}
+
+function submitQuizAttempt() {
+  quizSession.submitted = true;
+  let correctCount = 0;
+  quizSession.questions.forEach(function (q) {
+    const chosen = quizSession.answers[q.id];
+    if (chosen === q.correct) {
+      correctCount += 1;
+      /* Clear from missed if mastered during Weak-Area Drill */
+      if (quizSession.mode === `weak`) {
+        appState.missedQuestionIds = appState.missedQuestionIds.filter(function (id) { return id !== q.id; });
+      }
+    } else if (typeof chosen === `number`) {
+      if (appState.missedQuestionIds.indexOf(q.id) === -1) {
+        appState.missedQuestionIds.push(q.id);
+      }
+    }
+  });
+
+  const total = quizSession.questions.length;
+  const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+  if (quizSession.mode === `gate`) {
+    const mKey = String(quizSession.gateModuleId);
+    const prev = appState.moduleScores[mKey] || 0;
+    appState.moduleScores[mKey] = Math.max(prev, pct);
+    if (pct >= 90 && quizSession.gateModuleId === appState.unlockedModuleMax && appState.unlockedModuleMax < MODULES.length) {
+      appState.unlockedModuleMax += 1;
+    }
+  }
+
+  renderQuizStudio();
+  renderKPIs();
+  renderModulesWorkspace();
+  persistState();
+}
+
+function renderQuizStudio() {
+  const body = document.getElementById(`quiz-studio-body`);
+  if (!body) return;
+
+  const btnMap = { gate: `qmode-gate`, weak: `qmode-weak`, mock: `qmode-mock` };
+  Object.keys(btnMap).forEach(function (k) {
+    const btn = document.getElementById(btnMap[k]);
+    if (btn) btn.className = k === quizSession.mode ? `btn btn-primary` : `btn btn-secondary`;
+  });
+
+  const gateChip = document.getElementById(`quiz-gate-chip`);
+  if (gateChip) {
+    if (quizSession.mode === `gate`) gateChip.textContent = `Strict Gate: ≥90% (9/10) unlocks next module`;
+    else if (quizSession.mode === `weak`) gateChip.textContent = `Final 4-Day Buffer: Weak-Area Adaptive Drill`;
+    else gateChip.textContent = `Cumulative Exam #4 Simulation (18 Questions)`;
+  }
+
+  let selectorBar = ``;
+  if (quizSession.mode === `gate`) {
+    const options = MODULES.map(function (m) {
+      const unlocked = m.id <= appState.unlockedModuleMax;
+      const best = appState.moduleScores[String(m.id)];
+      const statusTxt = unlocked ? (typeof best === `number` ? `Best: ${best}%` : `Unlocked`) : `Locked (Pass M${m.id - 1} ≥90%)`;
+      return `<option value="${m.id}" ${m.id === quizSession.gateModuleId ? `selected` : ``} ${!unlocked ? `disabled` : ``}>Module ${m.id}: ${m.title} — ${statusTxt}</option>`;
+    }).join(``);
+
+    selectorBar = `
+      <div class="card" style="margin-bottom: var(--space-md);">
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="gate-module-select">Select Unlocked Module Assessment</label>
+            <select id="gate-module-select" class="field-input" onchange="selectGateModuleSelector(this.value)">
+              ${options}
+            </select>
+          </div>
+          <div class="field-group">
+            <button type="button" class="btn btn-subtle" onclick="startQuiz('gate', ${quizSession.gateModuleId})">
+              <i data-lucide="refresh-cw" aria-hidden="true"></i>
+              <span>Restart Module ${quizSession.gateModuleId} Quiz</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  if (quizSession.questions.length === 0) {
+    body.innerHTML = `
+      ${selectorBar}
+      <div class="card">
+        <h3 class="subhead">No Weak Areas Flagged Yet</h3>
+        <p style="color: var(--on-surface-variant);">
+          Missed questions from Quiz Studio attempts and checkpoints you flag inside modules automatically populate this Weak-Area Drill for your final 4-day review. Take a Module Gate Quiz or Full Mock Exam to build your personalized drill queue.
+        </p>
+        <button type="button" class="btn btn-primary" onclick="setQuizMode('gate')">
+          <span>Start Module ${appState.unlockedModuleMax} Quiz</span>
+        </button>
+      </div>
+    `;
+    refreshIcons();
+    return;
+  }
+
+  if (quizSession.submitted) {
+    let correctCount = 0;
+    const perModule = {};
+    quizSession.questions.forEach(function (q) {
+      if (!perModule[q.moduleId]) perModule[q.moduleId] = { right: 0, total: 0 };
+      perModule[q.moduleId].total += 1;
+      if (quizSession.answers[q.id] === q.correct) {
+        correctCount += 1;
+        perModule[q.moduleId].right += 1;
+      }
+    });
+    const total = quizSession.questions.length;
+    const pct = Math.round((correctCount / total) * 100);
+    const passedGate = quizSession.mode === `gate` && pct >= 90;
+    const statusKey = pct >= 90 ? `ok` : (pct >= 70 ? `warn` : `alert`);
+
+    let gateMessage = ``;
+    if (quizSession.mode === `gate`) {
+      if (passedGate && quizSession.gateModuleId < MODULES.length) {
+        gateMessage = `<div class="callout" data-status="ok" style="margin-top: var(--space-md);"><strong>90% Mastery Gate Cleared!</strong> Module ${quizSession.gateModuleId + 1} is now unlocked. Continue to the next daily chunk.</div>`;
+      } else if (passedGate && quizSession.gateModuleId === MODULES.length) {
+        gateMessage = `<div class="callout" data-status="ok" style="margin-top: var(--space-md);"><strong>Final Module Mastered!</strong> You have cleared ≥90% across all 6 Exam #4 units. Move to the Full Exam #4 Mock and Weak-Area Drill.</div>`;
+      } else {
+        gateMessage = `<div class="callout" data-status="alert" style="margin-top: var(--space-md);"><strong>Score ${pct}% — Below 90% Requirement:</strong> Module ${quizSession.gateModuleId + 1 <= 6 ? quizSession.gateModuleId + 1 : quizSession.gateModuleId} remains locked. Review the missed rationales and source slides below, then retake for ≥90% (9/10).</div>`;
+      }
+    }
+
+    const breakdownHtml = Object.keys(perModule).map(function (mIdStr) {
+      const m = getModuleById(Number(mIdStr));
+      const stat = perModule[mIdStr];
+      const mpct = Math.round((stat.right / stat.total) * 100);
+      return `
+        <div class="status-card" data-status="${mpct >= 90 ? `ok` : `warn`}">
+          <span class="kpi-label">Module ${m.id}</span>
+          <span class="kpi-value">${stat.right} / ${stat.total} (${mpct}%)</span>
+          <span class="kpi-caption">${m.title}</span>
+        </div>
+      `;
+    }).join(``);
+
+    const reviewCards = quizSession.questions.map(function (q, i) {
+      const chosen = quizSession.answers[q.id];
+      const isRight = chosen === q.correct;
+      return `
+        <div class="recall-card ${isRight ? `is-known` : `is-flagged`}">
+          <div class="module-meta-row">
+            <span class="kpi-label">Question ${i + 1} &middot; Module ${q.moduleId}</span>
+            <span class="chip" data-status="${isRight ? `ok` : `alert`}">${isRight ? `Correct` : `Missed`}</span>
+          </div>
+          <p class="recall-prompt">${q.question}</p>
+          <p style="margin: 0;"><strong>Your Answer:</strong> ${typeof chosen === `number` ? q.options[chosen] : `Unanswered`}</p>
+          <p style="margin: var(--space-xs) 0 0 0;"><strong>Correct Answer:</strong> ${q.options[q.correct]}</p>
+          <div class="rationale-box">
+            <strong>Rationale:</strong> ${q.rationale}
+            <br>
+            <span class="source-ref">
+              <i data-lucide="book-open" aria-hidden="true"></i>
+              <span>${q.source}</span>
+            </span>
+          </div>
+        </div>
+      `;
+    }).join(``);
+
+    body.innerHTML = `
+      ${selectorBar}
+      <div class="quiz-card">
+        <div class="module-meta-row">
+          <div>
+            <span class="kpi-label">Assessment Complete</span>
+            <h3 class="section-title">Score: ${correctCount} / ${total} (${pct}%)</h3>
+          </div>
+          <span class="chip" data-status="${statusKey}">${pct >= 90 ? `Mastery Passed (≥90%)` : `Needs ≥90%`}</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" data-status="${statusKey}" style="width: ${pct}%;"></div></div>
+        ${gateMessage}
+        <div class="kpi-grid">${breakdownHtml}</div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg);">
+          <button type="button" class="btn btn-primary" onclick="startQuiz('${quizSession.mode}', ${quizSession.gateModuleId})">
+            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+            <span>Retake This Assessment</span>
+          </button>
+          ${passedGate && quizSession.mode === `gate` && quizSession.gateModuleId < 6 ? `
+            <button type="button" class="btn btn-secondary" onclick="selectModule(${quizSession.gateModuleId + 1}); switchWorkspace('modules');">
+              <span>Open Unlocked Module ${quizSession.gateModuleId + 1}</span>
+            </button>
+          ` : ``}
+        </div>
+      </div>
+      <div class="recall-list" style="margin-top: var(--space-lg);">${reviewCards}</div>
+    `;
+    refreshIcons();
+    return;
+  }
+
+  /* Active question view */
+  const q = quizSession.questions[quizSession.currentIndex];
+  const answeredCount = Object.keys(quizSession.answers).length;
+  const totalQ = quizSession.questions.length;
+  const chosen = quizSession.answers[q.id];
+  const hasChosen = typeof chosen === `number`;
+  const isFlagged = appState.flaggedQuestionIds.indexOf(q.id) !== -1;
+  const letters = [`A`, `B`, `C`, `D`];
+  const showImmediate = quizSession.mode !== `mock`;
+
+  const optionsHtml = q.options.map(function (opt, idx) {
+    let cls = ``;
+    if (hasChosen) {
+      if (showImmediate) {
+        if (idx === q.correct) cls = `is-correct`;
+        else if (idx === chosen) cls = `is-wrong`;
+      } else if (idx === chosen) {
+        cls = `is-selected`;
+      }
+    }
+    return `
+      <button type="button" class="option-btn ${cls}" onclick="answerQuizQuestion('${q.id}', ${idx})" ${hasChosen && showImmediate ? `disabled` : ``}>
+        <span class="option-letter">${letters[idx]}.</span>
+        <span>${opt}</span>
+      </button>
+    `;
+  }).join(``);
+
+  let feedbackHtml = ``;
+  if (hasChosen && showImmediate) {
+    const isCorrect = chosen === q.correct;
+    feedbackHtml = `
+      <div class="callout" data-status="${isCorrect ? `ok` : `alert`}" style="margin-top: var(--space-md);">
+        <strong>${isCorrect ? `Correct!` : `Incorrect — Added to Weak-Area Drill.`}</strong> ${q.rationale}
+        <br>
+        <span class="source-ref">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          <span>${q.source}</span>
+        </span>
+      </div>
+    `;
+  }
+
+  body.innerHTML = `
+    ${selectorBar}
+    <div class="quiz-card">
+      <div class="module-meta-row">
+        <span class="kpi-label">Question ${quizSession.currentIndex + 1} of ${totalQ} &middot; Module ${q.moduleId} (${answeredCount}/${totalQ} Answered)</span>
+        <button type="button" class="btn btn-subtle" onclick="toggleFlagQuestion('${q.id}')">
+          <i data-lucide="flag" aria-hidden="true"></i>
+          <span>${isFlagged ? `Flagged for Weak-Area Drill` : `Flag Question`}</span>
+        </button>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width: ${Math.round(((quizSession.currentIndex + 1) / totalQ) * 100)}%;"></div>
+      </div>
+
+      <h3 class="subhead" style="margin-top: var(--space-md);">${q.question}</h3>
+      <div class="option-list">${optionsHtml}</div>
+      ${feedbackHtml}
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-lg);">
+        <div style="display: flex; gap: var(--space-sm);">
+          <button type="button" class="btn btn-subtle" onclick="prevQuizQuestion()" ${quizSession.currentIndex === 0 ? `disabled` : ``}>Previous</button>
+          <button type="button" class="btn btn-secondary" onclick="nextQuizQuestion()" ${quizSession.currentIndex === totalQ - 1 ? `disabled` : ``}>Next Question</button>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="submitQuizAttempt()" ${answeredCount < totalQ ? `` : ``}>
+          <i data-lucide="check-circle" aria-hidden="true"></i>
+          <span>${answeredCount === totalQ ? `Submit &amp; Score Assessment` : `Submit Early (${answeredCount}/${totalQ})`}</span>
+        </button>
+      </div>
+    </div>
+  `;
+  refreshIcons();
+}
+
+/* EXAM COUNTDOWN & SCHEDULE PLANNER */
+function updatePlannerDates() {
+  const startEl = document.getElementById(`plan-start-date`);
+  const examEl = document.getElementById(`plan-exam-date`);
+  const presetEl = document.getElementById(`plan-preset`);
+  if (startEl) appState.startDate = startEl.value;
+  if (examEl) appState.examDate = examEl.value;
+  if (presetEl) presetEl.value = `custom`;
+  renderPlanner();
+  renderKPIs();
+  persistState();
+}
+
+function applySchedulePreset(daysStr) {
+  if (daysStr === `custom`) return;
+  const days = Number(daysStr);
+  const sDt = parseLocalDate(appState.startDate) || new Date(2026, 11, 12);
+  const newExamDt = addDays(sDt, days);
+  appState.examDate = dateIso(newExamDt);
+  const examEl = document.getElementById(`plan-exam-date`);
+  if (examEl) examEl.value = appState.examDate;
+  renderPlanner();
+  renderKPIs();
+  persistState();
+}
+
+function togglePlanDayDone(isoKey) {
+  appState.completedPlanDays[isoKey] = !appState.completedPlanDays[isoKey];
+  renderPlanner();
+  persistState();
+}
+
+function autoMarkCompletedModules() {
+  const schedule = computeSchedule();
+  schedule.rows.forEach(function (row) {
+    if (row.assignedModuleIds && row.assignedModuleIds.length > 0) {
+      const allMastered = row.assignedModuleIds.every(function (id) {
+        return (appState.moduleScores[String(id)] || 0) >= 90;
+      });
+      if (allMastered) {
+        appState.completedPlanDays[row.iso] = true;
+      }
+    }
+  });
+  renderPlanner();
+  persistState();
+}
+
+function computeSchedule() {
+  const sDt = parseLocalDate(appState.startDate);
+  const eDt = parseLocalDate(appState.examDate);
+  if (!sDt || !eDt) return { valid: false, message: `Please enter valid study start and exam dates.`, rows: [] };
+
+  const daysUntilExam = diffDays(sDt, eDt);
+  if (daysUntilExam <= 0) {
+    return { valid: false, message: `Exam date must be at least 1 day after the study start date (${appState.startDate}).`, rows: [] };
+  }
+
+  const reserveDays = Math.min(4, daysUntilExam);
+  const coreDays = Math.max(0, daysUntilExam - 4);
+  const rows = [];
+
+  /* Allocate the 6 daily chunks strictly up until 4 days before the exam */
+  if (coreDays > 0) {
+    for (let i = 0; i < coreDays; i += 1) {
+      const dayDate = addDays(sDt, i);
+      const iso = dateIso(dayDate);
+      let assigned = [];
+
+      if (coreDays >= MODULES.length) {
+        if (i < MODULES.length) {
+          assigned = [MODULES[i].id];
+        }
+      } else {
+        /* Compress 6 modules evenly across available coreDays */
+        const startIdx = Math.floor((i * MODULES.length) / coreDays);
+        const endIdx = Math.floor(((i + 1) * MODULES.length) / coreDays);
+        for (let mIdx = startIdx; mIdx < endIdx; mIdx += 1) {
+          assigned.push(MODULES[mIdx].id);
+        }
+      }
+
+      if (assigned.length > 0) {
+        const titles = assigned.map(function (id) {
+          const m = getModuleById(id);
+          return `Module ${m.id}: ${m.title} (+ ≥90% Gate)`;
+        }).join(` &middot; `);
+        const scopes = assigned.map(function (id) {
+          const m = getModuleById(id);
+          return `${m.trackLabel} (${m.sourceFile})`;
+        }).join(` | `);
+
+        rows.push({
+          iso: iso,
+          dateLabel: formatDateReadable(dayDate),
+          dayTag: `Day ${i + 1} (T−${daysUntilExam - i})`,
+          phase: `Core Learning`,
+          phaseStatus: `info`,
+          task: titles,
+          scope: scopes,
+          isBuffer: false,
+          assignedModuleIds: assigned,
+          actionLabel: `Open Module ${assigned[0]}`,
+          actionType: `module`,
+          actionTarget: assigned[0]
+        });
+      } else {
+        rows.push({
+          iso: iso,
+          dateLabel: formatDateReadable(dayDate),
+          dayTag: `Day ${i + 1} (T−${daysUntilExam - i})`,
+          phase: `Consolidation`,
+          phaseStatus: `ok`,
+          task: `Active Recall Sweep &amp; 90% Gate Retakes for Units 8A–9`,
+          scope: `Verify all 6 modules cleared ≥90% before entering Final 4-Day Buffer`,
+          isBuffer: false,
+          assignedModuleIds: [],
+          actionLabel: `Open Quiz Studio`,
+          actionType: `quiz`,
+          actionTarget: `gate`
+        });
+      }
+    }
+  }
+
+  /* Final 4 days strictly reserved for Weak-Area Practice & Full Mock Exams */
+  const weakCount = getWeakQuestionIds().length;
+  const finalBlueprints = [
+    {
+      offsetFromEnd: 4,
+      phase: `Final 4-Day Reserve`,
+      task: `Weak-Area Practice Session 1 (${weakCount} queued items) — Unit 8A &amp; 8B Focus`,
+      scope: `Exam #4 Review Sheet.pdf &middot; Units 8A &amp; 8B Lecture Slides`,
+      actionLabel: `Run Weak-Area Drill`,
+      actionType: `quiz`,
+      actionTarget: `weak`
+    },
+    {
+      offsetFromEnd: 3,
+      phase: `Final 4-Day Reserve`,
+      task: `Full Mock Exam #1 (18 Cumulative Questions) + Source Slide Audit`,
+      scope: `All 5 Uploaded Sources (Units 8A, 8B, 9 Pt 1 &amp; 9 Pt 2)`,
+      actionLabel: `Start Mock Exam`,
+      actionType: `quiz`,
+      actionTarget: `mock`
+    },
+    {
+      offsetFromEnd: 2,
+      phase: `Final 4-Day Reserve`,
+      task: `Weak-Area Practice Session 2 — Le Châtelier, Kc &amp; Blood Bicarbonate Buffer`,
+      scope: `Unit 8B Lecture PPt1.pdf &middot; Unit 9Pt1 &amp; 9Pt2 Lecture PPt.pdf`,
+      actionLabel: `Run Weak-Area Drill`,
+      actionType: `quiz`,
+      actionTarget: `weak`
+    },
+    {
+      offsetFromEnd: 1,
+      phase: `Final 4-Day Reserve`,
+      task: `Full Mock Exam #2 + High-Yield Mnemonic &amp; Active Recall Final Pass`,
+      scope: `Complete Exam #4 Readiness Verification`,
+      actionLabel: `Start Mock Exam`,
+      actionType: `quiz`,
+      actionTarget: `mock`
+    }
+  ];
+
+  const activeFinals = finalBlueprints.slice(4 - reserveDays);
+  activeFinals.forEach(function (fb) {
+    const dayOffset = daysUntilExam - fb.offsetFromEnd;
+    const dayDate = addDays(sDt, dayOffset);
+    rows.push({
+      iso: dateIso(dayDate),
+      dateLabel: formatDateReadable(dayDate),
+      dayTag: `T−${fb.offsetFromEnd} Day${fb.offsetFromEnd > 1 ? `s` : ``}`,
+      phase: fb.phase,
+      phaseStatus: `warn`,
+      task: fb.task,
+      scope: fb.scope,
+      isBuffer: true,
+      assignedModuleIds: [],
+      actionLabel: fb.actionLabel,
+      actionType: fb.actionType,
+      actionTarget: fb.actionTarget
+    });
+  });
+
+  return {
+    valid: true,
+    daysUntilExam: daysUntilExam,
+    coreDays: coreDays,
+    reserveDays: reserveDays,
+    rows: rows
+  };
+}
+
+function triggerPlannerAction(type, target) {
+  if (type === `module`) {
+    selectModule(Number(target));
+    switchWorkspace(`modules`);
+  } else {
+    switchWorkspace(`quiz`);
+    setQuizMode(String(target));
+  }
+}
+
+function renderPlanner() {
+  const startEl = document.getElementById(`plan-start-date`);
+  const examEl = document.getElementById(`plan-exam-date`);
+  if (startEl && appState.startDate) startEl.value = appState.startDate;
+  if (examEl && appState.examDate) examEl.value = appState.examDate;
+
+  const alertSlot = document.getElementById(`planner-alert-slot`);
+  const kpiSlot = document.getElementById(`planner-summary-kpis`);
+  const tbody = document.getElementById(`planner-table-body`);
+  const statusChip = document.getElementById(`planner-status-chip`);
+  if (!alertSlot || !kpiSlot || !tbody) return;
+
+  const sched = computeSchedule();
+  if (!sched.valid) {
+    alertSlot.innerHTML = `<div class="callout" data-status="alert">${sched.message}</div>`;
+    kpiSlot.innerHTML = ``;
+    tbody.innerHTML = ``;
+    if (statusChip) {
+      statusChip.textContent = `Invalid Date Range`;
+      statusChip.dataset.status = `alert`;
+    }
+    return;
+  }
+
+  if (sched.coreDays === 0) {
+    alertSlot.innerHTML = `<div class="callout" data-status="alert"><strong>Final 4-Day Window Active:</strong> Only ${sched.daysUntilExam} day(s) remain before Exam #4. All remaining days are inside the reserved Weak-Area Practice &amp; Full Mock Exam phase. Use the Quiz Studio and active recall cards to triage gaps immediately.</div>`;
+    if (statusChip) { statusChip.textContent = `Emergency Final Reserve`; statusChip.dataset.status = `alert`; }
+  } else if (sched.coreDays < 6) {
+    alertSlot.innerHTML = `<div class="callout" data-status="warn"><strong>Compressed Core Pace:</strong> ${sched.coreDays} core study day(s) allocated before the locked 4-day mock &amp; weak-area reserve. Multiple daily chunks are paired per day so your final 4 days remain protected.</div>`;
+    if (statusChip) { statusChip.textContent = `Compressed + 4-Day Reserve`; statusChip.dataset.status = `warn`; }
+  } else {
+    alertSlot.innerHTML = `<div class="callout" data-status="ok"><strong>Balanced Schedule Active:</strong> All 6 daily GOB chunks fit comfortably inside your ${sched.coreDays}-day learning window, ending 4 days before Exam #4 so the final 4 days stay strictly reserved for weak-area drills and full mock exams.</div>`;
+    if (statusChip) { statusChip.textContent = `4-Day Final Reserve Protected`; statusChip.dataset.status = `ok`; }
+  }
+
+  const completedCount = sched.rows.filter(function (r) { return Boolean(appState.completedPlanDays[r.iso]); }).length;
+
+  kpiSlot.innerHTML = `
+    <div class="status-card" data-status="info">
+      <span class="kpi-label">Days Until Exam #4</span>
+      <span class="kpi-value">${sched.daysUntilExam} Days</span>
+      <span class="kpi-caption">Exam Date: ${appState.examDate}</span>
+    </div>
+    <div class="status-card" data-status="info">
+      <span class="kpi-label">Core Material Window</span>
+      <span class="kpi-value">${sched.coreDays} Days</span>
+      <span class="kpi-caption">Ends 4 days prior to exam</span>
+    </div>
+    <div class="status-card" data-status="warn">
+      <span class="kpi-label">Reserved Mock &amp; Weak-Area Buffer</span>
+      <span class="kpi-value">${sched.reserveDays} Days</span>
+      <span class="kpi-caption">Final 4 days locked for drills &amp; mocks</span>
+    </div>
+    <div class="status-card" data-status="ok">
+      <span class="kpi-label">Schedule Adherence</span>
+      <span class="kpi-value">${completedCount} / ${sched.rows.length}</span>
+      <span class="kpi-caption">Days checked off</span>
+    </div>
+  `;
+
+  tbody.innerHTML = sched.rows.map(function (r) {
+    const isDone = Boolean(appState.completedPlanDays[r.iso]);
+    const rowCls = isDone ? `is-done-row` : (r.isBuffer ? `is-buffer-row` : ``);
+    return `
+      <tr class="${rowCls}">
+        <td>
+          <strong>${r.dateLabel}</strong><br>
+          <span class="kpi-label">${r.dayTag}</span>
+        </td>
+        <td><span class="chip" data-status="${r.phaseStatus}">${r.phase}</span></td>
+        <td>${r.task}</td>
+        <td style="font-size: 0.875rem; color: var(--on-surface-variant);">${r.scope}</td>
+        <td>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center;">
+            <button type="button" class="btn ${isDone ? `btn-primary` : `btn-subtle`}" onclick="togglePlanDayDone('${r.iso}')">
+              <span>${isDone ? `Done` : `Mark Done`}</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="triggerPlannerAction('${r.actionType}', '${r.actionTarget}')">
+              <span>${r.actionLabel}</span>
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join(``);
+}
+
+/* EXPORT & RESET */
+function exportStudyPlan() {
+  const sched = computeSchedule();
+  const lines = [
+    `CHEM 100 EXAM #4 MASTERY WORKBENCH — STUDY LOG`,
+    `Start Date: ${appState.startDate} | Exam Date: ${appState.examDate}`,
+    `Unlocked Modules: ${appState.unlockedModuleMax} / 6`,
+    `Weak-Area Queue: ${getWeakQuestionIds().length} items`,
+    ``,
+    `MODULE GATE SCORES (≥90% Required):`
+  ];
+  MODULES.forEach(function (m) {
+    const sc = appState.moduleScores[String(m.id)];
+    lines.push(`- Module ${m.id} (${m.title}): ${typeof sc === `number` ? sc + `%` : `Not attempted`}`);
+  });
+  lines.push(``, `DAILY SCHEDULE:`);
+  sched.rows.forEach(function (r) {
+    const doneTxt = appState.completedPlanDays[r.iso] ? `[DONE]` : `[    ]`;
+    lines.push(`${doneTxt} ${r.dateLabel} (${r.phase}) — ${r.task.replace(/&amp;/g, `&`).replace(/&middot;/g, `·`)}`);
+  });
+  const payload = lines.join(`\n`);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+    window.notebookAppApi.triggerFileDownload({
+      content: payload,
+      contentType: `text/plain`,
+      encoding: `UTF-8`,
+      filename: `chem100-exam4-study-plan.txt`
+    });
+  }
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.innerHTML = `<span>Click again to reset all</span>`;
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Reset Progress</span>`;
+  appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  quizSession = {
+    mode: `gate`,
+    gateModuleId: 1,
+    questions: buildQuizQuestions(`gate`, 1),
+    currentIndex: 0,
+    answers: {},
+    submitted: false
+  };
+  switchWorkspace(`modules`);
+  renderKPIs();
+  renderModulesWorkspace();
+  renderPlanner();
+  renderQuizStudio();
+  persistState();
+}
+
+/* INIT */
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+      }
+    } catch (e) {
+      /* Fallback to default state */
+    }
+  }
+
+  quizSession.gateModuleId = Math.min(appState.selectedModuleId || 1, appState.unlockedModuleMax || 1);
+  quizSession.questions = buildQuizQuestions(`gate`, quizSession.gateModuleId);
+
+  renderKPIs();
+  renderModulesWorkspace();
+  renderPlanner();
+  renderQuizStudio();
+  switchWorkspace(appState.activeWorkspace || `modules`);
+  refreshIcons();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
