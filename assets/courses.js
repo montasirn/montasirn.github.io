@@ -47,7 +47,7 @@ window.STUDY_COURSES = [
   code: "CHM 100",
   title: "Chemistry",
   category: "Chemistry",
-  href: "biology.html", // site-root-relative path, no leading slash
+  href: "CHEM100_Mock_Exam_4.html", // site-root-relative path, no leading slash
   description: "Practice questions for each unit in exam 4, including the extra credit.",
   topics: ["Energy", "Acid/Base", "Nuclear Chemistry"],
   modules: 4
