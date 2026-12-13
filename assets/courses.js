@@ -33,8 +33,8 @@ window.STUDY_COURSES = [
     "modules": 10
   },
   {
-  id: "chm100", // unique and stable; used for saved progress
-  code: "Chem 100",
+  id: "chm100-exam4", // unique and stable; used for saved progress
+  code: "CHM 100",
   title: "Chemistry",
   category: "Chemistry",
   href: "Chem_100_Interactive_Study___Exam_Prep_App.html", // site-root-relative path, no leading slash
