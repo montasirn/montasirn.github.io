@@ -31,7 +31,7 @@ window.STUDY_COURSES = [
       "Acids & bases"
     ],
     "modules": 10
-  }
+  },
   {
   "id": "chm100", // unique and stable; used for saved progress
   "code": "Chem 100",
