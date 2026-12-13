@@ -32,4 +32,14 @@ window.STUDY_COURSES = [
     ],
     "modules": 10
   }
+  {
+  "id": "chm100", // unique and stable; used for saved progress
+  "code": "Chem 100",
+  "title": "Chemistry",
+  "category": "Chemistry",
+  "href": "Chem_100_Interactive_Study___Exam_Prep_App.html", // site-root-relative path, no leading slash
+  "description": "CHEM 100 Exam #4 Mastery Workbench — Units 8A, 8B.",
+  "topics": ["Acids & Bases", "Thermodynamics"],
+  "modules": 6
+}
 ];
