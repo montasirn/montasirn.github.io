@@ -41,5 +41,15 @@ window.STUDY_COURSES = [
   description: "CHEM 100 Exam #4 Mastery Workbench — Units 8A, 8B.",
   topics: ["Acids & Bases", "Thermodynamics"],
   modules: 6
+ },
+  {
+  id: "chem100-mockexam", // unique and stable; used for saved progress
+  code: "CHM 100",
+  title: "Chemistry",
+  category: "Chemistry",
+  href: "biology.html", // site-root-relative path, no leading slash
+  description: "Practice questions for each unit in exam 4, including the extra credit.",
+  topics: ["Energy", "Acid/Base", "Nuclear Chemistry"],
+  modules: 4
 }
 ];
