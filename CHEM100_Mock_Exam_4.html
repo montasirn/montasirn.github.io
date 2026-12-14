@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
+ <link rel="stylesheet" href="./assets/hub.css">
+<script defer src="./assets/courses.js"></script>
+<script defer src="./assets/hub.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mock Exam 4 · CHEM 100</title>
@@ -278,6 +281,14 @@ h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.17;letter-spacing:-.03em}h1,h2{font-f
 </style>
 </head>
 <body>
+ <nav class="study-nav" aria-label="Study hub navigation">
+  <a class="study-brand" href="./index.html">Study Hub</a>
+  <a href="./index.html">All courses</a>
+  <details class="study-switch">
+    <summary>Switch course</summary>
+    <div id="study-course-links"></div>
+  </details>
+</nav>
 <div id="alert" class="nostore" role="status" hidden></div>
 <header class="top"><div class="wrap bar"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#103f39"/><path d="M16 8h8m-6 0v9l-8 12q-1 3 3 3h14q4 0 3-3l-8-12V8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M16 23q3-2 8 0l4 7H12z" fill="#8feac2"/><circle cx="27" cy="12" r="2.6" fill="#ffcf72"/></svg>CHEM 100<small>Exam practice</small></div><nav id="toolbar" class="flex" aria-label="Tools"></nav></div></header>
 <main id="main" class="wrap" tabindex="-1"></main>
