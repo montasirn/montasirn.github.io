@@ -51,5 +51,21 @@ window.STUDY_COURSES = [
   description: "Practice questions for each unit in exam 4, including the extra credit.",
   topics: ["Energy", "Acid/Base", "Nuclear Chemistry"],
   modules: 4
-}
+},
+{
+    "id": "psych100-practice-questions",
+    "code": "PSYCH 100",
+    "title": "Psychology",
+    "category": "Psychology",
+    "href": "Psych100_PS5_PS6_Practice.html",
+    "description": "Practice questions based off of problem sets 5 and 6.",
+    "topics": [
+      "Personality",
+      "Emotion",
+      "Social psychology",
+      "Stress & health",
+      "Disorders & treatment"
+    ],
+    "modules": 6
+  }
 ];
